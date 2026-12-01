@@ -1,0 +1,86 @@
+
+@media (min-width:768px) and (max-width:1100.98px){
+  
+  html body .ns-prod-block{flex-direction:column!important;align-items:stretch!important;gap:32px!important;height:auto!important}
+  html body .ns-prod-copy{width:100%!important;max-width:none!important}
+  html body .ns-prod-txt,html body .ns-prod-bullets{width:100%!important}
+  html body .ns-prod-media{width:618px!important;height:520px!important;flex:0 0 auto!important;margin:0 auto!important;
+    zoom:min(1, calc((100vw - 140px) / 618px))}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  :where(.pg-data) #d :is(.hv,.nsec,.isec,.ps17,.whatin){padding-left:40px!important;padding-right:40px!important}
+  :where(.pg-data) #d .vd02{padding-left:40px!important;padding-right:40px!important}
+  html body #d .sec.src{width:auto!important;max-width:none!important;margin-inline:0!important}
+  :where(.pg-data) #d .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:40px}
+  :where(.pg-data) #d .icard{grid-template-columns:minmax(0,1fr)!important;row-gap:40px}
+  :where(.pg-data) #d .p5{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  :where(.pg-data) #d .tl17{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:24px}
+  html body #d .rcard .fields{grid-template-columns:minmax(0,1fr)!important}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d .h3sec .h3{height:auto!important;display:flex!important;flex-direction:column;padding:56px 40px 48px!important}
+  html body #d .h3sec .copy{position:static!important;width:100%!important;max-width:none!important;transform:none!important;order:-1}
+  html body #d .h3sec .art{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:640px!important;height:600px!important;margin:24px auto 0!important;zoom:min(1, calc((100vw - 160px) / 640px))}
+  html body #d section.what .flow{width:auto!important;height:auto!important;display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:40px 24px;margin-inline:0!important;left:auto!important;transform:none!important}
+  html body #d section.what .flow > svg,html body #d section.what .flow > .fdots{display:none!important}
+  html body #d section.what .flow > .abs{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+  html body #d section.what .flow > .abs:not(.consent){flex:1 1 0!important;min-width:0!important;width:auto!important}
+  html body #d section.what .flow > .abs:not(.consent) > *{width:100%!important;min-width:0!important;box-sizing:border-box}
+  html body #d section.what .flow > .abs:nth-of-type(1){order:1}
+  html body #d section.what .flow > .abs:nth-of-type(2){order:2}
+  html body #d section.what .flow > .abs.consent{order:3;flex:0 0 auto}
+  html body #d section.what .flow > .abs:nth-of-type(3){order:4}
+  html body #d .tabs[role=tablist]{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;row-gap:8px}
+  html body #d .svc-in{grid-template-columns:minmax(0,1fr)!important;row-gap:40px}
+  html body #d .svc-in .scards{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:auto!important}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body .pg-review div[style*="grid-template-columns:minmax(0,1fr) 452px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:40px}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d section:has(> div[style*="right:100px; top:96px; width:573px"]){height:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr);padding:64px 40px 72px!important}
+  html body #d section:has(> div[style*="right:100px; top:96px; width:573px"]) > *{grid-column:1;position:relative!important;top:auto!important;right:auto!important}
+  html body #d section:has(> div[style*="right:100px; top:96px; width:573px"]) > div[style*="right:100px"]{grid-row:1;left:auto!important;width:auto!important;margin-bottom:48px}
+  html body #d section:has(> div[style*="right:100px; top:96px; width:573px"]) > span:first-child{grid-row:2;justify-self:center;align-self:start;left:-29px!important}
+  html body #d section:has(> div[style*="right:100px; top:96px; width:573px"]) > div[style*="width:473px"]{grid-row:2;justify-self:center;align-self:start;margin-top:69px;left:12.5px!important}
+  html body #d section:has(> div[style*="right:100px; top:96px; width:573px"]) > span[style*="width:118px"]{grid-row:2;justify-self:center;align-self:start;margin-top:364px;left:222px!important}
+  html body #d #sol .grid > .s-row > a.card[id]{grid-column:span 3!important}
+  html body #d .grid > .s-row > a.card .col,html body #d .grid > .s-row > a.card .col > *{width:auto!important;max-width:100%!important;white-space:normal!important}
+  html body #d .grid > .s-row > a.card .col br{display:none}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d div[style*="grid-template-columns:minmax(0,1fr) 720px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:40px}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d section > div:has(> div[style*="width: 1356px"]){height:auto!important}
+  html body #d section > div:has(> div[style*="width: 1356px"]) > div[style*="width: 1356px"]{position:relative!important;inset:auto!important;width:760px!important;height:auto!important;margin:0 auto;zoom:min(1, calc((100vw - 95px) / 760px))!important}
+  html body #d div[style*="width: 1356px"] > div[style*="left:716px"]{position:relative!important;left:auto!important;top:auto!important;width:100%;direction:rtl}
+  html body #d div[style*="width: 1356px"] > div[style*="left:716px"] > div{height:auto!important;padding:56px 56px 8px}
+  html body #d div[style*="width: 1356px"] > div:not([style*="left:716px"]){translate:40px 300px}
+  html body #d div[style*="width: 1356px"]::after{content:"";display:block;height:760px}
+  html body #d section.dso{padding-left:40px!important;padding-right:40px!important}
+  html body #d .dso-upg{grid-template-columns:minmax(0,1fr)!important;row-gap:32px}
+  html body #d .dsc{grid-template-columns:minmax(150px,1fr) minmax(0,1.25fr) minmax(0,1.25fr) 24px!important}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d .ns-hero:has(.ba-hero) .ns-hero-copy{order:-1}
+  html body #d .pg-bureau .biz .tabs{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;row-gap:8px;width:auto!important;max-width:100%!important}
+}
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d section:has(> div h1):has(> div[style*="height:600px"]){flex-direction:column!important;align-items:stretch!important;gap:40px!important;padding-left:40px!important;padding-right:40px!important}
+  html body #d section:has(> div h1):has(> div[style*="height:600px"]) > div:has(h1){width:auto!important;max-width:640px}
+  html body #d section:has(> div h1):has(> div[style*="height:600px"]) > div[style*="height:600px"]{flex:0 0 auto!important;width:100%!important}
+}
+
+
+@media (min-width:768px) and (max-width:1100.98px){
+  html body #d #ns-prod-sec > h2.ns-h2{white-space:normal!important;width:auto!important;max-width:100%!important;margin-inline:auto!important;text-wrap:balance}
+}

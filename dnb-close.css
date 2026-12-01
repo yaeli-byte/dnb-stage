@@ -1,0 +1,17 @@
+
+.dnb-close,.cu .cu-close,.mg-x,.dbot-x,.pn-x,.rv-close,.vd-x{
+  width:40px!important;height:40px!important;min-width:40px;border-radius:12px!important;border:0!important;padding:0!important;
+  background:#F3F5F7!important;background-image:none!important;box-shadow:none!important;color:#26333D!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  display:flex!important;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box;
+  transition:background-color 160ms cubic-bezier(.2,0,0,1)}
+.dnb-close:hover,.cu .cu-close:hover,.mg-x:hover,.dbot-x:hover,.pn-x:hover,.rv-close:hover,.vd-x:hover{background:#E8ECEF!important}
+.dnb-close>*,.cu .cu-close>*,.mg-x>*,.dbot-x>*,.pn-x>*,.rv-close>*,.vd-x>*{display:none!important}
+.dnb-close::before,.cu .cu-close::before,.mg-x::before,.dbot-x::before,.pn-x::before,.rv-close::before,.vd-x::before{
+  content:"";display:block!important;width:22px;height:22px;background:currentColor;position:static!important;transform:none!important;rotate:none!important;
+  -webkit-mask:url(fig/close-x.svg) center/contain no-repeat;mask:url(fig/close-x.svg) center/contain no-repeat}
+.dnb-close::after,.cu .cu-close::after,.mg-x::after,.dbot-x::after,.pn-x::after,.rv-close::after,.vd-x::after{display:none!important}
+.cu .cu-close:hover span{rotate:none}
+
+.dnb-close--dark,.vd-x{background:rgba(255,255,255,.10)!important;color:#FFFFFF!important}
+.dnb-close--dark:hover,.vd-x:hover{background:rgba(255,255,255,.18)!important}

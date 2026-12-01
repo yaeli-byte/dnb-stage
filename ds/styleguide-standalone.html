@@ -1,0 +1,1820 @@
+<!doctype html><html lang="en" data-review-board><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D&amp;B — Homepage V.02 — design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&family=Space+Grotesk:wght@300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* tokens.css, inlined */
+/* GENERATED from ds/source.py — do not edit. Run ds/build.sh. */
+/* D&B — Homepage V.02 · 2026-11-30 */
+
+:root{
+  /* ---- tier 1 · reference primitives. Never apply these directly. ---- */
+  --dnb-ref-palette-teal-15: #004657;
+  --dnb-ref-palette-teal-20: #015A70;
+  --dnb-ref-palette-teal-40: #0083A1;
+  --dnb-ref-palette-teal-70: #5CCDE7;
+  --dnb-ref-palette-teal-80: #80E7FF;
+  --dnb-ref-palette-teal-85: #9EEDFA;
+  --dnb-ref-palette-teal-90: #A9F3FF;
+  --dnb-ref-palette-teal-93: #AEEBF9;
+  --dnb-ref-palette-teal-97: #BFE4EF;
+  --dnb-ref-palette-red-18: #4F140D;
+  --dnb-ref-palette-red-40: #AF2D1D;
+  --dnb-ref-palette-red-93: #FCE2DF;
+  --dnb-ref-palette-red-63: #F5614E;
+  --dnb-ref-neutral-0: #000000;
+  --dnb-ref-neutral-4: #071620;
+  --dnb-ref-neutral-9: #171717;
+  --dnb-ref-neutral-11: #121212;
+  --dnb-ref-neutral-12: #1A1C1C;
+  --dnb-ref-neutral-16: #283032;
+  --dnb-ref-neutral-18: #26333D;
+  --dnb-ref-neutral-20: #2F3B45;
+  --dnb-ref-neutral-34: #51606B;
+  --dnb-ref-neutral-40: #5B6875;
+  --dnb-ref-neutral-42: #64727C;
+  --dnb-ref-neutral-62: #8FA2AF;
+  --dnb-ref-neutral-68: #9FB0BD;
+  --dnb-ref-neutral-82: #CFE0EA;
+  --dnb-ref-neutral-94: #F1F3F5;
+  --dnb-ref-neutral-95: #F3F5F7;
+  --dnb-ref-neutral-96: #F5F5F5;
+  --dnb-ref-neutral-97: #F6F8FA;
+  --dnb-ref-neutral-98: #F8FAFC;
+  --dnb-ref-neutral-99: #FCFCFC;
+  --dnb-ref-neutral-99b: #FCFDFE;
+  --dnb-ref-neutral-100: #FFFFFF;
+  --dnb-ref-brand-hero-ink: #F0F8FA;
+  --dnb-ref-neutral-28: #474747;
+  --dnb-ref-neutral-90: #E6E6E6;
+  --dnb-ref-brand-band-text: #D5E2F2;
+  --dnb-ref-brand-scrim: #030C14;
+
+  /* ---- tier 2 · system roles, on M3 names ---- */
+  --dnb-sys-color-primary: var(--dnb-ref-palette-teal-40);  /* every eyebrow (dot AND word), the stat figures, the open industries chip, link hover — 22 uses */
+  --dnb-sys-color-on-primary: var(--dnb-ref-neutral-100);  /* the white arrow on the open industries chip */
+  --dnb-sys-color-primary-container: var(--dnb-ref-palette-teal-85);  /* button fill on dark grounds — 9 uses */
+  --dnb-sys-color-on-primary-container: var(--dnb-ref-neutral-16);  /* button label */
+  --dnb-sys-color-secondary: var(--dnb-ref-palette-teal-70);  /* accent dots on light grounds, the focus ring, the active pagination dot */
+  --dnb-sys-color-on-secondary: var(--dnb-ref-neutral-9);  /* label on a secondary fill */
+  --dnb-sys-color-tertiary: var(--dnb-ref-palette-teal-80);  /* the hero and CTA button fill */
+  --dnb-sys-color-on-tertiary: var(--dnb-ref-neutral-16);  /* button label on tertiary */
+  --dnb-sys-color-error: var(--dnb-ref-palette-red-40);  /* NEW — error text and icons. 6.41:1 on surface, 5.99:1 on container-high */
+  --dnb-sys-color-on-error: var(--dnb-ref-neutral-100);  /* NEW — content on an error fill. 6.53:1 */
+  --dnb-sys-color-error-container: var(--dnb-ref-palette-red-93);  /* NEW — error fill. Needs a 1px error outline at 24% to be visible on a light surface */
+  --dnb-sys-color-on-error-container: var(--dnb-ref-palette-red-18);  /* NEW — content on an error fill. 11.88:1 */
+  --dnb-sys-color-surface: var(--dnb-ref-neutral-99b);  /* the page ground */
+  --dnb-sys-color-surface-container-lowest: var(--dnb-ref-neutral-100);
+  --dnb-sys-color-surface-container-low: var(--dnb-ref-neutral-99);  /* testimonials band */
+  --dnb-sys-color-surface-container: var(--dnb-ref-neutral-98);  /* FAQ card, stats gradient start */
+  --dnb-sys-color-surface-container-high: var(--dnb-ref-neutral-96);  /* industries */
+  --dnb-sys-color-surface-container-highest: var(--dnb-ref-neutral-95);  /* FAQ section, card gradient end */
+  --dnb-sys-color-on-surface: var(--dnb-ref-neutral-0);  /* section headlines — 26 uses */
+  --dnb-sys-color-on-surface-variant: var(--dnb-ref-neutral-34);  /* section lede at 20px */
+  --dnb-sys-color-on-surface-variant-2: var(--dnb-ref-neutral-42);  /* industries description at 16px */
+  --dnb-sys-color-inverse-surface: var(--dnb-ref-neutral-4);  /* promotional band and footer */
+  --dnb-sys-color-on-inverse-surface: var(--dnb-ref-neutral-68);  /* footer links — the single most-used colour on the page, 36 uses */
+  --dnb-sys-color-on-inverse-surface-variant: var(--dnb-ref-neutral-62);  /* footer brand paragraph */
+  --dnb-sys-color-on-inverse-surface-hover: var(--dnb-ref-neutral-82);  /* footer and legal link hover */
+  --dnb-sys-color-hero-headline: var(--dnb-ref-brand-hero-ink);  /* the hero H1 — not pure white */
+  --dnb-sys-color-hero-tab: var(--dnb-ref-palette-teal-90);  /* hero tab labels */
+  --dnb-sys-color-icon-on-dark: var(--dnb-ref-palette-teal-97);  /* the icon-button arrow on the dark card */
+  --dnb-sys-color-card-dark-from: var(--dnb-ref-palette-teal-20);  /* the dark solution card, gradient start */
+  --dnb-sys-color-card-dark-to: var(--dnb-ref-palette-teal-15);  /* the dark solution card, gradient end */
+  --dnb-sys-color-scrim: var(--dnb-ref-brand-scrim);  /* the hero scrim, five stops */
+  --dnb-sys-color-text-attribution: var(--dnb-ref-neutral-28);  /* testimonial attribution — recorded 30/11 */
+  --dnb-sys-color-hero-sub: var(--dnb-ref-neutral-90);  /* hero sub-headline on the dark ground — recorded 30/11 */
+  --dnb-sys-color-band-text: var(--dnb-ref-brand-band-text);  /* promo band paragraph on dark — recorded 30/11 */
+
+  /* ---- shape ---- */
+  --dnb-sys-shape-corner-none: 0px;  /* none */
+  --dnb-sys-shape-corner-extra-small: 4px;  /* extra-small */
+  --dnb-sys-shape-corner-small: 8px;  /* small — the FAQ card */
+  --dnb-sys-shape-corner-medium: 12px;  /* medium — every card but the dark one */
+  --dnb-sys-shape-corner-large: 16px;  /* large — hero, promotional band, quote card, footer */
+  --dnb-sys-shape-corner-extra-extra-large: 48px;  /* extra-extra-large — the industries visual panel */
+  --dnb-sys-shape-corner-full: 999px;  /* full — the hero data chip */
+  --dnb-sys-shape-corner-tag: 4px;  /* the stats tag chip */
+  --dnb-sys-shape-corner-icon-tile: 4px;  /* the option-6 tile — 8.167 × 40/58.8, the box radius scaled with the box */
+  --dnb-sys-shape-corner-category-tag: 4px;  /* the guides tags */
+  --dnb-sys-shape-corner-carousel-control: 4px;  /* the testimonials prev/next squares */
+  --dnb-sys-shape-corner-icon-box: 8px;  /* the icon-button positioning box */
+  --dnb-sys-shape-corner-badge: 8px;  /* the button badge */
+  --dnb-sys-shape-corner-button: 12px;  /* the button */
+  --dnb-sys-shape-corner-card-dark: 12px;  /* the dark solution card */
+  --dnb-sys-shape-corner-data-node: 13px;  /* the hero data-chip plus node */
+
+  /* ---- state. The client-approved budget, tighter than M3. ---- */
+  --dnb-sys-state-hover-tone: 0.04;  /* the budget's ceiling on tone change (M3 uses an 8% overlay) */
+  --dnb-sys-state-pressed-tone: 0.06;  /* (M3 uses a 10% overlay) */
+  --dnb-sys-state-disabled-container: 0.12;  /* M3's convention, adopted — nothing on the page had a disabled state */
+  --dnb-sys-state-disabled-content: 0.38;  /* M3's convention, adopted */
+  --dnb-sys-state-focus-ring-width: 2px;  /* 2px secondary, offset 3, radius 6 — page-wide on every a / button / input */
+  --dnb-sys-state-focus-ring-offset: 3px;
+
+  /* ---- motion ---- */
+  --dnb-sys-motion-easing-emphasized: cubic-bezier(.19, 1, .22, 1);  /* the one curve in the system */
+  --dnb-sys-motion-easing-standard: cubic-bezier(.4, 0, .6, 1);  /* the micro-interaction transitions */
+  --dnb-sys-motion-duration-micro: 140ms;  /* card background and border */
+  --dnb-sys-motion-duration-short: 160ms;  /* button filter, link colour, FAQ ground */
+  --dnb-sys-motion-duration-badge: 180ms;  /* the button badge nudge */
+  --dnb-sys-motion-duration-tag: 200ms;  /* the guides tag nudge */
+  --dnb-sys-motion-duration-medium: 340ms;  /* the arrow fly-through transform */
+  --dnb-sys-motion-duration-long: 550ms;  /* the entrance rise */
+  --dnb-sys-motion-duration-settle: 900ms;  /* after which the entrance driver strips its classes */
+  --dnb-sys-motion-stagger-cascade: 60ms;  /* between parts in one entrance batch */
+  --dnb-sys-motion-stagger-dot: 16ms;  /* between dots in the arrow fly-through */
+
+  /* ---- elevation. D&B has no scale; the hairline is the depth cue. ---- */
+  --dnb-sys-elevation-level-0: 0;  /* everything — D&B has no elevation scale */
+  --dnb-sys-elevation-hairline-width: 0.957px;  /* the depth cue: an INSET shadow, never a border */
+  --dnb-sys-elevation-hover-blur-max: 8;  /* the APPROVED hover ambient is 0 2px 8px -4px — micro option 3, client-signed-off. Anything blurrier is the 'shadow hover effect' the client has rejected three times. */
+  --dnb-sys-elevation-hover-alpha-max: 0.26;  /* 10% on a light card, 26% on the one dark card (it needs more to register at all). A hover shadow past this is out of budget. */
+
+  /* ---- spacing. MEASURED off the live build, which is the truth. ---- */
+  --dnb-sys-spacing-section-padding-block: 80px;  /* top AND bottom. Desktop: sol · guides · ind · tst · faq all meas */
+  --dnb-sys-spacing-section-inset-inline: 104px;  /* NEW 21/10 (client, Ramp-style outer margin): section grounds run */
+  --dnb-sys-spacing-block-gap: 56px;  /* the gap between blocks inside a section. CLIENT DECISION 2026-09 */
+  --dnb-sys-spacing-head-eyebrow-to-title: 20px;  /* CLIENT DECISION 29/11 — the section HEAD rhythm, right-aligned ( */
+  --dnb-sys-spacing-head-title-to-text: 16px;  /* CLIENT DECISION 29/11 — H2 → the paragraph under it. */
+  --dnb-sys-spacing-head-text-to-button: 28px;  /* CLIENT DECISION 29/11 — the paragraph → the button (or, with no  */
+  --dnb-sys-spacing-block-gap-large: 90px;  /* CLIENT DECISION 2026-09-22: the QUOTES section is a deliberate e */
+}
+
+@media (max-width:767.98px){
+  :root{
+    --dnb-sys-spacing-section-padding-block: 64px;
+    --dnb-sys-spacing-section-inset-inline: 20px;
+    --dnb-sys-spacing-block-gap: 32px;
+    --dnb-sys-spacing-head-eyebrow-to-title: 16px;
+    --dnb-sys-spacing-head-title-to-text: 12px;
+    --dnb-sys-spacing-head-text-to-button: 20px;
+  }
+}
+
+/* ---- tier 2 · type scale, on M3 names ---- */
+.dnb-sys-typescale-display-large{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 54px;
+}  /* hero H1 — 48/54/400 (01/10); EXEMPT from the 6.5% pass (14/10) */
+
+.dnb-sys-typescale-display-medium{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 50px;
+}  /* section H2 — was 48/54 (01/10), 44/50 after the 6.5% pass (14/10) */
+
+.dnb-sys-typescale-display-small{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 54px;
+}  /* footer contact */
+
+.dnb-sys-typescale-headline-large{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 36px;
+}  /* faq · guides */
+
+.dnb-sys-typescale-headline-medium{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 36px;
+}  /* quote */
+
+.dnb-sys-typescale-headline-small{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+}  /* industries row — 8 uses */
+
+.dnb-sys-typescale-title-large{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: -0.39px;
+}  /* faq question · open industries row */
+
+.dnb-sys-typescale-title-medium{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+}  /* section lede */
+
+.dnb-sys-typescale-title-small{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+}  /* quote attribution */
+
+.dnb-sys-typescale-body-large{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+}  /* cta sub */
+
+.dnb-sys-typescale-body-medium{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+}  /* card body · descriptions */
+
+.dnb-sys-typescale-body-small{
+  font-family: "Heebo", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}  /* footer link — 33 uses, the most repeated style; a LABEL, so not floored at 16 */
+
+.dnb-sys-typescale-label-large{
+  font-family: "Heebo", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 22px;
+}  /* nav · footer heading */
+
+.dnb-sys-typescale-label-medium{
+  font-family: "Heebo", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+}  /* eyebrow · tag chip */
+
+.dnb-sys-typescale-label-small{
+  font-family: "Heebo", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: -0.1px;
+}  /* button label — all seven; 13.3 -> 12 in the 6.5% pass */
+
+.dnb-sys-typescale-stat-figure{
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 300;
+  font-size: 102px;
+  line-height: 102px;
+  letter-spacing: 1.083px;
+}  /* OUTSIDE the scale — the four stat numbers; 108.3 -> 102 */
+
+/* ---- tier 2 · MOBILE type scale. A CLIENT DECISION that overrides the
+       live build — the page had 34 distinct styles and no scale. ---- */
+@media (max-width:767.98px){
+  .dnb-sys-typescale-m-h2{
+    font-family: "Heebo", sans-serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 36px;
+  }  /* every section H2 — replaces 30 · 29 · 28 · 26 */
+  .dnb-sys-typescale-m-h3{
+    font-family: "Heebo", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+  }  /* card and row titles — replaces 24 w500 · 24 w400 · 22 · 20. CLIENT: the industries rows go UP to 24 (were 20) */
+  .dnb-sys-typescale-m-body-large{
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 28px;
+  }  /* section lede and quotes — replaces 19 · 17/24.65 · 16/24 */
+  .dnb-sys-typescale-m-body-medium{
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+  }  /* card body and answers — replaces 17 · 16/20.8 · 15 */
+  .dnb-sys-typescale-m-label{
+    font-family: "Heebo", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 21px;
+  }  /* FAQ question, card title, footer heading */
+  .dnb-sys-typescale-m-small{
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+  }  /* footer links, captions, legal, attribution */
+  .dnb-sys-typescale-m-small-strong{
+    font-family: "Heebo", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 1px;
+  }  /* the eyebrow — keeps its 1px tracking (was 1px on 5, none on 2) */
+  .dnb-sys-typescale-m-tag{
+    font-family: "Heebo", sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+  }  /* CLIENT-ADDED, 2026-09-22: tag chips (מאמר · תמונת מצב · סקירה, נתונים מספריים) stay small at 12 rather than going up to 14 */
+  .dnb-sys-typescale-m-micro{
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+  }  /* the 12 at regular weight — stat captions, legal line, credit */
+}
+
+/* components.css, inlined */
+/* GENERATED from ds/source.py — do not edit. Run ds/build.sh. */
+/* D&B — Homepage V.02 · components · 2026-11-30 */
+/* Link AFTER tokens.css. No page may redeclare .dnb-btn / .dnb-tile. */
+
+/* The client-approved micro budget, as a comment the linter enforces:
+   movement ≤1px · tone ≤4% · no scale on a card · no rotation · no blur · no sweep · no shadow beyond a hairline · 140–260ms. At rest every option measures Δ0.00 against the static design. */
+
+/* ======================================================================
+   C1 · BUTTON — one component, four grounds.
+   A FLEX ROW, not an absolute layout: the box follows the label, so a
+   label can be renamed without clipping. 8 + 24 + 8 + 16 = 56, which is
+   the spec's own calc(53.89 + label width).
+   The outline is an INSET SHADOW, never a border — a border moves the
+   badge 1px in under border-box sizing.
+   ================================================================== */
+.dnb-btn{
+  display:inline-flex;align-items:center;flex:0 0 auto;
+  box-sizing:border-box;
+  direction:ltr;                       /* badge leads on every ground */
+  height:44px;min-height:44px;
+  padding-inline:8px 16px;gap:8px;
+  border:0;border-radius:12px;
+  text-decoration:none;cursor:pointer;
+  transition:filter var(--dnb-sys-motion-duration-short,160ms) var(--dnb-sys-motion-easing-standard,cubic-bezier(.2,0,0,1));
+}
+.dnb-btn__badge{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:24px;height:28px;border-radius:8px;
+  padding:7.5px 0 7.5px;
+  filter:drop-shadow(0 1.4px .35px rgba(0,0,0,.04));
+}
+.dnb-btn__badge img,.dnb-btn__badge svg{
+  width:8px;height:12px;flex:0 0 auto;display:block;
+}
+.dnb-btn__label{
+  flex:0 0 auto;white-space:nowrap;text-align:center;
+  /* The box follows the LABEL — that is the whole component, and it is
+     what the live page already does: its three --lblw values (51.143,
+     76.33, 89.10) are each one label hugged, frozen at Atlas-DL metrics.
+     THE LIVE HOMEPAGE IS THE SOURCE OF TRUTH, so where reproducing it
+     exactly matters, pin the live width here — the hero button measures
+     105.03 live and 100.23 hugged in Heebo, a 4.79px slack that must not
+     move on a signed-off page. A genuinely new button just hugs. */
+  min-width:var(--dnb-btn-label-min,0);
+  direction:rtl;unicode-bidi:isolate;  /* Hebrew label, Latin runs isolate */
+  font-family:var(--head),sans-serif;font-weight:500;
+  font-size:14px;line-height:20px;letter-spacing:0;
+}
+
+.dnb-btn--lite{background:#80e7ff;}
+.dnb-btn--lite .dnb-btn__badge{background:#283032}
+.dnb-btn--lite .dnb-btn__label{color:#283032}
+.dnb-btn--dark{background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.12) 100%),linear-gradient(90deg,#1f1f29 0%,#1f1f29 100%);box-shadow:inset 0 0 0 1px #282834;}
+.dnb-btn--dark .dnb-btn__badge{background:var(--vibrant-teal-2,#5CCDE7)}
+.dnb-btn--dark .dnb-btn__label{color:#fff}
+.dnb-btn--teal{background:var(--vibrant-teal-1,#0083A1);}
+.dnb-btn--teal .dnb-btn__badge{background:#283032}
+.dnb-btn--teal .dnb-btn__label{color:#FFFFFF}
+.dnb-btn--bare{background:transparent;}
+.dnb-btn--bare .dnb-btn__badge{background:#283032}
+.dnb-btn--bare .dnb-btn__label{color:#283032}
+.dnb-btn--ghost{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px #ababab;}
+.dnb-btn--ghost .dnb-btn__badge{background:var(--vibrant-teal-2,#9EEDFA)}
+.dnb-btn--ghost .dnb-btn__label{color:#283032}
+
+/* States. hover/pressed are FILTERS, so one value serves all four
+   grounds — and neither moves anything, which is the budget. */
+.dnb-btn:hover{filter:brightness(.97)}
+.dnb-btn:active{filter:brightness(.94)}
+.dnb-btn:focus-visible{
+  outline:2px solid var(--dnb-sys-color-secondary,#5CCDE7);outline-offset:3px;
+}
+.dnb-btn[disabled],.dnb-btn[aria-disabled="true"]{
+  filter:none;cursor:default;pointer-events:none;
+  background:color-mix(in srgb,var(--dnb-sys-color-on-surface,#171717) 12%,transparent);
+  box-shadow:none;
+}
+.dnb-btn[disabled] .dnb-btn__label,.dnb-btn[aria-disabled="true"] .dnb-btn__label{
+  color:color-mix(in srgb,var(--dnb-sys-color-on-surface,#171717) 38%,transparent);
+}
+@media (max-width:767.98px){
+  .dnb-btn{height:48px;min-height:48px}  /* tap minimum — only the box grows */
+}
+@media (prefers-reduced-motion:reduce){.dnb-btn{transition:none}}
+
+/* ======================================================================
+   C2 · ICON BUTTON (the card / row arrow tile, option 6).
+   The 58.8 box is what the FRAME positioned, so it never resizes; the 40
+   tile is PINNED to its corner rather than centred — centring pushed
+   every edge 9.4 deeper on all five cards.
+   ================================================================== */
+.dnb-tile{position:relative;width:58.8px;height:58.8px;flex:0 0 auto;overflow:visible;
+  --dnb-tile-ink:#333}
+.dnb-tile__tile{
+  position:absolute;inset-inline-start:0;top:18.8px;
+  width:40px;height:40px;border-radius:4px;overflow:hidden;
+  background:rgba(255,255,255,.34);box-shadow:inset 0 0 0 1px rgba(11,22,32,.13);
+  transition:background var(--dnb-sys-motion-duration-medium,340ms) var(--dnb-sys-motion-easing-standard,cubic-bezier(.2,0,0,1)),
+             box-shadow var(--dnb-sys-motion-duration-medium,340ms) var(--dnb-sys-motion-easing-standard,cubic-bezier(.2,0,0,1));
+}
+.dnb-tile--row .dnb-tile__tile{top:9.4px}
+.dnb-tile__arrow{position:absolute;left:11.5px;top:11.5px;width:17px;height:17px;fill:var(--dnb-tile-ink)}
+:is(a,button):hover .dnb-tile{--dnb-tile-ink:var(--dark-teal,#0083A1)}
+:is(a,button):hover .dnb-tile__tile{background:rgba(0,131,161,.07);box-shadow:inset 0 0 0 1px rgba(0,131,161,.34)}
+/* On the one dark card the light-ground values score 2.0 grey levels of
+   contrast, i.e. invisible — so the ink inverts and the wash drops. */
+.dnb-tile--on-dark{--dnb-tile-ink:#BFE4EF}
+.dnb-tile--on-dark .dnb-tile__tile{background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+:is(a,button):hover .dnb-tile--on-dark{--dnb-tile-ink:var(--vibrant-teal-2,#5CCDE7)}
+:is(a,button):hover .dnb-tile--on-dark .dnb-tile__tile{background:rgba(92,205,231,.17);box-shadow:inset 0 0 0 1px rgba(169,243,255,.42)}
+@media (prefers-reduced-motion:reduce){.dnb-tile__tile{transition:none}}
+
+/* ======================================================================
+   C3 · CARD SURFACES — 10 recipes, each welded to one place.
+   A surface is a PACKAGE: gradient angle, stops, radius and hairline
+   together. Picking a radius from one and a gradient from another is
+   how a card stops looking like this design.
+   ================================================================== */
+.dnb-surface--solution-dark{background-image:linear-gradient(147.349deg,#015A70 22.782%,#004657 101.15%);border-radius:12px}  /* 604 × 462.4 · the third-party card — the page's only dark card */
+.dnb-surface--solution-light-wide{background-image:linear-gradient(159.838deg,#F6F8FA 16.208%,#F3F5F7 96.765%);border-radius:12px}  /* 604 × 462.4 · the credit-risk card */
+.dnb-surface--solution-light-tall{background-image:linear-gradient(148.339deg,#F6F8FA 16.208%,#F3F5F7 96.765%);border-radius:12px;box-shadow:inset 0 0 0 .957px rgba(33,33,33,.1);backdrop-filter:blur(18.97px)}  /* 392 × 504 · the growth and data cards — the only two with a hairline */
+.dnb-surface--solution-teal{background-image:linear-gradient(141.072deg,rgba(174,235,249,.5) 19.291%,#AEEBF9 101.18%);border-radius:12px;backdrop-filter:blur(18.97px)}  /* 392 × 504 · the consumer card */
+.dnb-surface--article{background-image:linear-gradient(146.111deg,#F6F8FA 16.208%,#F3F5F7 96.765%);border-radius:12px}  /* 394.3 × 552.2 · the three guides cards */
+.dnb-surface--quote{background-image:linear-gradient(166.705deg,#F6F8FA 16%,#F1F3F5 97%);border-radius:16px;backdrop-filter:blur(9.5px)}  /* 699 × 344 · the testimonial cards */
+.dnb-surface--faq{background-image:linear-gradient(172.538deg,rgba(248,250,252,.9) 29.289%,#F8FAFC 93.367%);border-radius:8px;backdrop-filter:blur(9.5px)}  /* 662 × 133.6 · every FAQ row */
+.dnb-surface--data-chip{background:rgba(1,30,44,.8);border-radius:999px;backdrop-filter:blur(1.722px)}  /* auto × 27.548 · the hero and promo-band data nodes */
+.dnb-surface--hero-scrim{background-image:linear-gradient(0deg,rgba(3,12,20,.94) 0%,rgba(3,12,20,.86) 26%,rgba(3,12,20,.55) 48%,rgba(3,12,20,.12) 68%,rgba(3,12,20,0) 84%);border-radius:0px}  /* 390 × 840 · five stops — what makes the headline readable over the globe */
+.dnb-surface--promo-pool{background-image:radial-gradient(227.5px 124.52px at 227.5px 124.52px,rgba(7,22,32,1) 0%,rgba(7,22,32,.7) 58%,rgba(7,22,32,0) 100%);border-radius:0px}  /* 455 × 249 · the dark pool behind the promo-band copy */
+
+/* ======================================================================
+   ELEVATION — D&B has no elevation scale. The hairline IS the depth cue,
+   and exactly one drop shadow exists on the page (the button badge).
+   A hover shadow on a card is out of budget; the linter fails on one.
+   ================================================================== */
+.dnb-hairline{box-shadow:inset 0 0 0 1px var(--dnb-sys-color-outline,rgba(33,33,33,.1))}
+
+</style>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.6 Inter,sans-serif;color:#26333d;background:#f1f3f5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 140px}
+header.mast{padding:96px 0 56px}
+.eyebrow{display:flex;gap:8px;align-items:center;font:600 12px/1.5 Inter;letter-spacing:1.4px;color:#0083a1;text-transform:uppercase}
+.eyebrow i{width:4px;height:4px;border-radius:50%;background:currentColor}
+h1{font:600 72px/1.05 Inter;letter-spacing:-2px;color:#000;margin:18px 0 20px}
+.lede{font:400 19px/1.6 Inter;color:#51606b;max-width:64ch}
+.tabs{position:sticky;top:0;z-index:20;background:#f1f3f5;
+  padding:14px 0 16px;margin-bottom:24px;border-bottom:1px solid rgba(0,0,0,.10)}
+.bandrow{display:flex;gap:4px;flex-wrap:wrap}
+.btab{appearance:none;background:none;border:0;cursor:pointer;
+  font:600 15px/1 Inter;letter-spacing:-.2px;color:#64727c;
+  padding:11px 16px;border-radius:9px;display:inline-flex;gap:8px;align-items:center}
+.btab em{font:600 10px/1 Inter;font-style:normal;color:#9fb0bd;
+  background:#e6eaee;border-radius:999px;padding:4px 6px;min-width:19px;text-align:center}
+.btab:hover{color:#26333d;background:rgba(255,255,255,.7)}
+.btab[aria-selected="true"]{background:#0b1620;color:#fff}
+.btab[aria-selected="true"] em{background:rgba(255,255,255,.16);color:#bfe4ef}
+.banddesc{font:400 14px/1.5 Inter;color:#5b6875;margin:14px 2px 12px;max-width:80ch}
+.topicrow{display:flex;gap:6px;flex-wrap:wrap}
+/* a UA [hidden]{display:none} rule LOSES to a class that sets display, so the
+   topic rows stayed visible for every band at once. Same trap as the
+   industries accordion's .grp[hidden]. */
+.topicrow[hidden],.banddesc[hidden]{display:none!important}
+.ttab{appearance:none;cursor:pointer;background:#fff;border:1px solid rgba(0,0,0,.10);
+  border-radius:8px;padding:8px 12px;font:500 13px/1.3 Inter;color:#51606b;
+  display:inline-flex;gap:8px;align-items:baseline}
+.ttab b{font:600 11px/1.3 Inter;letter-spacing:.6px;color:#9fb0bd}
+.ttab:hover{border-color:rgba(0,131,161,.34);color:#26333d}
+.ttab[aria-selected="true"]{background:#0083a1;border-color:#0083a1;color:#fff}
+.ttab[aria-selected="true"] b{color:#a9f3ff}
+.btab:focus-visible,.ttab:focus-visible{outline:2px solid #5ccde7;outline-offset:3px}
+section.topic{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;
+  padding:48px 56px 56px;margin:0 0 40px;
+  /* the tab bar is sticky and ~194px tall, so anything that scrolls a panel
+     into view has to clear it or the panel's own code + title sit underneath */
+  scroll-margin-top:212px}
+section.topic:focus{outline:none}
+@media (max-width:720px){
+  section.topic{padding:32px 22px 38px}
+  .wrap{padding:0 16px 90px}
+  h1{font-size:44px;letter-spacing:-1.2px}
+}
+section.topic > .code{font:600 12px/1.5 Inter;letter-spacing:1.4px;color:#9fb0bd}
+section.topic > h3{font:600 40px/1.15 Inter;letter-spacing:-1px;color:#000;margin:10px 0 14px}
+section.topic > .intro{font:400 16px/1.6 Inter;color:#51606b;max-width:78ch}
+h4{font:600 13px/1.5 Inter;letter-spacing:1.1px;color:#0083a1;text-transform:uppercase;
+   margin:36px 0 14px;padding-top:10px;border-top:1px solid rgba(0,0,0,.14)}
+p.note{font:400 14px/1.6 Inter;color:#64727c;margin:14px 0;max-width:88ch;white-space:pre-line}
+table{width:100%;border-collapse:collapse;margin:8px 0 4px}
+th{font:600 11px/1.5 Inter;letter-spacing:.7px;color:#64727c;text-align:left;
+   padding:0 12px 9px 0;border-bottom:1px solid rgba(0,0,0,.18);text-transform:uppercase}
+td{font:400 13px/1.55 Inter;color:#64727c;padding:9px 12px 9px 0;border-bottom:1px solid rgba(0,0,0,.07);vertical-align:top}
+td:first-child{font-weight:500;color:#26333d;white-space:nowrap}
+td.he,th.he{direction:rtl;text-align:right;font-family:Heebo,sans-serif}
+.sw{display:inline-flex;gap:9px;align-items:center;font:500 12px/1 Inter;color:#26333d}
+.sw i{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.1);display:block}
+.tag{display:inline-flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;
+     font:400 13px/1.55 Inter;margin:14px 0}
+.tag b{font:600 10px/1.6 Inter;letter-spacing:1px;flex:0 0 auto}
+.tag.live{background:#f3fbf6;border:1px solid #d5efe0;color:#2b6b4b} .tag.live b{color:#1e7d4f}
+.tag.proposed{background:#f2f8ff;border:1px solid #d6e8fb;color:#2c5f8a} .tag.proposed b{color:#1f6fb8}
+.tag.gap{background:#fff4f4;border:1px solid #ffd9d9;color:#8c3b31} .tag.gap b{color:#c0392b}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font:600 10px/1.7 Inter;letter-spacing:.6px}
+.pill.live{background:#e7f6ee;color:#1e7d4f} .pill.proposed{background:#e8f2fd;color:#1f6fb8}
+.radii{display:flex;gap:12px;margin:10px 0}
+.radii div{flex:1;text-align:center;font:500 11px/1.5 Inter;color:#26333d}
+.radii i{display:block;height:76px;background:#eef2f5;border:1.5px solid rgba(0,131,161,.45);margin-bottom:8px}
+.spec{display:flex;gap:26px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.spec .demo{flex:0 0 46%;direction:rtl;text-align:right;color:#000}
+.spec .meta{flex:1}
+.spec .meta b{display:block;font:600 14px/1.5 Inter;color:#000}
+.spec .meta span{display:block;font:500 12px/1.5 Inter;color:#0083a1}
+.spec .meta em{display:block;font:400 12px/1.5 Inter;color:#9fb0bd;font-style:normal}
+
+/* ── VISUALS ────────────────────────────────────────────────────────────────
+   CLIENT NOTE (round 10): "the style guide itself should be more communicative
+   to humans — more visuals, and LARGER visuals, rather than huge blocks of
+   text." Everything below exists to put the thing itself on the page before
+   the table that describes it. No topic loses a value; the table moves under
+   the picture. Nothing here is an image: every swatch, surface, dot field,
+   curve and state is PAINTED from the same source record the table prints, so
+   the picture cannot drift from the number. */
+.vis{margin:14px 0 8px}
+.grp{font:600 11px/1.5 Inter;letter-spacing:1px;color:#9fb0bd;text-transform:uppercase;margin:24px 0 8px}
+
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.swgrid figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:#fff}
+.swgrid .chip{height:104px;display:flex;align-items:flex-end;padding:10px 12px;font:600 13px/1.3 'Space Grotesk',monospace}
+.swgrid figcaption{padding:9px 12px 12px;font:500 12px/1.45 Inter;color:#26333d}
+.swgrid figcaption span{display:block;color:#9fb0bd;font-weight:400;font-size:11px;margin-top:2px}
+
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.rolegrid figure{margin:0;display:flex;gap:12px;align-items:center;border:1px solid rgba(0,0,0,.08);
+  border-radius:12px;padding:10px;background:#fff}
+.rolegrid i{width:64px;height:64px;border-radius:9px;flex:0 0 auto;border:1px solid rgba(0,0,0,.08)}
+.rolegrid b{display:block;font:600 12.5px/1.4 Inter;color:#26333d}
+.rolegrid span{display:block;font:400 11.5px/1.5 Inter;color:#9fb0bd}
+
+.surfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.surfgrid figure{margin:0}
+.surfgrid .plate{height:196px;border:1px solid rgba(0,0,0,.08)}
+.surfgrid figcaption{padding:11px 2px 0;font:600 13.5px/1.5 Inter;color:#26333d}
+.surfgrid figcaption code{display:block;font:400 11.5px/1.65 'Space Grotesk',monospace;color:#64727c;
+  word-break:break-word;font-weight:400;margin-top:3px}
+.surfgrid figcaption em{display:block;font-style:normal;font:400 12.5px/1.5 Inter;color:#9fb0bd;margin-top:5px}
+
+.dotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px}
+.dotgrid .plate{height:200px;border-radius:12px;border:1px solid rgba(0,0,0,.08)}
+
+.radii{display:flex;gap:12px;margin:10px 0;flex-wrap:wrap}
+.radii div{flex:1 1 92px;text-align:center;font:500 11px/1.5 Inter;color:#26333d}
+.radii i{display:block;height:118px;background:#eef2f5;border:1.5px solid rgba(0,131,161,.45);margin-bottom:8px}
+
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px}
+.states figure{margin:0;background:#f6f8fa;border:1px solid rgba(0,0,0,.06);border-radius:14px;
+  padding:26px 14px 16px;text-align:center}
+.states figcaption{margin-top:18px;font:600 12px/1.5 Inter;color:#26333d}
+.states figcaption span{display:block;font:400 11px/1.5 Inter;color:#9fb0bd}
+.dbtn{display:inline-flex;align-items:center;gap:9px;background:#9eedfa;color:#283032;
+  border:0;border-radius:999px;padding:11px 18px 11px 12px;font:500 14px/1 Heebo,Inter,sans-serif;
+  box-shadow:inset 0 0 0 1px #282834;cursor:default}
+.dbtn i{width:23px;height:23px;border-radius:50%;background:#283032;flex:0 0 auto}
+.dbtn.live{cursor:pointer;transition:filter 160ms cubic-bezier(.19,1,.22,1)}
+.dbtn.live:hover{filter:brightness(.97)}
+.dbtn.live:active{filter:brightness(.94)}
+.dbtn.live:focus-visible{outline:2px solid #5ccde7;outline-offset:3px;border-radius:999px}
+
+.ease{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.ease figure{margin:0}
+.ease .track{position:relative;height:66px;border-radius:12px;background:#eef2f5;overflow:hidden}
+.ease .track i{position:absolute;top:24px;left:12px;width:18px;height:18px;border-radius:50%;
+  background:#0083a1;animation:sgrun 2.8s infinite}
+@keyframes sgrun{0%{transform:translateX(0)}42%{transform:translateX(var(--run))}
+  58%{transform:translateX(var(--run))}100%{transform:translateX(0)}}
+.ease svg{display:block;margin-top:10px;background:#f6f8fa;border-radius:10px}
+.ease figcaption{font:600 13px/1.5 Inter;color:#26333d;margin-top:8px}
+.ease figcaption code{display:block;font:400 11.5px/1.6 'Space Grotesk',monospace;color:#64727c;font-weight:400}
+
+.durs{margin:10px 0 2px}
+.dur{display:flex;gap:14px;align-items:center;padding:6px 0}
+.dur b{flex:0 0 190px;font:500 12.5px/1.5 Inter;color:#26333d}
+.dur i{height:12px;border-radius:6px;background:linear-gradient(90deg,#5ccde7,#0083a1);flex:0 0 auto}
+.dur span{font:400 12px/1.5 Inter;color:#9fb0bd}
+
+.elev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.elev figure{margin:0}
+.elev .card{height:150px;border-radius:12px;background:#fff}
+.elev figcaption{margin-top:10px;font:600 13px/1.5 Inter;color:#26333d}
+.elev figcaption span{display:block;font:400 12px/1.5 Inter;color:#9fb0bd}
+
+/* the always-on opening strip — what the system LOOKS like, before any tab */
+.glance{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:34px 36px 38px;margin:0 0 28px}
+.glance h2{font:600 13px/1.5 Inter;letter-spacing:1.1px;color:#0083a1;text-transform:uppercase;margin:0 0 16px}
+.glance .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.glance .row i{flex:1 1 54px;height:74px;border-radius:9px;border:1px solid rgba(0,0,0,.06)}
+.glance .tset{display:flex;flex-direction:column;gap:6px;direction:rtl;text-align:right;
+  color:#000;margin-bottom:26px;font-family:Heebo,sans-serif}
+.glance .dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.glance .dots .plate{height:104px;border-radius:10px;border:1px solid rgba(0,0,0,.07)}
+.glance .dots figcaption{font:500 11.5px/1.5 Inter;color:#64727c;margin-top:6px}
+.glance figure{margin:0}
+@media (prefers-reduced-motion:reduce){.ease .track i{animation:none}}
+</style></head><body><div class="wrap">
+<header class="mast"><div class="eyebrow"><i></i>D&amp;B — Homepage V.02</div>
+<h1>Design system</h1>
+<p class="lede">Organised the way Material Design 3 organises its own: Foundations, then Styles, then Components, then Blueprints. Every value is measured off the approved desktop build (index.html, frame 728:881). Where a value is a client decision that overrides the Figma frame, it says so.</p>
+<p class="lede" style="margin-top:18px;font-size:15px">This page and the Figma page <code>736:881  ·  Design system · M3</code> are generated from one file — <code>ds/source.py</code>. Editing either by hand will be overwritten; edit the source and run <code>ds/build.sh</code>.</p></header>
+<section id="sg-links">
+  <h2>The live build, and the Figma files</h2>
+  <p class="sg-note"><b>The live homepage is the source of truth.</b> This guide DESCRIBES it —
+  every value here was measured off it. Where the two disagree, the page is right and this file
+  is the thing to fix. The Figma frames follow the code, not the other way round.</p>
+  <div class="lk"><h3>The live page</h3><ul><li><a href="https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922" target="_blank" rel="noopener">THE LIVE HOMEPAGE — dark hero (the default)</a><span>https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922</span></li><li><a href="https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922&theme=light" target="_blank" rel="noopener">…light hero — light is the ?theme=light on the end; drop the query string and you are back on dark</a><span>https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922&theme=light</span></li><li><a href="https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922&banner=off" target="_blank" rel="noopener">…without the promo banner</a><span>https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922&banner=off</span></li><li><a href="https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922&build=1" target="_blank" rel="noopener">…which build am I looking at? — prints the build date + commit in the corner</a><span>https://yaeli-byte.github.io/dnb-homepage-preview/?v=0922&build=1</span></li></ul></div>
+  <div class="lk"><h3>Figma</h3><ul><li><a href="https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=728-881" target="_blank" rel="noopener">Desktop design — "HP - V.02 (rebuilt from the page)", 1440 × 9211</a><span>https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=728-881</span></li><li><a href="https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=736-881" target="_blank" rel="noopener">This design system, in Figma — page "Design system · M3"</a><span>https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=736-881</span></li><li><a href="https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=760-719" target="_blank" rel="noopener">Component library — 15 components, 82 variants</a><span>https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=760-719</span></li><li><a href="https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=832-719" target="_blank" rel="noopener">Assets — backgrounds, patterns, illustrations, icons, logos, photographs</a><span>https://www.figma.com/design/xipZn3TrphktApCKUywIJz/D-B-concept-iteration-V4?node-id=832-719</span></li></ul></div>
+  <p class="sg-warn">⚠ Generated 2026-11-30. The mobile type scale (S10) and the 56px block gap (S9) are
+  applied in the local build and are <b>not on the live URLs above yet</b>.</p>
+</section>
+<style>
+#sg-links{max-width:1180px;margin:0 auto 10px;padding:30px 34px 26px;box-sizing:border-box;
+  background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px}
+#sg-links h2{font:600 22px/1.25 Inter,system-ui,sans-serif;margin:0 0 10px;color:#000}
+#sg-links .sg-note{font:400 14px/1.6 Inter,system-ui,sans-serif;color:#51606b;margin:0 0 20px;max-width:78ch}
+#sg-links .sg-warn{font:500 13px/1.6 Inter,system-ui,sans-serif;color:#8c3b31;background:#fff4f4;
+  border:1px solid #ffd9d9;border-radius:8px;padding:11px 14px;margin:18px 0 0}
+#sg-links .lk{margin:0 0 16px}
+#sg-links .lk h3{font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.9px;text-transform:uppercase;
+  color:#64727c;margin:0 0 8px}
+#sg-links ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#sg-links li{display:flex;flex-direction:column;gap:1px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+#sg-links li a{font:500 14px/1.45 Inter,system-ui,sans-serif;color:#0083a1;text-decoration:none}
+#sg-links li a:hover{text-decoration:underline}
+#sg-links li span{font:400 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9fb0bd;
+  word-break:break-all}
+</style>
+
+<section class="glance">
+<h2>The palette, at size</h2><div class="row">
+<i style="background:#004657" title="palette/teal-15 #004657"></i>
+<i style="background:#015A70" title="palette/teal-20 #015A70"></i>
+<i style="background:#0083A1" title="palette/teal-40 #0083A1"></i>
+<i style="background:#5CCDE7" title="palette/teal-70 #5CCDE7"></i>
+<i style="background:#80E7FF" title="palette/teal-80 #80E7FF"></i>
+<i style="background:#9EEDFA" title="palette/teal-85 #9EEDFA"></i>
+<i style="background:#A9F3FF" title="palette/teal-90 #A9F3FF"></i>
+<i style="background:#AEEBF9" title="palette/teal-93 #AEEBF9"></i>
+<i style="background:#BFE4EF" title="palette/teal-97 #BFE4EF"></i>
+<i style="background:#4F140D" title="palette/red-18 #4F140D"></i>
+<i style="background:#AF2D1D" title="palette/red-40 #AF2D1D"></i>
+<i style="background:#FCE2DF" title="palette/red-93 #FCE2DF"></i>
+<i style="background:#F5614E" title="palette/red-63 #F5614E"></i>
+<i style="background:#F0F8FA" title="brand/hero-ink #F0F8FA"></i>
+<i style="background:#D5E2F2" title="brand/band-text #D5E2F2"></i>
+<i style="background:#030C14" title="brand/scrim #030C14"></i>
+</div>
+<h2>The type</h2><div class="tset">
+<div style="font-family:'Heebo';font-weight:400;font-size:48px;line-height:54.00px">מידע שמעניק לכם ערך</div>
+<div style="font-family:'Heebo';font-weight:400;font-size:44px;line-height:50.00px">מידע שמעניק לכם ערך</div>
+<div style="font-family:'Heebo';font-weight:400;font-size:44px;line-height:54.00px">מידע שמעניק לכם ערך</div>
+<div style="font-family:'Heebo';font-weight:400;font-size:32px;line-height:36.00px">מידע שמעניק לכם ערך</div>
+<div style="font-family:'Heebo';font-weight:400;font-size:26px;line-height:36.00px">מידע שמעניק לכם ערך</div>
+</div>
+<h2>The five dot fields, at their real period</h2><div class="dots">
+<figure><div class="plate" style="background-color:#0C2331;background-image:radial-gradient(circle at center,rgba(92,205,231,.11) 1.05px,transparent 1.45px);background-size:24.649px 24.649px"></div><figcaption>Hero · 24.649px</figcaption></figure>
+<figure><div class="plate" style="background-color:#F6F8FA;background-image:radial-gradient(circle at center,rgba(11,22,32,.105) 1.1px,transparent 1.5px);background-size:18.2px 18.2px"></div><figcaption>Statistics · 18.2px</figcaption></figure>
+<figure><div class="plate" style="background-color:#071620;background-image:radial-gradient(circle at center,rgba(255,255,255,.78) 1.1px,transparent 1.5px);background-size:48px 48px"></div><figcaption>Promo band · 48px</figcaption></figure>
+<figure><div class="plate" style="background-color:#F3F5F7;background-image:radial-gradient(circle at center,#b8c2ca 1.1px,transparent 1.5px);background-size:56.5px 56.5px"></div><figcaption>Testimonials · 56.5px</figcaption></figure>
+<figure><div class="plate" style="background-color:#071620;background-image:radial-gradient(circle at center,rgba(255,255,255,.78) 1.1px,transparent 1.5px);background-size:38px 38px"></div><figcaption>Footer · 38px</figcaption></figure>
+</div></section>
+<nav class="tabs" aria-label="Design system sections">
+<div class="bandrow" role="tablist" aria-label="Bands">
+<button class="btab" role="tab" data-band="Foundations" aria-selected="true">Foundations<em>3</em></button>
+<button class="btab" role="tab" data-band="Styles" aria-selected="false">Styles<em>10</em></button>
+<button class="btab" role="tab" data-band="Components" aria-selected="false">Components<em>19</em></button>
+<button class="btab" role="tab" data-band="Blueprints" aria-selected="false">Blueprints<em>3</em></button>
+</div>
+<p class="banddesc" data-band="Foundations">Interaction states, and the rules that hold before any component exists.</p>
+<div class="topicrow" role="tablist" data-band="Foundations" aria-label="Foundations topics">
+<button class="ttab" role="tab" data-topic="F5" aria-selected="true" aria-controls="F5"><b>F5</b>Interaction states</button>
+<button class="ttab" role="tab" data-topic="F7" aria-selected="false" aria-controls="F7"><b>F7</b>RTL &amp; bidi</button>
+<button class="ttab" role="tab" data-topic="F8" aria-selected="false" aria-controls="F8"><b>F8</b>Latin &amp; the English site</button>
+</div>
+<p class="banddesc" data-band="Styles">Colour, shape, motion, typography and elevation — every value from the source.</p>
+<div class="topicrow" role="tablist" data-band="Styles" aria-label="Styles topics">
+<button class="ttab" role="tab" data-topic="S1" aria-selected="true" aria-controls="S1"><b>S1</b>Color</button>
+<button class="ttab" role="tab" data-topic="S2" aria-selected="false" aria-controls="S2"><b>S2</b>Elevation</button>
+<button class="ttab" role="tab" data-topic="S4" aria-selected="false" aria-controls="S4"><b>S4</b>Motion</button>
+<button class="ttab" role="tab" data-topic="S5" aria-selected="false" aria-controls="S5"><b>S5</b>Shape</button>
+<button class="ttab" role="tab" data-topic="S6" aria-selected="false" aria-controls="S6"><b>S6</b>Typography</button>
+<button class="ttab" role="tab" data-topic="S7" aria-selected="false" aria-controls="S7"><b>S7</b>Surfaces</button>
+<button class="ttab" role="tab" data-topic="S8" aria-selected="false" aria-controls="S8"><b>S8</b>Dot fields</button>
+<button class="ttab" role="tab" data-topic="S9" aria-selected="false" aria-controls="S9"><b>S9</b>Spacing</button>
+<button class="ttab" role="tab" data-topic="S10" aria-selected="false" aria-controls="S10"><b>S10</b>Type scale · mobile</button>
+<button class="ttab" role="tab" data-topic="S11" aria-selected="false" aria-controls="S11"><b>S11</b>Section grounds</button>
+</div>
+<p class="banddesc" data-band="Components">One section per component, in M3’s own page order: anatomy, states, notes, accessibility.</p>
+<div class="topicrow" role="tablist" data-band="Components" aria-label="Components topics">
+<button class="ttab" role="tab" data-topic="C1" aria-selected="true" aria-controls="C1"><b>C1</b>Button</button>
+<button class="ttab" role="tab" data-topic="C2" aria-selected="false" aria-controls="C2"><b>C2</b>Icon button</button>
+<button class="ttab" role="tab" data-topic="C3" aria-selected="false" aria-controls="C3"><b>C3</b>Card</button>
+<button class="ttab" role="tab" data-topic="C4" aria-selected="false" aria-controls="C4"><b>C4</b>Chip</button>
+<button class="ttab" role="tab" data-topic="C5" aria-selected="false" aria-controls="C5"><b>C5</b>List</button>
+<button class="ttab" role="tab" data-topic="C6" aria-selected="false" aria-controls="C6"><b>C6</b>Expandable</button>
+<button class="ttab" role="tab" data-topic="C7" aria-selected="false" aria-controls="C7"><b>C7</b>Text field</button>
+<button class="ttab" role="tab" data-topic="C8" aria-selected="false" aria-controls="C8"><b>C8</b>Top app bar</button>
+<button class="ttab" role="tab" data-topic="C9" aria-selected="false" aria-controls="C9"><b>C9</b>Carousel</button>
+<button class="ttab" role="tab" data-topic="C10" aria-selected="false" aria-controls="C10"><b>C10</b>Divider</button>
+<button class="ttab" role="tab" data-topic="C11" aria-selected="false" aria-controls="C11"><b>C11</b>Dialog</button>
+<button class="ttab" role="tab" data-topic="C12" aria-selected="false" aria-controls="C12"><b>C12</b>Dot field</button>
+<button class="ttab" role="tab" data-topic="C13" aria-selected="false" aria-controls="C13"><b>C13</b>The component sheet</button>
+<button class="ttab" role="tab" data-topic="C14" aria-selected="false" aria-controls="C14"><b>C14</b>Score gauge</button>
+<button class="ttab" role="tab" data-topic="C15" aria-selected="false" aria-controls="C15"><b>C15</b>Page sections · shared</button>
+<button class="ttab" role="tab" data-topic="C16" aria-selected="false" aria-controls="C16"><b>C16</b>Section patterns</button>
+<button class="ttab" role="tab" data-topic="C19" aria-selected="false" aria-controls="C19"><b>C19</b>Tabs</button>
+<button class="ttab" role="tab" data-topic="C20" aria-selected="false" aria-controls="C20"><b>C20</b>Chips (interactive)</button>
+<button class="ttab" role="tab" data-topic="C21" aria-selected="false" aria-controls="C21"><b>C21</b>Event-type tags</button>
+</div>
+<p class="banddesc" data-band="Blueprints">The deliberate deviations from M3, and what is still missing.</p>
+<div class="topicrow" role="tablist" data-band="Blueprints" aria-label="Blueprints topics">
+<button class="ttab" role="tab" data-topic="B2" aria-selected="true" aria-controls="B2"><b>B2</b>Against M3</button>
+<button class="ttab" role="tab" data-topic="B4" aria-selected="false" aria-controls="B4"><b>B4</b>Decisions that override the frame</button>
+<button class="ttab" role="tab" data-topic="B5" aria-selected="false" aria-controls="B5"><b>B5</b>Page templates</button>
+</div>
+</nav><main>
+<section class="topic" id="F5" role="tabpanel" data-band="Foundations" tabindex="-1" hidden>
+<div class="code">F5</div><h3>Interaction states</h3>
+<p class="intro">M3 applies a semi-transparent state layer in the content’s own colour. D&amp;B’s approved budget is tighter, so the build uses a filter rather than an overlay.</p>
+<div class="vis"><div class="states">
+<figure><span class="dbtn" style=""><i></i>צרו קשר</span><figcaption>Rest<span>no filter</span></figcaption></figure>
+<figure><span class="dbtn" style="filter:brightness(.97)"><i></i>צרו קשר</span><figcaption>Hover<span>tone ≤4% · ≤1px</span></figcaption></figure>
+<figure><span class="dbtn" style="filter:brightness(.94)"><i></i>צרו קשר</span><figcaption>Pressed<span>tone ≤6%</span></figcaption></figure>
+<figure><span class="dbtn" style="outline:2px solid #5ccde7;outline-offset:3px"><i></i>צרו קשר</span><figcaption>Focus<span>2px ring, offset 3 — page-wide</span></figcaption></figure>
+<figure><span class="dbtn" style="opacity:.38;filter:grayscale(.2)"><i></i>צרו קשר</span><figcaption>Disabled<span>container .12 · content .38</span></figcaption></figure>
+<figure><button class="dbtn live"><i></i>צרו קשר</button><figcaption>Live<span>hover · press · Tab to it</span></figcaption></figure>
+</div></div>
+<h4>M3’s values vs the approved budget</h4>
+<table><tr><th>STATE</th><th>M3 STATE LAYER</th><th>D&amp;B</th></tr>
+<tr><td>Hover</td><td>+8% opacity overlay</td><td>filter brightness(.97) · tone ≤4% · movement ≤1px</td></tr>
+<tr><td>Focus</td><td>+10% opacity overlay</td><td>2px secondary ring, offset 3, radius 6 — PAGE-WIDE</td></tr>
+<tr><td>Pressed</td><td>+10% opacity overlay</td><td>filter brightness(.94)</td></tr>
+<tr><td>Dragged</td><td>+16% opacity overlay</td><td>nothing on the page is draggable</td></tr>
+</table>
+<p class="note">movement ≤1px · tone ≤4% · no scale on a card · no rotation · no blur · no sweep · no shadow beyond a hairline · 140–260ms. At rest every option measures Δ0.00 against the static design.</p>
+<h4>State tokens</h4>
+<table><tr><th>TOKEN</th><th>VALUE</th><th>NOTE</th></tr>
+<tr><td>dnb.sys.state.hover-tone</td><td>0.04</td><td>the budget&#x27;s ceiling on tone change (M3 uses an 8% overlay)</td></tr>
+<tr><td>dnb.sys.state.pressed-tone</td><td>0.06</td><td>(M3 uses a 10% overlay)</td></tr>
+<tr><td>dnb.sys.state.disabled-container</td><td>0.12</td><td>M3&#x27;s convention, adopted — nothing on the page had a disabled state</td></tr>
+<tr><td>dnb.sys.state.disabled-content</td><td>0.38</td><td>M3&#x27;s convention, adopted</td></tr>
+<tr><td>dnb.sys.state.focus-ring-width</td><td>2</td><td>2px secondary, offset 3, radius 6 — page-wide on every a / button / input</td></tr>
+<tr><td>dnb.sys.state.focus-ring-offset</td><td>3</td><td></td></tr>
+</table>
+<div class="tag live"><b>CORRECTED</b><span>An earlier draft of this guide said the build defined no button states and focus on only two components. Both were wrong: micro/micro.css defines the button hover and active, the card hover and active, the link and FAQ hovers, and a page-wide focus-visible ring on every a / button / input inside #frame. Only DISABLED was genuinely missing.</span></div>
+</section>
+<section class="topic" id="F7" role="tabpanel" data-band="Foundations" tabindex="-1" hidden>
+<div class="code">F7</div><h3>RTL &amp; bidi</h3>
+<p class="intro">The desktop canvas lays out LEFT-TO-RIGHT and only the text leaves are RTL. That is not a shortcut — it is what the Figma frame does, and every attempt to make the page natively RTL mirrors rows that the design does not mirror.</p>
+<h4>THE BASE DIRECTION IS DIFFERENT ON DESKTOP AND MOBILE</h4>
+<table><tr><th>SURFACE</th><th>BASE</th><th>WHY</th></tr>
+<tr><td>index.html</td><td>direction: ltr</td><td>Every box is placed at its Figma x. Figma orders children by ascending x, so an RTL container silently mirrors every row.</td></tr>
+<tr><td>text leaves only</td><td>direction: rtl</td><td>Applied leaf by leaf, never to a container.</td></tr>
+<tr><td>mobile.html</td><td>direction: rtl</td><td>Nothing on mobile is positioned from frame coordinates, so there is no reason to fight the natural direction.</td></tr>
+</table>
+<p class="note">What the LTR base cost when it was got wrong: the logo landed on the wrong side, the six client logos ran in reverse, and the stat pair 500M+ / 90% swapped places. None of those look like a direction bug — they look like three separate mistakes.</p>
+<h4>SOURCE ORDER MUST BE LOGICAL ORDER</h4>
+<p class="note">A leading or trailing neutral character — a period, a comma, a question mark — takes the PARAGRAPH direction, not the direction of the text beside it. The footer heading was written &quot;?למה D&amp;B&quot; with the mark first in source, and it rendered with the mark at the start of the line. Write the logical order and let the bidi algorithm place it.</p>
+<p class="note">Only two leaves on the whole page actually render differently with direction:rtl on the leaf — the industries lede (the period moved 556px to the correct end) and the header&#x27;s &quot;למה D&amp;B?&quot; (the question mark, 58.9px). Checked by flipping all 47 Hebrew leaves and measuring the last glyph. Everything else is unaffected, so do not apply it broadly.</p>
+<h4>TWO TRAPS THAT LOOK LIKE PAINT BUGS</h4>
+<p class="note">A flex container splits an inline run into a separate item. Every mobile &lt;summary&gt; is display:flex with space-between, so the FAQ question &quot;האם פתרונות המידע כוללים &lt;span dir=ltr&gt;AI&lt;/span&gt;?&quot; became three flex items pushed to opposite ends of the row. Wrap the whole label in one span.</p>
+<p class="note">A flex row must not be RTL. #header .mainnav a is a flex row; direction:rtl there sends its chevron to the other side of the label.</p>
+<h4>THE FOOTER IS WRITTEN BACKWARDS ON PURPOSE</h4>
+<p class="note">Base is LTR, so DOM order is left-to-right and the site map&#x27;s FIRST entry would land at the smallest x — last for a Hebrew reader. Every footer row&#x27;s DOM order is written reversed. The nine industry links are one column-count:3 flow with direction:rtl on the container, so the tracks fill right-to-left; without it, industry #1 lands in the track that is read last.</p>
+</section>
+<section class="topic" id="F8" role="tabpanel" data-band="Foundations" tabindex="-1" hidden>
+<div class="code">F8</div><h3>Latin &amp; the English site</h3>
+<p class="intro">The client asked about Manrope. The real question is the ENGLISH SITE, and that changes the answer: Manrope costs nothing, and the English site costs a reflow pass that costs the same with any font.</p>
+<h4>THE NUMBERS, MEASURED — NOT ESTIMATED</h4>
+<table><tr><th>WHAT</th><th>FIGURE</th><th>AGAINST</th></tr>
+<tr><td>English vs the Hebrew it replaces</td><td>+46.5% average, −16% to +128%</td><td>Heebo as the Hebrew baseline</td></tr>
+<tr><td>Manrope vs Heebo&#x27;s own Latin</td><td>+3.4% at weight 400, +4.9% at 500</td><td>per string 2.7%–8.1%</td></tr>
+<tr><td>Worst case</td><td>&quot;בנייה, תשתיות ונדל״ן&quot; → &quot;Construction, infrastructure &amp; real estate&quot;</td><td>+128%</td></tr>
+<tr><td>Best case</td><td>&quot;לכל המאמרים&quot; → &quot;All articles&quot;</td><td>−16%</td></tr>
+</table>
+<p class="note">So the font is a 3–5% variable inside a 47% problem. It is not what decides a schedule.</p>
+<h4>THE REAL COST IS THAT THIS BUILD HAS NO HEADROOM</h4>
+<p class="note">It is a fixed 1440 canvas that holds its composition with nowrap. Across all 160 text leaves:</p>
+<table><tr><th>SLACK BEFORE OVERFLOW</th><th>LEAVES</th><th>AT +46.5%</th></tr>
+<tr><td>already over</td><td>1</td><td>broken today</td></tr>
+<tr><td>under 10%</td><td>21</td><td>breaks</td></tr>
+<tr><td>10–25%</td><td>15</td><td>breaks</td></tr>
+<tr><td>25–50%</td><td>13</td><td>breaks</td></tr>
+<tr><td>over 50%</td><td>87</td><td>mostly survives</td></tr>
+<tr><td>wraps freely</td><td>23</td><td>no risk</td></tr>
+</table>
+<p class="note">137 of 160 leaves are nowrap (86%) and 50 have under 50% slack — the hero H1, three section H2s, the industries sector rows, the solution-card body copy, the footer column headings, the stat captions, the quote attributions and the hero data chips.</p>
+<h4>TWO PATHS, AND THE CHOICE IS NOT THE FONT</h4>
+<p class="note">Reuse the 1440 boxes — each of those 50 leaves needs its own decision (smaller type, a second line, or shorter English copy), with copy in the loop, and every box that gains a line pushes everything below it down. Or give it a reflowed layout — drop nowrap, let boxes size to content — which is a proper design pass on an English version. Same scope whichever Latin font wins.</p>
+<p class="note">Manrope itself: OFL, one variable axis wght 200–800. Subset to latin and preload, or you ship cyrillic + greek + vietnamese for nothing. Since Atlas DL was dropped, Heebo&#x27;s own Latin is the incumbent — which makes Manrope a genuine LOOK decision rather than an extra dependency.</p>
+<div class="tag gap"><b>GAP</b><span>OPEN: does the English site reuse the 1440 canvas or get a reflowed layout? That is the schedule decision, and it is still with the client.</span></div>
+</section>
+<section class="topic" id="S1" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S1</div><h3>Color</h3>
+<p class="intro">M3 defines 26 colour roles in six groups. D&amp;B now fills all six: the error family was derived from the design’s own red #F5614E (the risk-card status dot) at M3’s tone positions 40 / 100 / 93 / 18.</p>
+<div class="vis">
+<div class="grp">Teal — the brand ramp</div><div class="swgrid">
+<figure><div class="chip" style="background:#004657;color:#fff">#004657</div><figcaption>teal-15<span>dnb.ref.palette/teal-15</span></figcaption></figure>
+<figure><div class="chip" style="background:#015A70;color:#fff">#015A70</div><figcaption>teal-20<span>dnb.ref.palette/teal-20</span></figcaption></figure>
+<figure><div class="chip" style="background:#0083A1;color:#fff">#0083A1</div><figcaption>teal-40<span>dnb.ref.palette/teal-40</span></figcaption></figure>
+<figure><div class="chip" style="background:#5CCDE7;color:#000">#5CCDE7</div><figcaption>teal-70<span>dnb.ref.palette/teal-70</span></figcaption></figure>
+<figure><div class="chip" style="background:#80E7FF;color:#000">#80E7FF</div><figcaption>teal-80<span>dnb.ref.palette/teal-80</span></figcaption></figure>
+<figure><div class="chip" style="background:#9EEDFA;color:#000">#9EEDFA</div><figcaption>teal-85<span>dnb.ref.palette/teal-85</span></figcaption></figure>
+<figure><div class="chip" style="background:#A9F3FF;color:#000">#A9F3FF</div><figcaption>teal-90<span>dnb.ref.palette/teal-90</span></figcaption></figure>
+<figure><div class="chip" style="background:#AEEBF9;color:#000">#AEEBF9</div><figcaption>teal-93<span>dnb.ref.palette/teal-93</span></figcaption></figure>
+<figure><div class="chip" style="background:#BFE4EF;color:#000">#BFE4EF</div><figcaption>teal-97<span>dnb.ref.palette/teal-97</span></figcaption></figure>
+</div>
+<div class="grp">Red — the error family, derived from the design’s own #F5614E</div><div class="swgrid">
+<figure><div class="chip" style="background:#4F140D;color:#fff">#4F140D</div><figcaption>red-18<span>dnb.ref.palette/red-18</span></figcaption></figure>
+<figure><div class="chip" style="background:#AF2D1D;color:#fff">#AF2D1D</div><figcaption>red-40<span>dnb.ref.palette/red-40</span></figcaption></figure>
+<figure><div class="chip" style="background:#FCE2DF;color:#000">#FCE2DF</div><figcaption>red-93<span>dnb.ref.palette/red-93</span></figcaption></figure>
+<figure><div class="chip" style="background:#F5614E;color:#fff">#F5614E</div><figcaption>red-63<span>dnb.ref.palette/red-63</span></figcaption></figure>
+</div>
+<div class="grp">Neutral — ground to ink</div><div class="swgrid">
+<figure><div class="chip" style="background:#000000;color:#fff">#000000</div><figcaption>0<span>dnb.ref.neutral/0</span></figcaption></figure>
+<figure><div class="chip" style="background:#071620;color:#fff">#071620</div><figcaption>4<span>dnb.ref.neutral/4</span></figcaption></figure>
+<figure><div class="chip" style="background:#171717;color:#fff">#171717</div><figcaption>9<span>dnb.ref.neutral/9</span></figcaption></figure>
+<figure><div class="chip" style="background:#121212;color:#fff">#121212</div><figcaption>11<span>dnb.ref.neutral/11</span></figcaption></figure>
+<figure><div class="chip" style="background:#1A1C1C;color:#fff">#1A1C1C</div><figcaption>12<span>dnb.ref.neutral/12</span></figcaption></figure>
+<figure><div class="chip" style="background:#283032;color:#fff">#283032</div><figcaption>16<span>dnb.ref.neutral/16</span></figcaption></figure>
+<figure><div class="chip" style="background:#26333D;color:#fff">#26333D</div><figcaption>18<span>dnb.ref.neutral/18</span></figcaption></figure>
+<figure><div class="chip" style="background:#2F3B45;color:#fff">#2F3B45</div><figcaption>20<span>dnb.ref.neutral/20</span></figcaption></figure>
+<figure><div class="chip" style="background:#51606B;color:#fff">#51606B</div><figcaption>34<span>dnb.ref.neutral/34</span></figcaption></figure>
+<figure><div class="chip" style="background:#5B6875;color:#fff">#5B6875</div><figcaption>40<span>dnb.ref.neutral/40</span></figcaption></figure>
+<figure><div class="chip" style="background:#64727C;color:#fff">#64727C</div><figcaption>42<span>dnb.ref.neutral/42</span></figcaption></figure>
+<figure><div class="chip" style="background:#8FA2AF;color:#fff">#8FA2AF</div><figcaption>62<span>dnb.ref.neutral/62</span></figcaption></figure>
+<figure><div class="chip" style="background:#9FB0BD;color:#000">#9FB0BD</div><figcaption>68<span>dnb.ref.neutral/68</span></figcaption></figure>
+<figure><div class="chip" style="background:#CFE0EA;color:#000">#CFE0EA</div><figcaption>82<span>dnb.ref.neutral/82</span></figcaption></figure>
+<figure><div class="chip" style="background:#F1F3F5;color:#000">#F1F3F5</div><figcaption>94<span>dnb.ref.neutral/94</span></figcaption></figure>
+<figure><div class="chip" style="background:#F3F5F7;color:#000">#F3F5F7</div><figcaption>95<span>dnb.ref.neutral/95</span></figcaption></figure>
+<figure><div class="chip" style="background:#F5F5F5;color:#000">#F5F5F5</div><figcaption>96<span>dnb.ref.neutral/96</span></figcaption></figure>
+<figure><div class="chip" style="background:#F6F8FA;color:#000">#F6F8FA</div><figcaption>97<span>dnb.ref.neutral/97</span></figcaption></figure>
+<figure><div class="chip" style="background:#F8FAFC;color:#000">#F8FAFC</div><figcaption>98<span>dnb.ref.neutral/98</span></figcaption></figure>
+<figure><div class="chip" style="background:#FCFCFC;color:#000">#FCFCFC</div><figcaption>99<span>dnb.ref.neutral/99</span></figcaption></figure>
+<figure><div class="chip" style="background:#FCFDFE;color:#000">#FCFDFE</div><figcaption>99b<span>dnb.ref.neutral/99b</span></figcaption></figure>
+<figure><div class="chip" style="background:#FFFFFF;color:#000">#FFFFFF</div><figcaption>100<span>dnb.ref.neutral/100</span></figcaption></figure>
+<figure><div class="chip" style="background:#474747;color:#fff">#474747</div><figcaption>28<span>dnb.ref.neutral/28</span></figcaption></figure>
+<figure><div class="chip" style="background:#E6E6E6;color:#000">#E6E6E6</div><figcaption>90<span>dnb.ref.neutral/90</span></figcaption></figure>
+</div>
+<div class="grp">Brand one-offs</div><div class="swgrid">
+<figure><div class="chip" style="background:#F0F8FA;color:#000">#F0F8FA</div><figcaption>hero-ink<span>dnb.ref.brand/hero-ink</span></figcaption></figure>
+<figure><div class="chip" style="background:#D5E2F2;color:#000">#D5E2F2</div><figcaption>band-text<span>dnb.ref.brand/band-text</span></figcaption></figure>
+<figure><div class="chip" style="background:#030C14;color:#fff">#030C14</div><figcaption>scrim<span>dnb.ref.brand/scrim</span></figcaption></figure>
+</div>
+</div>
+<h4>Tier 2 · system roles</h4>
+<div class="vis"><div class="rolegrid">
+<figure><i style="background:#0083A1"></i><div><b>primary</b><span>#0083A1 · every eyebrow (dot AND word), the stat figures, the open industries chip, link hover — 22 uses</span></div></figure>
+<figure><i style="background:#FFFFFF"></i><div><b>on-primary</b><span>#FFFFFF · the white arrow on the open industries chip</span></div></figure>
+<figure><i style="background:#9EEDFA"></i><div><b>primary-container</b><span>#9EEDFA · button fill on dark grounds — 9 uses</span></div></figure>
+<figure><i style="background:#283032"></i><div><b>on-primary-container</b><span>#283032 · button label</span></div></figure>
+<figure><i style="background:#5CCDE7"></i><div><b>secondary</b><span>#5CCDE7 · accent dots on light grounds, the focus ring, the active pagination dot</span></div></figure>
+<figure><i style="background:#171717"></i><div><b>on-secondary</b><span>#171717 · label on a secondary fill</span></div></figure>
+<figure><i style="background:#80E7FF"></i><div><b>tertiary</b><span>#80E7FF · the hero and CTA button fill</span></div></figure>
+<figure><i style="background:#283032"></i><div><b>on-tertiary</b><span>#283032 · button label on tertiary</span></div></figure>
+<figure><i style="background:#AF2D1D"></i><div><b>error</b><span>#AF2D1D · NEW — error text and icons. 6.41:1 on surface, 5.99:1 on container-high</span></div></figure>
+<figure><i style="background:#FFFFFF"></i><div><b>on-error</b><span>#FFFFFF · NEW — content on an error fill. 6.53:1</span></div></figure>
+<figure><i style="background:#FCE2DF"></i><div><b>error-container</b><span>#FCE2DF · NEW — error fill. Needs a 1px error outline at 24% to be visible on a light surface</span></div></figure>
+<figure><i style="background:#4F140D"></i><div><b>on-error-container</b><span>#4F140D · NEW — content on an error fill. 11.88:1</span></div></figure>
+<figure><i style="background:#FCFDFE"></i><div><b>surface</b><span>#FCFDFE · the page ground</span></div></figure>
+<figure><i style="background:#FFFFFF"></i><div><b>surface-container-lowest</b><span>#FFFFFF · —</span></div></figure>
+<figure><i style="background:#FCFCFC"></i><div><b>surface-container-low</b><span>#FCFCFC · testimonials band</span></div></figure>
+<figure><i style="background:#F8FAFC"></i><div><b>surface-container</b><span>#F8FAFC · FAQ card, stats gradient start</span></div></figure>
+<figure><i style="background:#F5F5F5"></i><div><b>surface-container-high</b><span>#F5F5F5 · industries</span></div></figure>
+<figure><i style="background:#F3F5F7"></i><div><b>surface-container-highest</b><span>#F3F5F7 · FAQ section, card gradient end</span></div></figure>
+<figure><i style="background:#000000"></i><div><b>on-surface</b><span>#000000 · section headlines — 26 uses</span></div></figure>
+<figure><i style="background:#51606B"></i><div><b>on-surface-variant</b><span>#51606B · section lede at 20px</span></div></figure>
+<figure><i style="background:#64727C"></i><div><b>on-surface-variant-2</b><span>#64727C · industries description at 16px</span></div></figure>
+<figure><i style="background:#071620"></i><div><b>inverse-surface</b><span>#071620 · promotional band and footer</span></div></figure>
+<figure><i style="background:#9FB0BD"></i><div><b>on-inverse-surface</b><span>#9FB0BD · footer links — the single most-used colour on the page, 36 uses</span></div></figure>
+<figure><i style="background:#8FA2AF"></i><div><b>on-inverse-surface-variant</b><span>#8FA2AF · footer brand paragraph</span></div></figure>
+<figure><i style="background:#CFE0EA"></i><div><b>on-inverse-surface-hover</b><span>#CFE0EA · footer and legal link hover</span></div></figure>
+<figure><i style="background:#F0F8FA"></i><div><b>hero-headline</b><span>#F0F8FA · the hero H1 — not pure white</span></div></figure>
+<figure><i style="background:#A9F3FF"></i><div><b>hero-tab</b><span>#A9F3FF · hero tab labels</span></div></figure>
+<figure><i style="background:#BFE4EF"></i><div><b>icon-on-dark</b><span>#BFE4EF · the icon-button arrow on the dark card</span></div></figure>
+<figure><i style="background:#015A70"></i><div><b>card-dark-from</b><span>#015A70 · the dark solution card, gradient start</span></div></figure>
+<figure><i style="background:#004657"></i><div><b>card-dark-to</b><span>#004657 · the dark solution card, gradient end</span></div></figure>
+<figure><i style="background:#030C14"></i><div><b>scrim</b><span>#030C14 · the hero scrim, five stops</span></div></figure>
+<figure><i style="background:#474747"></i><div><b>text-attribution</b><span>#474747 · testimonial attribution — recorded 30/11</span></div></figure>
+<figure><i style="background:#E6E6E6"></i><div><b>hero-sub</b><span>#E6E6E6 · hero sub-headline on the dark ground — recorded 30/11</span></div></figure>
+<figure><i style="background:#D5E2F2"></i><div><b>band-text</b><span>#D5E2F2 · promo band paragraph on dark — recorded 30/11</span></div></figure>
+</div></div>
+<h4>Tier 1 · reference primitives</h4>
+<table><tr><th>TOKEN</th><th>VALUE</th></tr>
+<tr><td>dnb.ref.palette/teal-15</td><td><span class="sw"><i style="background:#004657"></i>#004657</span></td></tr>
+<tr><td>dnb.ref.palette/teal-20</td><td><span class="sw"><i style="background:#015A70"></i>#015A70</span></td></tr>
+<tr><td>dnb.ref.palette/teal-40</td><td><span class="sw"><i style="background:#0083A1"></i>#0083A1</span></td></tr>
+<tr><td>dnb.ref.palette/teal-70</td><td><span class="sw"><i style="background:#5CCDE7"></i>#5CCDE7</span></td></tr>
+<tr><td>dnb.ref.palette/teal-80</td><td><span class="sw"><i style="background:#80E7FF"></i>#80E7FF</span></td></tr>
+<tr><td>dnb.ref.palette/teal-85</td><td><span class="sw"><i style="background:#9EEDFA"></i>#9EEDFA</span></td></tr>
+<tr><td>dnb.ref.palette/teal-90</td><td><span class="sw"><i style="background:#A9F3FF"></i>#A9F3FF</span></td></tr>
+<tr><td>dnb.ref.palette/teal-93</td><td><span class="sw"><i style="background:#AEEBF9"></i>#AEEBF9</span></td></tr>
+<tr><td>dnb.ref.palette/teal-97</td><td><span class="sw"><i style="background:#BFE4EF"></i>#BFE4EF</span></td></tr>
+<tr><td>dnb.ref.palette/red-18</td><td><span class="sw"><i style="background:#4F140D"></i>#4F140D</span></td></tr>
+<tr><td>dnb.ref.palette/red-40</td><td><span class="sw"><i style="background:#AF2D1D"></i>#AF2D1D</span></td></tr>
+<tr><td>dnb.ref.palette/red-93</td><td><span class="sw"><i style="background:#FCE2DF"></i>#FCE2DF</span></td></tr>
+<tr><td>dnb.ref.palette/red-63</td><td><span class="sw"><i style="background:#F5614E"></i>#F5614E</span></td></tr>
+<tr><td>dnb.ref.neutral/0</td><td><span class="sw"><i style="background:#000000"></i>#000000</span></td></tr>
+<tr><td>dnb.ref.neutral/4</td><td><span class="sw"><i style="background:#071620"></i>#071620</span></td></tr>
+<tr><td>dnb.ref.neutral/9</td><td><span class="sw"><i style="background:#171717"></i>#171717</span></td></tr>
+<tr><td>dnb.ref.neutral/11</td><td><span class="sw"><i style="background:#121212"></i>#121212</span></td></tr>
+<tr><td>dnb.ref.neutral/12</td><td><span class="sw"><i style="background:#1A1C1C"></i>#1A1C1C</span></td></tr>
+<tr><td>dnb.ref.neutral/16</td><td><span class="sw"><i style="background:#283032"></i>#283032</span></td></tr>
+<tr><td>dnb.ref.neutral/18</td><td><span class="sw"><i style="background:#26333D"></i>#26333D</span></td></tr>
+<tr><td>dnb.ref.neutral/20</td><td><span class="sw"><i style="background:#2F3B45"></i>#2F3B45</span></td></tr>
+<tr><td>dnb.ref.neutral/34</td><td><span class="sw"><i style="background:#51606B"></i>#51606B</span></td></tr>
+<tr><td>dnb.ref.neutral/40</td><td><span class="sw"><i style="background:#5B6875"></i>#5B6875</span></td></tr>
+<tr><td>dnb.ref.neutral/42</td><td><span class="sw"><i style="background:#64727C"></i>#64727C</span></td></tr>
+<tr><td>dnb.ref.neutral/62</td><td><span class="sw"><i style="background:#8FA2AF"></i>#8FA2AF</span></td></tr>
+<tr><td>dnb.ref.neutral/68</td><td><span class="sw"><i style="background:#9FB0BD"></i>#9FB0BD</span></td></tr>
+<tr><td>dnb.ref.neutral/82</td><td><span class="sw"><i style="background:#CFE0EA"></i>#CFE0EA</span></td></tr>
+<tr><td>dnb.ref.neutral/94</td><td><span class="sw"><i style="background:#F1F3F5"></i>#F1F3F5</span></td></tr>
+<tr><td>dnb.ref.neutral/95</td><td><span class="sw"><i style="background:#F3F5F7"></i>#F3F5F7</span></td></tr>
+<tr><td>dnb.ref.neutral/96</td><td><span class="sw"><i style="background:#F5F5F5"></i>#F5F5F5</span></td></tr>
+<tr><td>dnb.ref.neutral/97</td><td><span class="sw"><i style="background:#F6F8FA"></i>#F6F8FA</span></td></tr>
+<tr><td>dnb.ref.neutral/98</td><td><span class="sw"><i style="background:#F8FAFC"></i>#F8FAFC</span></td></tr>
+<tr><td>dnb.ref.neutral/99</td><td><span class="sw"><i style="background:#FCFCFC"></i>#FCFCFC</span></td></tr>
+<tr><td>dnb.ref.neutral/99b</td><td><span class="sw"><i style="background:#FCFDFE"></i>#FCFDFE</span></td></tr>
+<tr><td>dnb.ref.neutral/100</td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td></tr>
+<tr><td>dnb.ref.brand/hero-ink</td><td><span class="sw"><i style="background:#F0F8FA"></i>#F0F8FA</span></td></tr>
+<tr><td>dnb.ref.neutral/28</td><td><span class="sw"><i style="background:#474747"></i>#474747</span></td></tr>
+<tr><td>dnb.ref.neutral/90</td><td><span class="sw"><i style="background:#E6E6E6"></i>#E6E6E6</span></td></tr>
+<tr><td>dnb.ref.brand/band-text</td><td><span class="sw"><i style="background:#D5E2F2"></i>#D5E2F2</span></td></tr>
+<tr><td>dnb.ref.brand/scrim</td><td><span class="sw"><i style="background:#030C14"></i>#030C14</span></td></tr>
+</table>
+<h4>Tier 2 · the same roles, as values</h4>
+<table><tr><th>ROLE (M3 NAME)</th><th>VALUE</th><th>WHERE</th></tr>
+<tr><td>dnb.sys.color.primary</td><td><span class="sw"><i style="background:#0083A1"></i>#0083A1</span></td><td>every eyebrow (dot AND word), the stat figures, the open industries chip, link hover — 22 uses</td></tr>
+<tr><td>dnb.sys.color.on-primary</td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td>the white arrow on the open industries chip</td></tr>
+<tr><td>dnb.sys.color.primary-container</td><td><span class="sw"><i style="background:#9EEDFA"></i>#9EEDFA</span></td><td>button fill on dark grounds — 9 uses</td></tr>
+<tr><td>dnb.sys.color.on-primary-container</td><td><span class="sw"><i style="background:#283032"></i>#283032</span></td><td>button label</td></tr>
+<tr><td>dnb.sys.color.secondary</td><td><span class="sw"><i style="background:#5CCDE7"></i>#5CCDE7</span></td><td>accent dots on light grounds, the focus ring, the active pagination dot</td></tr>
+<tr><td>dnb.sys.color.on-secondary</td><td><span class="sw"><i style="background:#171717"></i>#171717</span></td><td>label on a secondary fill</td></tr>
+<tr><td>dnb.sys.color.tertiary</td><td><span class="sw"><i style="background:#80E7FF"></i>#80E7FF</span></td><td>the hero and CTA button fill</td></tr>
+<tr><td>dnb.sys.color.on-tertiary</td><td><span class="sw"><i style="background:#283032"></i>#283032</span></td><td>button label on tertiary</td></tr>
+<tr><td>dnb.sys.color.error</td><td><span class="sw"><i style="background:#AF2D1D"></i>#AF2D1D</span></td><td>NEW — error text and icons. 6.41:1 on surface, 5.99:1 on container-high</td></tr>
+<tr><td>dnb.sys.color.on-error</td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td>NEW — content on an error fill. 6.53:1</td></tr>
+<tr><td>dnb.sys.color.error-container</td><td><span class="sw"><i style="background:#FCE2DF"></i>#FCE2DF</span></td><td>NEW — error fill. Needs a 1px error outline at 24% to be visible on a light surface</td></tr>
+<tr><td>dnb.sys.color.on-error-container</td><td><span class="sw"><i style="background:#4F140D"></i>#4F140D</span></td><td>NEW — content on an error fill. 11.88:1</td></tr>
+<tr><td>dnb.sys.color.surface</td><td><span class="sw"><i style="background:#FCFDFE"></i>#FCFDFE</span></td><td>the page ground</td></tr>
+<tr><td>dnb.sys.color.surface-container-lowest</td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td>—</td></tr>
+<tr><td>dnb.sys.color.surface-container-low</td><td><span class="sw"><i style="background:#FCFCFC"></i>#FCFCFC</span></td><td>testimonials band</td></tr>
+<tr><td>dnb.sys.color.surface-container</td><td><span class="sw"><i style="background:#F8FAFC"></i>#F8FAFC</span></td><td>FAQ card, stats gradient start</td></tr>
+<tr><td>dnb.sys.color.surface-container-high</td><td><span class="sw"><i style="background:#F5F5F5"></i>#F5F5F5</span></td><td>industries</td></tr>
+<tr><td>dnb.sys.color.surface-container-highest</td><td><span class="sw"><i style="background:#F3F5F7"></i>#F3F5F7</span></td><td>FAQ section, card gradient end</td></tr>
+<tr><td>dnb.sys.color.on-surface</td><td><span class="sw"><i style="background:#000000"></i>#000000</span></td><td>section headlines — 26 uses</td></tr>
+<tr><td>dnb.sys.color.on-surface-variant</td><td><span class="sw"><i style="background:#51606B"></i>#51606B</span></td><td>section lede at 20px</td></tr>
+<tr><td>dnb.sys.color.on-surface-variant-2</td><td><span class="sw"><i style="background:#64727C"></i>#64727C</span></td><td>industries description at 16px</td></tr>
+<tr><td>dnb.sys.color.inverse-surface</td><td><span class="sw"><i style="background:#071620"></i>#071620</span></td><td>promotional band and footer</td></tr>
+<tr><td>dnb.sys.color.on-inverse-surface</td><td><span class="sw"><i style="background:#9FB0BD"></i>#9FB0BD</span></td><td>footer links — the single most-used colour on the page, 36 uses</td></tr>
+<tr><td>dnb.sys.color.on-inverse-surface-variant</td><td><span class="sw"><i style="background:#8FA2AF"></i>#8FA2AF</span></td><td>footer brand paragraph</td></tr>
+<tr><td>dnb.sys.color.on-inverse-surface-hover</td><td><span class="sw"><i style="background:#CFE0EA"></i>#CFE0EA</span></td><td>footer and legal link hover</td></tr>
+<tr><td>dnb.sys.color.hero-headline</td><td><span class="sw"><i style="background:#F0F8FA"></i>#F0F8FA</span></td><td>the hero H1 — not pure white</td></tr>
+<tr><td>dnb.sys.color.hero-tab</td><td><span class="sw"><i style="background:#A9F3FF"></i>#A9F3FF</span></td><td>hero tab labels</td></tr>
+<tr><td>dnb.sys.color.icon-on-dark</td><td><span class="sw"><i style="background:#BFE4EF"></i>#BFE4EF</span></td><td>the icon-button arrow on the dark card</td></tr>
+<tr><td>dnb.sys.color.card-dark-from</td><td><span class="sw"><i style="background:#015A70"></i>#015A70</span></td><td>the dark solution card, gradient start</td></tr>
+<tr><td>dnb.sys.color.card-dark-to</td><td><span class="sw"><i style="background:#004657"></i>#004657</span></td><td>the dark solution card, gradient end</td></tr>
+<tr><td>dnb.sys.color.scrim</td><td><span class="sw"><i style="background:#030C14"></i>#030C14</span></td><td>the hero scrim, five stops</td></tr>
+<tr><td>dnb.sys.color.text-attribution</td><td><span class="sw"><i style="background:#474747"></i>#474747</span></td><td>testimonial attribution — recorded 30/11</td></tr>
+<tr><td>dnb.sys.color.hero-sub</td><td><span class="sw"><i style="background:#E6E6E6"></i>#E6E6E6</span></td><td>hero sub-headline on the dark ground — recorded 30/11</td></tr>
+<tr><td>dnb.sys.color.band-text</td><td><span class="sw"><i style="background:#D5E2F2"></i>#D5E2F2</span></td><td>promo band paragraph on dark — recorded 30/11</td></tr>
+</table>
+</section>
+<section class="topic" id="S2" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S2</div><h3>Elevation</h3>
+<p class="intro">M3 defines levels 0–5. D&amp;B uses level 0 throughout and substitutes a hairline. Recorded as a decision, not an omission.</p>
+<div class="vis"><div class="elev">
+<figure><div class="card" style="box-shadow:inset 0 0 0 .957px rgba(33,33,33,.1)"></div><figcaption>D&amp;B — the hairline<span>inset 0 0 0 .957px rgba(33,33,33,.1) · level 0</span></figcaption></figure>
+<figure><div class="card" style="box-shadow:0 1px 2px rgba(0,0,0,.30),0 1px 3px 1px rgba(0,0,0,.15)"></div><figcaption>M3 — level 1, for comparison<span>not used anywhere on the page</span></figcaption></figure>
+<figure><div class="card"></div><figcaption>level 0<span>the default everywhere</span></figcaption></figure>
+</div></div>
+<table><tr><th>TOKEN</th><th>VALUE</th><th>NOTE</th></tr>
+<tr><td>dnb.sys.elevation.level-0</td><td>0</td><td>everything — D&amp;B has no elevation scale</td></tr>
+<tr><td>dnb.sys.elevation.hairline-width</td><td>0.957</td><td>the depth cue: an INSET shadow, never a border</td></tr>
+<tr><td>dnb.sys.elevation.hover-blur-max</td><td>8</td><td>the APPROVED hover ambient is 0 2px 8px -4px — micro option 3, client-signed-off. Anything blurrier is the &#x27;shadow hover effect&#x27; the client has rejected three times.</td></tr>
+<tr><td>dnb.sys.elevation.hover-alpha-max</td><td>0.26</td><td>10% on a light card, 26% on the one dark card (it needs more to register at all). A hover shadow past this is out of budget.</td></tr>
+</table>
+<p class="note">The hairline is an INSET SHADOW, never a border. With box-sizing:border-box a 1px border pushes every absolutely-placed child 1px inward — that is what hid the #c-data hairline and moved the hero button’s badge.</p>
+</section>
+<section class="topic" id="S4" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S4</div><h3>Motion</h3>
+<p class="intro">One easing curve for the system, one for the micro-interactions, and a duration set. Everything continuous is gated on html[data-motion=&quot;on&quot;]; every animation honours prefers-reduced-motion.</p>
+<div class="vis"><div class="ease">
+<figure><div class="track"><i style="--run:calc(100% - 42px);animation-timing-function:cubic-bezier(.19, 1, .22, 1)"></i></div><svg viewBox="-6 -6 112 112" width="150" height="150" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0" stroke="rgba(0,0,0,.14)" stroke-dasharray="3 4"/><path d="M0,100 C 19.0,0.0 22.0,0.0 100,0" fill="none" stroke="#0083a1" stroke-width="3"/><circle cx="19.0" cy="0.0" r="3" fill="#5ccde7"/><circle cx="22.0" cy="0.0" r="3" fill="#5ccde7"/></svg><figcaption>easing-emphasized<code>cubic-bezier(.19, 1, .22, 1)</code>the one curve in the system</figcaption></figure>
+<figure><div class="track"><i style="--run:calc(100% - 42px);animation-timing-function:cubic-bezier(.4, 0, .6, 1)"></i></div><svg viewBox="-6 -6 112 112" width="150" height="150" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0" stroke="rgba(0,0,0,.14)" stroke-dasharray="3 4"/><path d="M0,100 C 40.0,100.0 60.0,0.0 100,0" fill="none" stroke="#0083a1" stroke-width="3"/><circle cx="40.0" cy="100.0" r="3" fill="#5ccde7"/><circle cx="60.0" cy="0.0" r="3" fill="#5ccde7"/></svg><figcaption>easing-standard<code>cubic-bezier(.4, 0, .6, 1)</code>the micro-interaction transitions</figcaption></figure>
+</div>
+<div class="grp">Durations, to scale</div><div class="durs">
+<div class="dur"><b>duration-micro</b><i style="width:87px"></i><span>140ms · card background and border</span></div>
+<div class="dur"><b>duration-short</b><i style="width:99px"></i><span>160ms · button filter, link colour, FAQ ground</span></div>
+<div class="dur"><b>duration-badge</b><i style="width:112px"></i><span>180ms · the button badge nudge</span></div>
+<div class="dur"><b>duration-tag</b><i style="width:124px"></i><span>200ms · the guides tag nudge</span></div>
+<div class="dur"><b>duration-medium</b><i style="width:211px"></i><span>340ms · the arrow fly-through transform</span></div>
+<div class="dur"><b>duration-long</b><i style="width:341px"></i><span>550ms · the entrance rise</span></div>
+<div class="dur"><b>duration-settle</b><i style="width:558px"></i><span>900ms · after which the entrance driver strips its classes</span></div>
+<div class="dur"><b>stagger-cascade</b><i style="width:37px"></i><span>60ms · between parts in one entrance batch</span></div>
+<div class="dur"><b>stagger-dot</b><i style="width:10px"></i><span>16ms · between dots in the arrow fly-through</span></div>
+</div></div>
+<table><tr><th>TOKEN</th><th>VALUE</th><th>USED BY</th></tr>
+<tr><td>dnb.sys.motion.easing-emphasized</td><td>cubic-bezier(.19, 1, .22, 1)</td><td>the one curve in the system</td></tr>
+<tr><td>dnb.sys.motion.easing-standard</td><td>cubic-bezier(.4, 0, .6, 1)</td><td>the micro-interaction transitions</td></tr>
+<tr><td>dnb.sys.motion.duration-micro</td><td>140ms</td><td>card background and border</td></tr>
+<tr><td>dnb.sys.motion.duration-short</td><td>160ms</td><td>button filter, link colour, FAQ ground</td></tr>
+<tr><td>dnb.sys.motion.duration-badge</td><td>180ms</td><td>the button badge nudge</td></tr>
+<tr><td>dnb.sys.motion.duration-tag</td><td>200ms</td><td>the guides tag nudge</td></tr>
+<tr><td>dnb.sys.motion.duration-medium</td><td>340ms</td><td>the arrow fly-through transform</td></tr>
+<tr><td>dnb.sys.motion.duration-long</td><td>550ms</td><td>the entrance rise</td></tr>
+<tr><td>dnb.sys.motion.duration-settle</td><td>900ms</td><td>after which the entrance driver strips its classes</td></tr>
+<tr><td>dnb.sys.motion.stagger-cascade</td><td>60ms</td><td>between parts in one entrance batch</td></tr>
+<tr><td>dnb.sys.motion.stagger-dot</td><td>16ms</td><td>between dots in the arrow fly-through</td></tr>
+</table>
+</section>
+<section class="topic" id="S5" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S5</div><h3>Shape</h3>
+<p class="intro">M3 uses a ten-step corner-radius scale named for roundedness. D&amp;B’s radii were each measured off the frame, so some land off the scale. Use the scale for anything new.</p>
+<div class="radii"><div><i style="border-radius:0px"></i>none<br><span style="color:#0083a1">0</span></div><div><i style="border-radius:4px"></i>extra-small<br><span style="color:#0083a1">4</span></div><div><i style="border-radius:8px"></i>small<br><span style="color:#0083a1">8</span></div><div><i style="border-radius:12px"></i>medium<br><span style="color:#0083a1">12</span></div><div><i style="border-radius:16px"></i>large<br><span style="color:#0083a1">16</span></div><div><i style="border-radius:38px"></i>extra-extra-large<br><span style="color:#0083a1">48</span></div><div><i style="border-radius:38px"></i>full<br><span style="color:#0083a1">full</span></div></div>
+<h4>On the scale</h4>
+<table><tr><th>TOKEN</th><th>PX</th><th>NOTE</th></tr>
+<tr><td>dnb.sys.shape.corner-none</td><td>0</td><td>none</td></tr>
+<tr><td>dnb.sys.shape.corner-extra-small</td><td>4</td><td>extra-small</td></tr>
+<tr><td>dnb.sys.shape.corner-small</td><td>8</td><td>small — the FAQ card</td></tr>
+<tr><td>dnb.sys.shape.corner-medium</td><td>12</td><td>medium — every card but the dark one</td></tr>
+<tr><td>dnb.sys.shape.corner-large</td><td>16</td><td>large — hero, promotional band, quote card, footer</td></tr>
+<tr><td>dnb.sys.shape.corner-extra-extra-large</td><td>48</td><td>extra-extra-large — the industries visual panel</td></tr>
+<tr><td>dnb.sys.shape.corner-full</td><td>full</td><td>full — the hero data chip</td></tr>
+</table>
+<h4>Off the scale — each measured, none tidy-able</h4>
+<table><tr><th>TOKEN</th><th>PX</th><th>WHY</th></tr>
+<tr><td>dnb.sys.shape.corner-tag</td><td>4</td><td>the stats tag chip</td></tr>
+<tr><td>dnb.sys.shape.corner-icon-tile</td><td>4</td><td>the option-6 tile — 8.167 × 40/58.8, the box radius scaled with the box</td></tr>
+<tr><td>dnb.sys.shape.corner-category-tag</td><td>4</td><td>the guides tags</td></tr>
+<tr><td>dnb.sys.shape.corner-carousel-control</td><td>4</td><td>the testimonials prev/next squares</td></tr>
+<tr><td>dnb.sys.shape.corner-icon-box</td><td>8</td><td>the icon-button positioning box</td></tr>
+<tr><td>dnb.sys.shape.corner-badge</td><td>8</td><td>the button badge</td></tr>
+<tr><td>dnb.sys.shape.corner-button</td><td>12</td><td>the button</td></tr>
+<tr><td>dnb.sys.shape.corner-card-dark</td><td>12</td><td>the dark solution card</td></tr>
+<tr><td>dnb.sys.shape.corner-data-node</td><td>13</td><td>the hero data-chip plus node</td></tr>
+</table>
+</section>
+<section class="topic" id="S6" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S6</div><h3>Typography</h3>
+<p class="intro">M3’s scale is Display / Headline / Title / Body / Label × Large / Medium / Small. D&amp;B’s measured styles map onto all fifteen, plus one display face that sits outside the scale.</p>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:48px;line-height:54.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.display-large</b><span>Heebo 400 · 48 / 54</span><em>hero H1 — 48/54/400 (01/10); EXEMPT from the 6.5% pass (14/10)</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:44px;line-height:50.00000000000001px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.display-medium</b><span>Heebo 400 · 44 / 50</span><em>section H2 — was 48/54 (01/10), 44/50 after the 6.5% pass (14/10)</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:44px;line-height:54.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.display-small</b><span>Heebo 400 · 44 / 54</span><em>footer contact</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:32px;line-height:36.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.headline-large</b><span>Heebo 400 · 32 / 36</span><em>faq · guides</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:26px;line-height:36.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.headline-medium</b><span>Heebo 400 · 26 / 36</span><em>quote</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:24px;line-height:32.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.headline-small</b><span>Heebo 400 · 24 / 32</span><em>industries row — 8 uses</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:22px;line-height:29.999999999999996px;letter-spacing:-0.39px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.title-large</b><span>Heebo 400 · 22 / 30 · tracking -0.39</span><em>faq question · open industries row</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:18px;line-height:26.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.title-medium</b><span>Heebo 400 · 18 / 26</span><em>section lede</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:16px;line-height:26.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.title-small</b><span>Heebo 400 · 16 / 26</span><em>quote attribution</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:16px;line-height:22.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.body-large</b><span>Heebo 400 · 16 / 22</span><em>cta sub</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:16px;line-height:20.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.body-medium</b><span>Heebo 400 · 16 / 20</span><em>card body · descriptions</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:400;font-size:14px;line-height:20.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.body-small</b><span>Heebo 400 · 14 / 20</span><em>footer link — 33 uses, the most repeated style; a LABEL, so not floored at 16</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:500;font-size:14px;line-height:22.0px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.label-large</b><span>Heebo 500 · 14 / 22</span><em>nav · footer heading</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:500;font-size:14px;line-height:20.0px;letter-spacing:1px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.label-medium</b><span>Heebo 500 · 14 / 20 · tracking 1</span><em>eyebrow · tag chip</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Heebo';font-weight:500;font-size:12px;line-height:18.0px;letter-spacing:-0.1px">מידע שמעניק לכם ערך</div><div class="meta"><b>dnb.sys.typescale.label-small</b><span>Heebo 500 · 12 / 18 · tracking -0.1</span><em>button label — all seven; 13.3 -&gt; 12 in the 6.5% pass</em></div></div>
+<div class="spec"><div class="demo" style="font-family:'Space Grotesk';font-weight:300;font-size:56px;line-height:56.0px;letter-spacing:1.083px">620M</div><div class="meta"><b>dnb.sys.typescale.stat-figure</b><span>Space Grotesk 300 · 102 / 102 · tracking 1.083</span><em>OUTSIDE the scale — the four stat numbers; 108.3 -&gt; 102</em></div></div>
+</section>
+<section class="topic" id="S7" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S7</div><h3>Surfaces</h3>
+<p class="intro">Ten painted grounds — every card, band and scrim on the page. They were machine-readable in the source but had never been drawn here, so the only way to know what &quot;linear 147.349° #015A70 → #004657&quot; looked like was to go and find the card.</p>
+<div class="vis"><div class="surfgrid">
+<figure><div class="plate" style="background:linear-gradient(147.349deg,#015A70 22.782%,#004657 101.15%);border-radius:12px"></div><figcaption>Solution · dark<code>linear-gradient(147.349deg,#015A70 22.782%,#004657 101.15%)</code><em>604 × 462.4 · radius 12 · the third-party card — the page's only dark card</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(159.838deg,#F6F8FA 16.208%,#F3F5F7 96.765%);border-radius:12px"></div><figcaption>Solution · light wide<code>linear-gradient(159.838deg,#F6F8FA 16.208%,#F3F5F7 96.765%)</code><em>604 × 462.4 · radius 12 · the credit-risk card</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(148.339deg,#F6F8FA 16.208%,#F3F5F7 96.765%);border-radius:12px;box-shadow:inset 0 0 0 .957px rgba(33,33,33,.1)"></div><figcaption>Solution · light tall<code>linear-gradient(148.339deg,#F6F8FA 16.208%,#F3F5F7 96.765%)</code><code>inset 0 0 0 .957px rgba(33,33,33,.1) · blur 18.97</code><em>392 × 504 · radius 12 · the growth and data cards — the only two with a hairline</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(141.072deg,rgba(174,235,249,.5) 19.291%,#AEEBF9 101.18%);border-radius:12px"></div><figcaption>Solution · teal<code>linear-gradient(141.072deg,rgba(174,235,249,.5) 19.291%,#AEEBF9 101.18%)</code><code>blur 18.97</code><em>392 × 504 · radius 12 · the consumer card</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(146.111deg,#F6F8FA 16.208%,#F3F5F7 96.765%);border-radius:12px"></div><figcaption>Article<code>linear-gradient(146.111deg,#F6F8FA 16.208%,#F3F5F7 96.765%)</code><em>394.3 × 552.2 · radius 12 · the three guides cards</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(166.705deg,#F6F8FA 16%,#F1F3F5 97%);border-radius:16px"></div><figcaption>Quote<code>linear-gradient(166.705deg,#F6F8FA 16%,#F1F3F5 97%)</code><code>blur 9.5</code><em>699 × 344 · radius 16 · the testimonial cards</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(172.538deg,rgba(248,250,252,.9) 29.289%,#F8FAFC 93.367%);border-radius:8px"></div><figcaption>FAQ<code>linear-gradient(172.538deg,rgba(248,250,252,.9) 29.289%,#F8FAFC 93.367%)</code><code>blur 9.5</code><em>662 × 133.6 · radius 8 · every FAQ row</em></figcaption></figure>
+<figure><div class="plate" style="background:rgba(1,30,44,.8);border-radius:16px"></div><figcaption>Data chip<code>rgba(1,30,44,.8)</code><code>blur 1.722 · .861 hairline at white 80%</code><em>auto × 27.548 · radius full · the hero and promo-band data nodes</em></figcaption></figure>
+<figure><div class="plate" style="background:linear-gradient(0deg,rgba(3,12,20,.94) 0%,rgba(3,12,20,.86) 26%,rgba(3,12,20,.55) 48%,rgba(3,12,20,.12) 68%,rgba(3,12,20,0) 84%);border-radius:0px"></div><figcaption>Hero scrim<code>linear-gradient(0deg,rgba(3,12,20,.94) 0%,rgba(3,12,20,.86) 26%,rgba(3,12,20,.55) 48%,rgba(3,12,20,.12) 68%,rgba(3,12,20,0) 84%)</code><em>390 × 840 · radius 0 · five stops — what makes the headline readable over the globe</em></figcaption></figure>
+<figure><div class="plate" style="background:radial-gradient(227.5px 124.52px at 227.5px 124.52px,rgba(7,22,32,1) 0%,rgba(7,22,32,.7) 58%,rgba(7,22,32,0) 100%);border-radius:0px"></div><figcaption>Promo pool<code>radial-gradient(227.5px 124.52px at 227.5px 124.52px,rgba(7,22,32,1) 0%,rgba(7,22,32,.7) 58%,rgba(7,22,32,0) 100%)</code><em>455 × 249 · radius 0 · the dark pool behind the promo-band copy</em></figcaption></figure>
+</div></div>
+</section>
+<section class="topic" id="S8" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S8</div><h3>Dot fields</h3>
+<p class="intro">The same idea at five weights — a 17× spread from the hero to the promo band. That spread IS the identity, so the five are shown together, each painted at its own period on the ground it belongs to.</p>
+<div class="vis"><div class="dotgrid">
+<figure><div class="plate" style="background-color:#0C2331;background-image:radial-gradient(circle at center,rgba(92,205,231,.11) 1.05px,transparent 1.45px);background-size:24.649px 24.649px"></div><figcaption style=""font:600 13.5px/1.5 Inter;color:#26333d;padding:10px 2px 0">Hero<code style="display:block;font:400 11.5px/1.65 'Space Grotesk',monospace;color:#64727c">period 24.649px · rgba(92,205,231,.11) · r 1.05 / 1.45</code><em style="display:block;font-style:normal;font:400 12.5px/1.5 Inter;color:#9fb0bd;margin-top:5px">CLIENT OVERRIDE — the frame&#x27;s own value is white at 4.4%, which measured 1.5 grey levels of ripple on screen and read as unrelated to the globe&#x27;s cyan dots</em></figcaption></figure>
+<figure><div class="plate" style="background-color:#F6F8FA;background-image:radial-gradient(circle at center,rgba(11,22,32,.105) 1.1px,transparent 1.5px);background-size:18.2px 18.2px"></div><figcaption style=""font:600 13.5px/1.5 Inter;color:#26333d;padding:10px 2px 0">Statistics<code style="display:block;font:400 11.5px/1.65 'Space Grotesk',monospace;color:#64727c">period 18.2px · rgba(11,22,32,.105) · r 1.1 / 1.5</code><em style="display:block;font-style:normal;font:400 12.5px/1.5 Inter;color:#9fb0bd;margin-top:5px">top-right quadrant only, 587 x 417</em></figcaption></figure>
+<figure><div class="plate" style="background-color:#071620;background-image:radial-gradient(circle at center,rgba(255,255,255,.78) 1.1px,transparent 1.5px);background-size:48px 48px"></div><figcaption style=""font:600 13.5px/1.5 Inter;color:#26333d;padding:10px 2px 0">Promo band<code style="display:block;font:400 11.5px/1.65 'Space Grotesk',monospace;color:#64727c">period 48px · rgba(255,255,255,.78) · r 1.1 / 1.5</code><em style="display:block;font-style:normal;font:400 12.5px/1.5 Inter;color:#9fb0bd;margin-top:5px">the strongest field on the page — 17x the hero&#x27;s</em></figcaption></figure>
+<figure><div class="plate" style="background-color:#F3F5F7;background-image:radial-gradient(circle at center,#b8c2ca 1.1px,transparent 1.5px);background-size:56.5px 56.5px"></div><figcaption style=""font:600 13.5px/1.5 Inter;color:#26333d;padding:10px 2px 0">Testimonials<code style="display:block;font:400 11.5px/1.65 'Space Grotesk',monospace;color:#64727c">period 56.5px · #b8c2ca · r 1.1 / 1.5</code><em style="display:block;font-style:normal;font:400 12.5px/1.5 Inter;color:#9fb0bd;margin-top:5px">CLIENT OVERRIDE — softened from the measured #7d8f9c</em></figcaption></figure>
+<figure><div class="plate" style="background-color:#071620;background-image:radial-gradient(circle at center,rgba(255,255,255,.78) 1.1px,transparent 1.5px);background-size:38px 38px"></div><figcaption style=""font:600 13.5px/1.5 Inter;color:#26333d;padding:10px 2px 0">Footer<code style="display:block;font:400 11.5px/1.65 'Space Grotesk',monospace;color:#64727c">period 38px · rgba(255,255,255,.78) · r 1.1 / 1.5</code><em style="display:block;font-style:normal;font:400 12.5px/1.5 Inter;color:#9fb0bd;margin-top:5px">same recipe as the promo band, on the same dark ground</em></figcaption></figure>
+</div></div>
+<table><tr><th>FIELD</th><th>PERIOD</th><th>COLOUR</th><th>DOT r1 / r2</th><th>WHERE</th></tr>
+<tr><td>Hero</td><td>24.649px</td><td>rgba(92,205,231,.11)</td><td>1.05 / 1.45</td><td>CLIENT OVERRIDE — the frame&#x27;s own value is white at 4.4%, which measured 1.5 grey levels of ripple on screen and read as unrelated to the globe&#x27;s cyan dots</td></tr>
+<tr><td>Statistics</td><td>18.2px</td><td>rgba(11,22,32,.105)</td><td>1.1 / 1.5</td><td>top-right quadrant only, 587 x 417</td></tr>
+<tr><td>Promo band</td><td>48px</td><td>rgba(255,255,255,.78)</td><td>1.1 / 1.5</td><td>the strongest field on the page — 17x the hero&#x27;s</td></tr>
+<tr><td>Testimonials</td><td>56.5px</td><td>#b8c2ca</td><td>1.1 / 1.5</td><td>CLIENT OVERRIDE — softened from the measured #7d8f9c</td></tr>
+<tr><td>Footer</td><td>38px</td><td>rgba(255,255,255,.78)</td><td>1.1 / 1.5</td><td>same recipe as the promo band, on the same dark ground</td></tr>
+</table>
+</section>
+<section class="topic" id="S9" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S9</div><h3>Spacing</h3>
+<p class="intro">Section padding, the content inset and the gap between blocks inside a section — MEASURED off the live build, desktop and mobile. This did not exist in the system until 2026-09-22, which is why nothing could check a margin and why &quot;שוליים מוזרים / ללא שוליים&quot; kept coming back in review.</p>
+<h4>THE THREE VALUES</h4>
+<table><tr><th>TOKEN</th><th>DESKTOP 1440</th><th>MOBILE 390</th><th>MEASURED ON</th></tr>
+<tr><td>section-padding-block</td><td>80</td><td>64</td><td>desktop: sol · guides · ind · tst · faq all measure 80. mobile: sol · guides · ind · cta · faq · tst all measure 64.</td></tr>
+<tr><td>section-inset-inline</td><td>100 page · 60 shared</td><td>20</td><td>⭐ CLIENT DECISION 2026-10-07: a section MOUNTED on more than one page takes 60; a section that belongs to ONE page type takes 100. Full test and the four mechanism exceptions (hdr/crumb 44/43 · heroes 42 · challenge cards 56 · ctaw/faq 0, which inset through an inner .wrap) are in C15.</td></tr>
+<tr><td>block-gap</td><td>56</td><td>32</td><td>CLIENT DECISION 2026-09-22. Measured 46 (guides) · 57 (sol) · 57.2 (ind) — two of the three were already within 1.2px of 56.</td></tr>
+<tr><td>block-gap-large</td><td>90</td><td>—</td><td>CLIENT DECISION: the QUOTES section is a deliberate exception and takes the large gap. Its heading is a narrow off-axis column, so the extra air reads as composition.</td></tr>
+</table>
+<h4>THE EXCEPTIONS ARE FACTS, NOT DEFECTS</h4>
+<p class="note">The live page is the source of truth, so a section that departs is RECORDED, not corrected. Naming them is what stops a later session &quot;fixing&quot; the design back to the token: trust 70 / 44 (a band, not a section) · stats 73 / 19.3 (the figure card carries its own padding) · cta 32 / 64 (the promo band’s art starts at 32) · contact 78.8 and footer 70.8 on mobile, both from the client’s own frame 124:17951.</p>
+<h4>HOW IT WAS MEASURED</h4>
+<p class="note">tools/spaceprobe.html walks every section of a build and reports its real padding, inset and the gaps between its in-flow children. Run it with ?w=1440&amp;src=index.html or ?w=390&amp;src=m2/index.html. Re-measure rather than trusting this table if the build moves.</p>
+<div class="tag ok"><b>NOTE</b><span>CLOSED 2026-09-22: desktop block-gap is 56, and the quotes section keeps 90 as a named large-gap exception. Decided off a rendered, measured comparison of all four sections (tools/gapshot.html), not off a table.</span></div>
+</section>
+<section class="topic" id="S10" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S10</div><h3>Type scale · mobile</h3>
+<p class="intro">The mobile build had NO type scale. Measured 2026-09-22: 34 distinct styles on one page — four H2 sizes, four H3 variants, four body sizes with three different line-heights on 17px alone, and five sizes in the small band. That is the measured source of the recurring &quot;אין היררכיה&quot; note, and it is why a mobile scale is a separate topic from S6.</p>
+<h4>THE SCALE — CLIENT DECISION, 2026-09-22</h4>
+<table><tr><th>STYLE</th><th>SIZE / LINE</th><th>WEIGHT</th><th>REPLACES</th></tr>
+<tr><td>m-h2</td><td>28 / 36</td><td>500</td><td>30 · 29 · 28 · 26</td></tr>
+<tr><td>m-h3</td><td>24 / 30</td><td>500</td><td>24 w500 · 24 w400 · 22 · 20</td></tr>
+<tr><td>m-body-large</td><td>20 / 28</td><td>400</td><td>19 · 17/24.65 · 16/24</td></tr>
+<tr><td>m-body-medium</td><td>16 / 21</td><td>400</td><td>17 · 16/20.8 · 15</td></tr>
+<tr><td>m-label</td><td>16 / 21</td><td>500</td><td>FAQ question · card title · footer heading</td></tr>
+<tr><td>m-small</td><td>14 / 18</td><td>400</td><td>footer links · captions · legal · attribution</td></tr>
+<tr><td>m-small-strong</td><td>14 / 18 · +1px</td><td>500</td><td>the eyebrow — it had 1px on 5 uses and none on 2</td></tr>
+<tr><td>m-tag</td><td>12 / 16</td><td>500</td><td>CLIENT-ADDED after seeing 14 was too big for a tag</td></tr>
+</table>
+<h4>THE FOUR CASES SHE DECIDED ON RENDERS, NOT ON THIS TABLE</h4>
+<p class="note">Four mappings changed the design’s character, so they were shown as the real page rendered twice — tools/typecompare.html, real content at 390 — instead of being argued in a table. Industries rows 20 → 24: TAKEN, the list reads as one level instead of two and grows accordingly. Blog card titles 16 → 24: REJECTED, at 24 the title swamped both the tag and the photo and the cards nearly doubled in height. Article tags 11.2 → 14: REJECTED, she added m-tag 12 instead. Solution card body 17 → 16: TAKEN.</p>
+<h4>DELIBERATELY OUTSIDE THE SCALE</h4>
+<p class="note">The stat figure (56 / 52 Space Grotesk), the hero H1 (34 / 37.4), the button label (13.3 / 19.91) and the data-chip label (11.19). The last two are COMPONENTS, not text styles — their size is part of a measured geometry, so folding them into the scale would change the component.</p>
+<div class="tag ok"><b>NOTE</b><span>RESULT, measured on m2/index.html after the change: 34 distinct styles → 12, one per level, with Space Grotesk the only remaining exception.</span></div>
+</section>
+<section class="topic" id="S11" role="tabpanel" data-band="Styles" tabindex="-1" hidden>
+<div class="code">S11</div><h3>Section grounds</h3>
+<p class="intro">What the section BEHIND a card is painted. S7 Surfaces describes what a CARD is made of; this ramp was never written down separately, and measuring it found two values sitting outside it.</p>
+<h4>THE RAMP IN USE</h4>
+<table><tr><th>VALUE</th><th>ROLE</th><th>WHERE</th><th>STATE</th></tr>
+<tr><td>#FCFDFE</td><td>paper — the page default</td><td>hero · benefits · solutions · more · compare · about</td><td>on the ramp</td></tr>
+<tr><td>#F6F8FA</td><td>surface-1 — one step down</td><td>product blocks</td><td>on the ramp</td></tr>
+<tr><td>#F3F5F7</td><td>surface-2 — two steps down</td><td>FAQ · standards · how it works</td><td>on the ramp</td></tr>
+<tr><td>#222A30</td><td>dark band</td><td>benefits (dark) · video</td><td>on the ramp</td></tr>
+<tr><td>#071620</td><td>black teal — the footer only</td><td>footer</td><td>on the ramp</td></tr>
+<tr><td>#FCFCFC</td><td>⚠ OFF THE RAMP — quotes</td><td>tst</td><td>0.4 of a step from paper; it reads as paper and is probably meant to be it</td></tr>
+<tr><td>#F5F5F5</td><td>⚠ OFF THE RAMP — industries</td><td>#ind</td><td>a neutral grey, not a member of the blue-tinted ramp</td></tr>
+</table>
+<div class="tag gap"><b>GAP</b><span>⚠ TWO ARE OFF THE RAMP AND ARE HERS TO RULE ON. #FCFCFC on the quotes section is 0.4 of a step from paper and reads as paper. #F5F5F5 on the industries section is a neutral grey, not a member of the blue-tinted ramp — every other ground here carries the same hue. Neither is corrected: the live build is the truth until she decides.</span></div>
+</section>
+<section class="topic" id="C1" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C1</div><h3>Button</h3>
+<p class="intro">M3: buttons prompt most actions in a UI. D&amp;B has ONE button component — a client decision that overrides the frame — in four grounds. All seven instances measure identically.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Buttons (filled)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Height</td><td>43.67 desktop · 48 mobile tap minimum — only the box grows</td></tr>
+<tr><td>Corner</td><td>dnb.sys.shape.corner-button = 11</td></tr>
+<tr><td>Container width</td><td>calc(53.89 + label width) — the box follows the label</td></tr>
+<tr><td>Badge</td><td>22.8 × 27.08, corner 8.55, at 7.86 from the leading edge</td></tr>
+<tr><td>Badge → label</td><td>8.19</td></tr>
+<tr><td>Label</td><td>dnb.sys.typescale.label-small — 13.3 / 19.91, tracking −.1</td></tr>
+<tr><td>Label → trailing edge</td><td>15.04</td></tr>
+<tr><td>Outline</td><td>inset 0 0 0 1px #282834 — an inset shadow, NEVER a border</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Enabled</td><td>tertiary</td><td>on-primary-container</td><td><span class="sw"><i style="background:#282834"></i>#282834 1px inset</span></td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover</td><td>filter brightness(.97)</td><td>unchanged — tone only</td><td>unchanged</td><td>160 / 180</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td>2px secondary, offset 3, radius 6</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Pressed</td><td>filter brightness(.94)</td><td>unchanged</td><td>unchanged</td><td>160</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">Three widths deliberately differ from the Figma frame, because the component&#x27;s padding wins: guides 133 → 130.22, industries 146 → 142.99, cta 154 → 105.03. At 154 the centred label sat 32.7 from the badge instead of 8.19 — that is the button the client flagged.</p>
+<p class="note">The hover is a filter, not a colour swap, so it works on all four grounds without a per-variant value. Disabled is the only state the build does not define.</p>
+<h4>Accessibility</h4><p class="note">Label contrast is 9.1:1 on the tertiary ground. 43.67 is under WCAG 2.5.5 AAA (44×44) but fine at AA; mobile raises it to 48. Focus is the page-wide ring, so no new treatment.</p>
+</section>
+<section class="topic" id="C2" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C2</div><h3>Icon button</h3>
+<p class="intro">The card / row action the client chose — option 6 of the seven put up. Figma calls the original “Green square”.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Icon buttons</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Positioning box</td><td>58.8 × 58.8, no paint — what the frame positioned, so it never resizes</td></tr>
+<tr><td>Tile</td><td>40 × 40, corner-icon-tile 5.556</td></tr>
+<tr><td>Tile position</td><td>PINNED: top 18.8 on a card (bottom-leading), top 9.4 on a row</td></tr>
+<tr><td>Arrow</td><td>17 × 17 at 11.5 / 11.5 — ten circles, r 1.225, rotated 180° to point down-left</td></tr>
+<tr><td>Container</td><td>rgba(255,255,255,.34) + inset 0 0 0 1px rgba(11,22,32,.13)</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest (light)</td><td>white 34%</td><td><span class="sw"><i style="background:#333"></i>#333</span></td><td>rgba(11,22,32,.13)</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover (light)</td><td>rgba(0,131,161,.07)</td><td>primary + fly-through</td><td>rgba(0,131,161,.34)</td><td>340</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Rest (dark card)</td><td>white 10%</td><td>icon-on-dark</td><td>white 24%</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover (dark card)</td><td>rgba(92,205,231,.17)</td><td>primary-container</td><td>rgba(169,243,255,.42)</td><td>340</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Selected (open row)</td><td>primary solid</td><td>on-primary, no fly-through</td><td>none</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Pressed</td><td>unchanged</td><td>unchanged</td><td>tile scales to .94</td><td>140</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">Centring a 40px element in the 58.8 box pushes every edge 9.4px deeper and the component reads as having more margin than the frame&#x27;s tile. Measured on all five cards, each with a different frame inset, all 9.4 too deep. Pinning to the corner fixes it per card automatically.</p>
+<p class="note">The hue change is an explicit exception to the budget, which says no hue change. The client asked for it. --gsq-ink is set on the box, not the svg, so BOTH arrow copies inherit it — the arrow you see after the fly-through is the second copy.</p>
+<p class="note">The dark card needs its own values because its corner ground is 64–106 grey against 233–249 on the other four: the teal arrow scored 2.0 grey levels of contrast there, and a 34% white wash lifted the patch +18.9 into a conspicuous block.</p>
+<h4>Accessibility</h4><p class="note">No focus ring of its own — the whole card is the link, so focus lands on the card and the page-wide ring draws it there.</p>
+</section>
+<section class="topic" id="C3" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C3</div><h3>Card</h3>
+<p class="intro">Seven distinct surface recipes, each welded to one place. A card is a package — gradient angle, stops, radius, hairline and blur together.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Cards</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Solution · dark</td><td>604 × 462.4 · r 11.488 · linear 147.349° teal-20 22.78% → teal-15 101.15%</td></tr>
+<tr><td>Solution · light wide</td><td>604 × 462.4 · r 12 · linear 159.838° #F6F8FA 16.208% → #F3F5F7 96.765%</td></tr>
+<tr><td>Solution · light tall</td><td>392 × 504 · r 12 · linear 148.339° + inset .957 hairline + blur 18.97</td></tr>
+<tr><td>Solution · teal</td><td>392 × 504 · r 12 · linear 141.072° #AEEBF9 50% → #AEEBF9 101.18% + blur 18.97</td></tr>
+<tr><td>Article</td><td>394.3 × 552.2 · r 12 · linear 146.111° #F6F8FA → #F3F5F7</td></tr>
+<tr><td>Quote</td><td>699 × 344 · r 16 · linear 166.705° #F6F8FA 16% → #F1F3F5 97% + blur 9.5</td></tr>
+<tr><td>FAQ</td><td>662 × 133.6 · r 8 · linear 172.538° #F8FAFC 90% → 100% + blur 9.5</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>the recipe</td><td>—</td><td>the recipe&#x27;s hairline</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover (light)</td><td>+ rgba(11,22,32,.022)</td><td>its icon button goes teal</td><td>border → rgba(33,33,33,.16)</td><td>140</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover (dark)</td><td>+ rgba(255,255,255,.03)</td><td>icon button → teal-85</td><td>unchanged</td><td>140</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover shadow</td><td>0 2px 8px −4px rgba(11,46,56,.10) — dark card rgba(0,0,0,.26)</td><td>—</td><td>—</td><td>140</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Pressed</td><td>unchanged</td><td>its icon button scales to .94</td><td>unchanged</td><td>140</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td>the page-wide ring</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">Three of the stop percentages run PAST 100 (101.15, 101.18). That is the frame&#x27;s own value and it means the end colour is never fully reached inside the box; clamping to 100 makes the card visibly flatter.</p>
+<p class="note">Only the two tall light cards carry the inset hairline. That asymmetry is real, not a bug.</p>
+<p class="note">The article card also nudges its category tag −1.5px on hover.</p>
+<h4>Accessibility</h4><p class="note">The whole card is a link and gets the page-wide focus ring.</p>
+</section>
+<section class="topic" id="C4" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C4</div><h3>Chip</h3>
+<p class="intro">M3 chips are interactive by definition. D&amp;B&#x27;s three are labels, not controls — a meaningful difference, and the reason they have no states.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Chips / Badges</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Tag chip</td><td>#F7F9FB · r 4.8 · label-medium in primary · 5px secondary dot</td></tr>
+<tr><td>Category · deep</td><td>primary ground · r 6 · 14 / 19.5 Medium white · white dot</td></tr>
+<tr><td>Category · tonal</td><td>rgba(92,205,231,.2) · r 6 · #232323 · primary dot</td></tr>
+<tr><td>Category · solid</td><td>secondary ground · r 6 · #232323 · #232323 dot</td></tr>
+<tr><td>Data chip</td><td>rgba(1,30,44,.8) + blur 1.722 · r full · 11.19 Medium white 86%</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>the ground</td><td>the label</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover</td><td>— none: it is a label</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Selected</td><td>— not applicable</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">The three guides tags are three different colours deliberately — the client sent them as separate exports. Do not unify them.</p>
+<p class="note">If any of these ever becomes a filter, it needs a real M3 chip spec with selected, hover and disabled — not this label.</p>
+<h4>Accessibility</h4><p class="note">Non-interactive, so no focus or target-size requirement.</p>
+</section>
+<section class="topic" id="C5" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C5</div><h3>List</h3>
+<p class="intro">The industries sector list — a list whose rows expand, which M3 has no component for.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Lists</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Closed row</td><td>94 + 1px rule · heading headline-small in on-surface-variant</td></tr>
+<tr><td>Open row</td><td>158 with its paragraph · ground rgba(255,255,255,.4) · 16px sides</td></tr>
+<tr><td>Open heading</td><td>title-large in #171717</td></tr>
+<tr><td>Description</td><td>body-medium in on-surface-variant-2, shown only when open</td></tr>
+<tr><td>Rule</td><td>closed outline 12% · open 4%</td></tr>
+<tr><td>Icon button</td><td>rest at top 9.4 · selected = primary solid with a white arrow</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>—</td><td>—</td><td>rule at 12%</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover (closed)</td><td>—</td><td>its icon button goes teal + fly-through</td><td>unchanged</td><td>340</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td>the page-wide ring</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Selected / open</td><td>white 40%</td><td><span class="sw"><i style="background:#171717"></i>heading → #171717</span></td><td>rule → 4%</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">The chip stays IN FLOW, level with its own heading. It used to be absolutely placed at 12 / 83.04 — the frame&#x27;s number, right only for the one row the frame draws open (158 tall). Every other row is 95, so a 58.8 chip at 83.04 ended 46.8px BELOW its own group and covered the row beneath. That single number was the whole of “the opened card is covered”.</p>
+<p class="note">One row open at a time; every row is role=button with aria-expanded.</p>
+<p class="note">Four of the nine sectors have no description in the copy document and eight have no image. They open with the highlight and no paragraph — deliberately, rather than invented text.</p>
+<h4>Accessibility</h4><p class="note">role=button + aria-expanded, and the page-wide focus ring.</p>
+</section>
+<section class="topic" id="C6" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C6</div><h3>Expandable</h3>
+<p class="intro">A D&amp;B addition, documented in full rather than mapped. It is the FAQ.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — — (M3 has no accordion)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Card</td><td>662 wide · r 8 · linear 172.538° #F8FAFC 90% → 100% · blur 9.5</td></tr>
+<tr><td>Closed height</td><td>133.6 one-line · 162.4–167.2 two-line</td></tr>
+<tr><td>Question</td><td>title-large, tracking −.39, in #061B31</td></tr>
+<tr><td>Answer</td><td>15 / 1.55 in on-surface-variant-2, shown only when open</td></tr>
+<tr><td>Marker</td><td>two separate 33.6 × 4.4 bars</td></tr>
+<tr><td>Gap between cards</td><td>10</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Closed</td><td>the recipe</td><td><span class="sw"><i style="background:#061B31"></i>question #061B31</span></td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover</td><td>+ rgba(11,22,32,.02) across the WHOLE card</td><td>unchanged</td><td>unchanged</td><td>160</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td>the page-wide ring</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Open</td><td><span class="sw"><i style="background:#FFF"></i>rgba(255,255,255,.96) → #FFF</span></td><td>question → on-surface; vertical bar scales to 0</td><td>unchanged</td><td>260</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">The markers are two files, not one glyph rotated, so the horizontal bar stays exactly where it was when the vertical one collapses.</p>
+<p class="note">The hover was on the inner button, which sits inside the card&#x27;s 30/32 padding and left a white margin all the way round. It is on the card now.</p>
+<p class="note">The rows are absolutely placed in a fixed canvas, so a taller stack grows over the footer. The closed stack is 823 and the frame leaves 82px; the longest answer is 87, so an open row overlapped by 5px. --faqx carries whatever keeps a 40px gap. An early guess of ~684 for the closed stack was wrong — measure it.</p>
+<h4>Accessibility</h4><p class="note">The page-wide focus ring, offset 3.</p>
+</section>
+<section class="topic" id="C7" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C7</div><h3>Text field</h3>
+<p class="intro">M3 specifies six states for a text field. D&amp;B has exactly one field on the page — the newsletter input — and now that the error roles exist, all six can be drawn.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Text fields</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Container</td><td>375.63 × 50 · r 12 · rgba(255,255,255,.1) · 1px rgba(255,255,255,.3)</td></tr>
+<tr><td>Input</td><td>42 tall inside a 3px inset · 15px Heebo Regular · white</td></tr>
+<tr><td>Placeholder</td><td>rgba(255,255,255,.5)</td></tr>
+<tr><td>Submit</td><td>the standard button, primary-container ground, inside the field</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Enabled</td><td>white 10%</td><td>placeholder white 50%</td><td>white 30%</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>white 14%</td><td>value white</td><td>2px secondary, offset 3</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Filled</td><td>white 10%</td><td>value white 100%</td><td>white 30%</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+<tr><td>Error</td><td>white 10%</td><td>value white; helper on-error-container</td><td>2px error</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+<tr><td>Disabled</td><td>white 4%</td><td>white 38%</td><td>white 12%</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">The focus state is the page-wide ring, which already covers input:focus-visible — so only filled, error and disabled are new.</p>
+<p class="note">Error needs a helper line under the field. There is no helper-text slot in the design yet; the proposal puts it at body-small in on-error-container, 6px under the container.</p>
+<h4>Accessibility</h4><p class="note">The field has no visible label — only a placeholder — so it needs an aria-label. It has one.</p>
+</section>
+<section class="topic" id="C8" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C8</div><h3>Top app bar</h3>
+<p class="intro">1440 × 79.7, static. No scroll behaviour.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — App bars</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Height</td><td>79.7</td></tr>
+<tr><td>Logo lockup</td><td>164.33 × 28.6 at x 1232.67 — the tagline lockup, not the plain wordmark</td></tr>
+<tr><td>Nav items</td><td>label-large in #2F3B45 · five items</td></tr>
+<tr><td>Dropdown caret</td><td>9 × 9, on two of the five</td></tr>
+<tr><td>Login link</td><td>label-large, plain text</td></tr>
+<tr><td>Button</td><td>the standard button, Dark ground, at x 44</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover (link)</td><td>—</td><td>colour closes the last 15% toward primary</td><td>—</td><td>160</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td>the page-wide ring</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>On scroll</td><td>— nothing: the bar is not sticky, elevated or condensed</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">The header says מעטפת הפתרונות while the site map, the footer and the mobile menu say הפתרונות. Client decision: LEAVE AS IS.</p>
+<h4>Accessibility</h4><p class="note">Five nav items, two with dropdowns; the page-wide focus ring covers all of them.</p>
+</section>
+<section class="topic" id="C9" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C9</div><h3>Carousel</h3>
+<p class="intro">The testimonials rail — three cards, prev/next controls and a seven-dot progress bar.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Carousel</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Item</td><td>699 × 344 — the Quote card recipe</td></tr>
+<tr><td>Track</td><td>2161 wide inside a clipped row; items scroll off both edges</td></tr>
+<tr><td>Controls</td><td>two 47.03 squares, corner-carousel-control 4, ground #F4F6F8, 22.16 arrows</td></tr>
+<tr><td>Progress</td><td>118.70 × 29.66 pill, r 6.53, ground #F6F8F9, holding a 119 × 4 seven-dot bar</td></tr>
+<tr><td>Active dot</td><td>secondary — the third of seven; the rest #818E99</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Control hover</td><td>filter brightness(.97)</td><td>badge translate −1px</td><td>unchanged</td><td>160</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Control focus</td><td>unchanged</td><td>unchanged</td><td>the page-wide ring</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Control disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">The pagination was the defect the client marked: the asset is 119 × 4 and the frame&#x27;s pill is 118.70 × 29.66, but the build had it squeezed to 94 × 4 inside a 120 × 8 bar — dots 21% too close in a pill a third of its height.</p>
+<p class="note">There is no first/last boundary behaviour. The disabled control above is what it needs.</p>
+<p class="note">Mobile replaces the controls with three progress dots and a scroll-snap rail.</p>
+<h4>Accessibility</h4><p class="note">The controls need the disabled state to communicate the ends of the track.</p>
+</section>
+<section class="topic" id="C10" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C10</div><h3>Divider</h3>
+<p class="intro">Three weights. Which one you use is determined by the surface, not by hierarchy.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Divider</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>On light — row divider</td><td>1px on-surface at 12% — dnb.sys.color.outline</td></tr>
+<tr><td>On light — inside an open row</td><td>1px on-surface at 4% — outline-variant</td></tr>
+<tr><td>On dark — footer</td><td>1px white at 9%</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">All three are 1px. There is no thick or inset variant, and no vertical divider on the page.</p>
+<h4>Accessibility</h4><p class="note">Decorative; not exposed to assistive technology.</p>
+</section>
+<section class="topic" id="C11" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C11</div><h3>Dialog</h3>
+<p class="intro">The contact pop-up, built 1:1 from its own Figma frame and live on the page — and the ONE shell every form on the site uses (review gate, event registration, job application, public inquiries are variants of it: title, lede, fields and button label change, the shell does not).</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Dialogs</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Container</td><td>727 × 531 · r 16</td></tr>
+<tr><td>Columns</td><td>form 407 left, globe artwork 320 right — the frame&#x27;s own order</td></tr>
+<tr><td>Headline</td><td>display-small in #071620</td></tr>
+<tr><td>Supporting text</td><td>16 / 1.3 in #5B6B78</td></tr>
+<tr><td>Field label</td><td>12 / 19, regular, #5B6B78 — the SAME on desktop and phone (the phone sheet used to carry its own 11.5 / medium)</td></tr>
+<tr><td>Field</td><td>15px (16px on the phone — below 16 iOS zooms the page) with a 1px #D8E0E5 underline; 44px touch height on the phone</td></tr>
+<tr><td>Action</td><td>the standard button, tertiary ground</td></tr>
+<tr><td>Close</td><td>the dotted X export, top corner</td></tr>
+<tr><td>Scrim</td><td>WHITE at 50% + blur(3px) — not a dark wash</td></tr>
+<tr><td>Phone</td><td>a full-screen sheet; fields share the free height equally; the submit is a full-width bar PINNED 20px above the bottom of the white sheet (sticky, white halo) so it is in the same place on every form</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Closed</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Open</td><td>scrim + dialog</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Field focus</td><td>unchanged</td><td>unchanged</td><td>the page-wide ring</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Field error</td><td>aria-invalid on the field</td><td><span class="sw"><i style="background:#AF2D1D"></i>red underline + the .cu-msg--err line (#AF2D1D)</span></td><td>2px error</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Submit disabled</td><td>on-surface at 12%</td><td>on-surface at 38%</td><td>none</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">The dialog is direction:ltr — the frame lays its two columns out LTR and rtl mirrors them; only the text leaves are RTL. Same trap as the page frame itself.</p>
+<p class="note">Every contact button opens it, matched on the label (^צור קשר|^צרו קשר) rather than a selector list, so a new button is wired automatically.</p>
+<p class="note">It is the one place a user can fail, so the error and disabled states above matter most here.</p>
+<h4>Accessibility</h4><p class="note">Needs a focus trap and a defined initial focus; neither is specified yet.</p>
+</section>
+<section class="topic" id="C12" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C12</div><h3>Dot field</h3>
+<p class="intro">D&amp;B&#x27;s brand pattern, and it carries the identity more than any single component. Five fields, each fitted to the frame&#x27;s own render.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — — (no M3 equivalent)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Hero</td><td>rgba(92,205,231,.11) · 1.05/1.45 · 24.649 · +.49 / +.19</td></tr>
+<tr><td>Stats band</td><td>rgba(11,22,32,.105) · 1.05/1.45 · 18.2 · −7.8 / −2.6</td></tr>
+<tr><td>Promotional band</td><td>rgba(255,255,255,.78) · 1.1/1.5 · 48 · +15.5 / +2.8</td></tr>
+<tr><td>Testimonials</td><td>#B8C2CA · 1.1/1.5 · 56.5 · +27.9 / −11.8</td></tr>
+<tr><td>Footer</td><td>rgba(255,255,255,.5) · 0.9/1.3 · 38 · +5.2 / −17</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Card hover</td><td>the card&#x27;s own dot field can gain +7% alpha via a hover-only ::after</td><td>—</td><td>—</td><td>140</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">The alphas run 4.4% → 78%, a 17× range. Using one faint value everywhere flattens all five; that was a real defect in an early mobile pass. The field is not a texture — its weight is set per surface.</p>
+<p class="note">How to fit one: ① sample a dot-only region. ② period by autocorrelation, or a joint 2-D fold for sub-pixel. ③ colour by solving peak = α·C + (1−α)·ground for C = #fff. ④ phase by cross-correlation, ADDING the lag to background-position — d(lag)/d(pos) is −1, so subtracting doubles the error. Re-measure until the lag is 0.</p>
+<p class="note">Render at the reference&#x27;s own scale: fig/hero.png is 1.9469×, not 2×. Resampling a 2× shot down to it blurs a 1px dot and made a correctly-fitted field measure 3.3× too strong.</p>
+<p class="note">In Figma these are tiled PNGs at scalingFactor 0.25 (tiles generated at 4×) — Figma has no CSS dot-gradient equivalent, and the source in the client&#x27;s frame is a PATTERN fill that exports empty.</p>
+</section>
+<section class="topic" id="C13" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C13</div><h3>The component sheet</h3>
+<p class="intro">ds/components.css — generated from this source, linked by every page, and the reason no page may declare .btn again. It exists because the button was defined in EIGHT hand-authored files and every copy had drifted.</p>
+<h4>WHAT IT EMITS</h4>
+<table><tr><th>CLASS</th><th>WHAT</th><th>FROM</th></tr>
+<tr><td>.dnb-btn</td><td>the one button — 4 grounds, 5 states</td><td>BUTTON</td></tr>
+<tr><td>.dnb-tile</td><td>the card / row arrow tile, pinned not centred</td><td>ICON_BUTTON</td></tr>
+<tr><td>.dnb-surface--*</td><td>all ten card surfaces, each a complete package</td><td>SURFACES</td></tr>
+<tr><td>--dnb-sys-spacing-*</td><td>section padding and inset, with a mobile block</td><td>SPACING</td></tr>
+</table>
+<h4>THE BUTTON IS A FLEX ROW — THAT IS THE WHOLE FIX</h4>
+<p class="note">The built button positions its label absolutely at left:38.85 with a hard-coded width:var(--lblw) inside overflow:hidden. That is why renaming a label to &quot;שליחה&quot; clipped it to &quot;שליי&quot;: the LABEL was the fixed box, so widening the BUTTON could never fix it. As a flex row the box follows the label, and 7.86 + 22.8 + 8.19 + 15.04 = 53.89 reproduces the spec’s own calc(53.89 + label width) exactly. Verified against the live button: badge-lead 7.86, gap 8.19, trail 15.04 all identical.</p>
+<h4>ONE PIN, FOR ONE REASON</h4>
+<p class="note">Hugged in Heebo the hero button measures 100.23 where the live one is 105.03 — the live --lblw:51.143 was measured in Atlas DL and carries 4.79px of slack. The live page is the source of truth, so --dnb-btn-label-min pins it. A genuinely new button just hugs.</p>
+<h4>ENFORCEMENT</h4>
+<p class="note">tools/dslint.py fails on a redeclared button, a button off 43.67 / 48, a button with no arrow, a hard-coded label width, and a hover shadow past the approved ambient (blur ≤ 8, alpha ≤ .26 — micro option 3, which is approved WITH its shadow, so the rule is a ceiling and not a ban). It never lints the live homepage: that is the reference the rules were derived from.</p>
+<div class="tag ok"><b>NOTE</b><span>A var() THAT RESOLVES TO NOTHING FAILS SILENTLY. m2/index.html never defines --head, so font-family:var(--head),Heebo,sans-serif was invalid at computed-value time and the footer submit inherited the UA’s Arial from its &lt;button&gt;. A comma-list AFTER var() is not a fallback — the fallback goes inside the parens.</span></div>
+</section>
+<section class="topic" id="C14" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C14</div><h3>Score gauge</h3>
+<p class="intro">A labelled score on a a-to-b gradient rail, with a marker at the value. It arrived with the client&#x27;s solution page v2 and had no equivalent in the system; Yael&#x27;s call, 2026-09-27, was to adopt it as a COMPONENT rather than flatten it into the existing scale.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — — (no M3 equivalent)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Label</td><td>10/14 Heebo 500 · on-surface-variant #6B7885</td></tr>
+<tr><td>Figure</td><td>22/28 Space Grotesk 300 · on-surface #26333D</td></tr>
+<tr><td>Figure, bad score</td><td>22/28 Space Grotesk 300 · error #AF2D1D</td></tr>
+<tr><td>Rail</td><td>full-width, radius 999, a two-stop gradient reading good → bad</td></tr>
+<tr><td>Marker</td><td>a 1px tick at the value, full height of the rail</td></tr>
+<tr><td>Plate</td><td>#E8ECEF, radius 12, the card&#x27;s own inset hairline</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Rest</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Bad score</td><td>the FIGURE takes the error role; the rail is unchanged</td><td>—</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>No value</td><td>not designed — a gauge with no score has no drawn state</td><td>—</td><td>—</td><td>—</td><td><span class="pill proposed">proposed</span></td></tr>
+</table>
+<p class="note">WHY IT IS A COMPONENT AND NOT A DEVIATION. Its 10px label and 22px Space Grotesk figure are both off the type scale, and that is legitimate for the same reason 11.19 is legitimate on the data chip and 13.3 on the button label: they are a component&#x27;s own internal dimensions, not text styles anyone may reach for. Registering them here is what makes them checkable.</p>
+<p class="note">BUT ITS COLOUR CONSUMES THE SYSTEM&#x27;S ROLES. As shipped it carried a violet #5E5E86 with no role behind it, and a red #F10000 that duplicated a role the system ALREADY had. A component may define its own geometry and type; forking the palette is how a system drifts. The violet became on-surface-variant, and the red became the error family — which is also what it means: a bad score is the error role, not a new red.</p>
+<p class="note">22px Space Grotesk is the system&#x27;s FIRST small statistic figure. The scale had only 108.3, the display figure. If another small stat appears, it takes this size rather than a new one.</p>
+<p class="note">The three instances on the solution page are the only ones; the homepage has no gauge.</p>
+</section>
+<section class="topic" id="C15" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C15</div><h3>Page sections · shared</h3>
+<p class="intro">The nine sections every page is assembled from. The system documented thirteen ATOMS and not one SECTION, so the thing a new page is actually built out of had no entry, no measured size and no ground — which is the measured source of the recurring note that a section was &quot;not taken 1:1 from the homepage&quot;: there was nothing to take it 1:1 from. A page writes &lt;div data-home=&quot;…&quot;&gt; and passes copy as JSON; anything it does not name keeps the homepage’s own text.</p>
+<h4>THE NINE, MEASURED AT 1440</h4>
+<table><tr><th>MOUNT</th><th>SECTION</th><th>HEIGHT</th><th>INSET</th><th>PADDING</th><th>GROUND</th><th>PAGES</th></tr>
+<tr><td>hdr</td><td>Top app bar</td><td>79.66</td><td>88 / 86</td><td>18 / 18</td><td>#FCFDFE</td><td>7</td></tr>
+<tr><td>crumb</td><td>Breadcrumb</td><td>40</td><td>86 / 100</td><td>0 / 0</td><td>transparent</td><td>7</td></tr>
+<tr><td>trust</td><td>Client logo strip</td><td>258.2</td><td>104 / 104</td><td>46 / 60</td><td>transparent</td><td>6</td></tr>
+<tr><td>statsw</td><td>Numbers strip</td><td>688.2</td><td>100 / 100</td><td>80 / 80</td><td>transparent</td><td>2</td></tr>
+<tr><td>guides</td><td>Articles · 3 cards</td><td>983</td><td>104 / 104</td><td>80 / 80</td><td>transparent</td><td>6</td></tr>
+<tr><td>ctaw</td><td>Promo band</td><td>619</td><td>0 / 0</td><td>0 / 0</td><td>transparent</td><td>7</td></tr>
+<tr><td>tst</td><td>Quotes carousel</td><td>898</td><td>104 / 104</td><td>80 / 80</td><td>#FCFCFC</td><td>5</td></tr>
+<tr><td>faq</td><td>FAQ + footer</td><td>2323.58</td><td>0 / 0</td><td>0 / 0</td><td>#F3F5F7</td><td>7</td></tr>
+<tr><td>fb</td><td>Footer</td><td>1254.51</td><td>60 / 60</td><td>0 / 30</td><td>#071620</td><td>7</td></tr>
+</table>
+<h4>WHAT EACH ONE WILL CATCH YOU OUT ON</h4>
+<table><tr><th>SECTION</th><th>THE TRAP</th></tr>
+<tr><td>Top app bar</td><td>Lifted from index.html by tools/lifthdr.py so it cannot be retyped. Nav CENTRED between the button block and the logo; content runs 88 → 1354.</td></tr>
+<tr><td>Breadcrumb</td><td>⚠ ITS READING EDGE IS THE LOGO&#x27;S. Measured: first item right edge 1393 = logo right edge 1393, Δ0. Mobile is 32 (40 × .8) at inset 20. Takes its trail from a child &lt;script type=&quot;application/json&quot;&gt; — a wrong shape means the component REMOVES ITSELF.</td></tr>
+<tr><td>Client logo strip</td><td>A band, not a section — that is why its padding is 46/60 and not 80/80. Three clone sets drift left at ~30px/s over 44s; the row is masked at the edges, not overlaid.</td></tr>
+<tr><td>Numbers strip</td><td>The 108.3 Space Grotesk figure is the design — the scale contrast IS the identity. RULE (Yael 29/11): a figure NEVER wraps (nowrap !important — the figure is a &lt;p&gt; and the phone type sheet forces p to wrap); on the phone it scales to its cell (≤56px, 36% of the cell width — 56 wherever «620M» fits), so «620M» stays one line and every cell rule sits at one height. ⚠ Its real box is #stats INSIDE #statsw; capping the outer section does nothing. ⚠ ITS 100 IS A CONSEQUENCE, NOT A DECLARED PADDING — #stats is 1240 CENTRED in the 1440 section, so the inset is (1440−1240)/2. That is why it reads 100 and not the shared 104: nothing sets it, the centring does. Measured 15/10; it was 59.88 when #stats was 1328 wide, and the 6.5% pass took that box to 1240.</td></tr>
+<tr><td>Articles · 3 cards</td><td>⚠ 983, not 963 — the 20 is --gapx, the client&#x27;s 56px block gap. A page with no #frame falls back to 0 and silently ships the PRE-decision 46. The head is a ROW that bottom-aligns; the card is height:auto with min-height 118 and a 3-line clamp. ⚠ ITS INSET WAS 144 AND IS NOW 104 — client decision 2026-10-14. It was the one SHARED section carrying the PAGE value: it measured 100 before the 6.5% pass, so the pass grew it to 144 and the disagreement with the 07/10 rule predates the pass. Do not take it back to 144 — a section mounted on six page types takes the shared inset.</td></tr>
+<tr><td>Promo band</td><td>Dark ground + the 48px dot field at 78% white. Its three data chips animate ONE AT A TIME — a 136px bubble is far louder than a 22px disc.</td></tr>
+<tr><td>Quotes carousel</td><td>Uses the LARGE block gap (90), the one named exception. The row is 2161 wide inside a 1327 box and the canvas clips it — that overflow is what makes card 2 peek in.</td></tr>
+<tr><td>FAQ + footer</td><td>⚠ THE FAQ CARRIES THE FOOTER — #fb is absolutely placed inside #faq&#x27;s reserved height, so #faq must be LAST on the page. Opening a row pushes the footer via --faqx.</td></tr>
+<tr><td>Footer</td><td>Mountable alone with .standalone, which drops the absolute placement #faq gives it. The contact panel is a lighter #39454D card OVERLAPPING the footer by 28 — the separation is a GROUND CHANGE, not a rule.</td></tr>
+</table>
+<h4>THE HEIGHT IS THE CHECK</h4>
+<p class="note">Every height above is identical on every page that mounts the section. If one page differs, that page is styling a shared component and tools/compguard.py should be failing — that is exactly how type-mobile.css came to carry ~20 rules reaching inside #statsw, #guides and #fb, and why the lobby and the homepage rendered the same component two different ways.</p>
+<h4>⭐ THE SECTION INSET — DECIDED 2026-10-07</h4>
+<p class="note">Client: &quot;השארי 60 לסקשנים משותפים ו-100 לסקשני עמוד&quot;. The site already measured both; what did not exist was a rule saying which a NEW section takes, so the answer depended on which file a developer copied from. It is decided by WHAT THE SECTION IS — not by how it looks, and not by what sits next to it.</p>
+<table><tr><th>INSET</th><th>KIND</th><th>THE TEST</th><th>IN USE</th></tr>
+<tr><td>144</td><td>Page section</td><td>It belongs to ONE page type and is written in that page’s own file. If you are building it for a single page type, it takes 144.</td><td>product blocks · more products · solution families · media hero · benefit grid · how-it-works · comparison · feature tabs · about</td></tr>
+<tr><td>104</td><td>Shared section</td><td>It is MOUNTED — a page writes &lt;div data-home=&quot;…&quot;&gt; and home-sections.js builds it. If more than one page type will carry it, it takes 104.</td><td>trust · statsw · guides · tst · fb</td></tr>
+</table>
+<p class="note">A section that starts life on one page and is later LIFTED into a component goes 100 → 60 as part of that lift. That is the whole rule, and it changes no pixel on the live build — it ratifies what was already measured there.</p>
+<h4>THE FOUR VALUES THAT ARE NOT A CHOICE</h4>
+<p class="note">These are mechanisms, not preferences, so none of them is a third option for a new section. Naming them is what stops a later session pulling them to 60 or 100.</p>
+<table><tr><th>VALUE</th><th>WHERE</th><th>WHY IT IS NOT A CHOICE</th></tr>
+<tr><td>88 / 86</td><td>hdr · crumb</td><td>THE FRAME’S OWN GUTTER, and the breadcrumb is aligned to the LOGO rather than to a section inset — measured: first item right edge 1393 = logo right edge 1393, Δ0. Changing it to 60 would break that alignment, which is the thing it is for.</td></tr>
+<tr><td>86</td><td>heroes</td><td>The 1440 canvas’s own gutter. A hero is a fixed composition with absolutely-placed children, so its inset is the frame’s, not the section system’s.</td></tr>
+<tr><td>100</td><td>challenge cards</td><td>Measured INSIDE a section that is already inset — it is card padding, not a section inset, and it only reads as one because the card is full-width.</td></tr>
+<tr><td>0</td><td>ctaw · faq</td><td>The section is full-bleed and insets through an inner .wrap instead. The inset is still there; it has moved one element in. ⚠ #faq is 0 because #fb is absolutely placed inside its reserved height.</td></tr>
+</table>
+<div class="tag ok"><b>NOTE</b><span>Added 2026-10-07 from the eight built pages, measured on the staged build.</span></div>
+</section>
+<section class="topic" id="C16" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C16</div><h3>Section patterns</h3>
+<p class="intro">Seventeen section ARCHETYPES the page builds added — layouts, not components. The point of listing them is that a new page picks one instead of inventing an eighteenth, and that each is named by WHAT IT DOES rather than by the page it first appeared on. The homepage has nine sections and nine different organising principles; exactly one is a row of cards, and that ratio is the thing to protect.</p>
+<h4>THE ARCHETYPES, MEASURED AT 1440</h4>
+<table><tr><th>PATTERN</th><th>WHERE</th><th>HEIGHT</th><th>GROUND</th><th>INSET</th><th>PADDING</th></tr>
+<tr><td>Split hero · copy + live visual</td><td>family · growth</td><td>650</td><td>#FCFDFE</td><td>100</td><td>80 / 80</td></tr>
+<tr><td>Canvas hero · full-bleed art</td><td>lobby</td><td>710</td><td>#FCFDFE</td><td>42</td><td>0 / 0</td></tr>
+<tr><td>Mock hero · product shot</td><td>industry</td><td>680</td><td>transparent</td><td>42</td><td>0 / 0</td></tr>
+<tr><td>Media hero · solution</td><td>solution · mkt</td><td>724</td><td>#FCFDFE</td><td>100</td><td>80 / 80</td></tr>
+<tr><td>Benefit grid · 3/4/5/6 up</td><td>sol · mkt · prd</td><td>650–811</td><td>#FCFDFE / #222A30</td><td>100</td><td>80 / 80</td></tr>
+<tr><td>Standards strip · seals</td><td>sol · mkt · prd</td><td>423.6</td><td>#F3F5F7</td><td>0 (card 1240)</td><td>80 / 80</td></tr>
+<tr><td>How it works · 3 steps</td><td>product · growth</td><td>772.7</td><td>#F3F5F7</td><td>0</td><td>80 / 80</td></tr>
+<tr><td>Comparison table</td><td>marketing</td><td>634</td><td>#FCFDFE</td><td>0</td><td>80 / 80</td></tr>
+<tr><td>Product blocks · tabbed</td><td>solution · mkt</td><td>973.4</td><td>#F6F8FA</td><td>100</td><td>80 / 80</td></tr>
+<tr><td>Feature tabs · 5 panels</td><td>product</td><td>—</td><td>#FCFDFE</td><td>100</td><td>80 / 80</td></tr>
+<tr><td>More products · 2 cards</td><td>product</td><td>554.7</td><td>#FCFDFE</td><td>100</td><td>80 / 72</td></tr>
+<tr><td>Sector grid · 9 cards</td><td>lobby</td><td>1864.2</td><td>transparent</td><td>0 (1352)</td><td>80 / 80</td></tr>
+<tr><td>Challenge cards · 3 up</td><td>industry</td><td>738.5</td><td>#FCFDFE</td><td>56</td><td>24 / 80</td></tr>
+<tr><td>Solution families · accordion</td><td>industry</td><td>2184.2</td><td>#FCFDFE</td><td>100</td><td>112 / 104</td></tr>
+<tr><td>Proof · single quote</td><td>industry</td><td>579.9</td><td>transparent</td><td>0 (1352)</td><td>80 / 80</td></tr>
+<tr><td>Video · 16:9 frame</td><td>product</td><td>1058</td><td>#222A30</td><td>100</td><td>80 / 80</td></tr>
+<tr><td>About · value rows</td><td>growth</td><td>621.4</td><td>#FCFDFE</td><td>100</td><td>80 / 80</td></tr>
+</table>
+<h4>THE ORGANISING PRINCIPLE — THIS IS THE PART THAT MATTERS</h4>
+<table><tr><th>PATTERN</th><th>PRINCIPLE</th></tr>
+<tr><td>Split hero · copy + live visual</td><td>Copy right, an animated dashboard card left, on one screen. Header+hero 1172 → 702.</td></tr>
+<tr><td>Canvas hero · full-bleed art</td><td>A fixed 1440 composition with absolutely-placed children; it does not reflow and needs its own mobile layout rather than a CSS override.</td></tr>
+<tr><td>Mock hero · product shot</td><td>A clipped 555.72 × 550.44 panel at radius 48 holding a 664 × 658 photo at −54.28 / −53.74.</td></tr>
+<tr><td>Media hero · solution</td><td>Copy beside a 571 × 450 UI illustration that animates. Re-used verbatim on the family panel at scale .74 — a cropped dashboard reads as broken, a scaled one as a smaller one.</td></tr>
+<tr><td>Benefit grid · 3/4/5/6 up</td><td>THE CARD COUNT IS THE LAYOUT: 3 → head on top and centred, one row. 4/5 → head beside a 2×2 grid. 6 → two rows of three. Dark is the default; opt out with data-benefits=&quot;light&quot;.</td></tr>
+<tr><td>Standards strip · seals</td><td>A white card at radius 16 on the next step down the grey ramp. ⚠ Its H2 is 34/40.8, the documented .marks-h2 carve-out — do NOT pull it to 48. Placement refuses to sit directly after a trust strip and moves above it.</td></tr>
+<tr><td>How it works · 3 steps</td><td>Three panels carrying the continuity in a row. Card→title 30, title→text 21, body margin 15.</td></tr>
+<tr><td>Comparison table</td><td>Columns are comparable by construction; it sits AFTER the products, not after how-it-works.</td></tr>
+<tr><td>Product blocks · tabbed</td><td>A tab strip switching .ns-prod-block rows — NOT role=tabpanel, so a tabpanel count of 0 is not a defect. The panel is align-items:start, never center.</td></tr>
+<tr><td>Feature tabs · 5 panels</td><td>Five labelled scenes, one per feature. A tab with no scene shows a FLAGGED SLOT naming the feature — never another feature&#x27;s artwork.</td></tr>
+<tr><td>More products · 2 cards</td><td>Card 154 tall at radius 14 on the .957 hairline; visual 176 × 118 at radius 10. ⚠ Its title is 38/44 w500 — the client&#x27;s own 30/09 spec, a second documented carve-out.</td></tr>
+<tr><td>Sector grid · 9 cards</td><td>A straight grid: equal cards, one photo size (340), rows pinned at 500 so all nine line up. ⚠ DELIBERATELY OVERRIDES THE FRAME, which indents the columns 112/0/56.</td></tr>
+<tr><td>Challenge cards · 3 up</td><td>⚠ IN RTL THE FIRST DOM CHILD RENDERS RIGHTMOST — the frame reads right→left and the build read the opposite. Icons must all come from ONE 24×24 set. RULE (Yael 29/11): ALWAYS 3 IN A ROW on desktop (≥1024) — each card a third of the row, no min-width that can push the 3rd card down; height follows the content (no fixed height, no empty band), feet aligned by the row; one per row on tablet (768–1023), stacked on the phone.</td></tr>
+<tr><td>Solution families · accordion</td><td>One family open at a time, the open row on rgba(255,255,255,.4) with 16px sides.</td></tr>
+<tr><td>Proof · single quote</td><td>ONE quote in a card, not the homepage&#x27;s three. .quote1 + .on-dark; the CARD is the band.</td></tr>
+<tr><td>Video · 16:9 frame</td><td>A 1346 × 757 frame at radius 12 on #071620, poster carrying the promo band&#x27;s own dot field.</td></tr>
+<tr><td>About · value rows</td><td>Lede 17/25, row title 20/26, the .957 hairline, radius 12.</td></tr>
+</table>
+<div class="tag ok"><b>NOTE</b><span>⚠ TWO PATTERNS CARRY A DOCUMENTED TYPE CARVE-OUT and must not be pulled to the 48/54 site heading: the standards strip at 34/40.8 (.marks-h2) and more-products at 38/44 w500, which is the client’s own 30/09 spec.</span></div>
+</section>
+<section class="topic" id="C19" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C19</div><h3>Tabs</h3>
+<p class="intro">CLIENT 29/11: «למה לטאבים אין רכיב במערכת? … UNIFY». ONE tabs component — five places had written it five times (family .stabs · solution/marketing .ns-prod-tabs · bureau/consumer .tabs · blog .bl-tabs) and the product page had its own 48px light-cyan tabs; all five now follow tabs.css. Measured identical on all five, 1440.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Tabs (secondary)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Tray</td><td>r 10 · padding 4 · gap 2 · ground = the section&#x27;s opposite: #E9EDF2 on a white section, white on a grey one</td></tr>
+<tr><td>Tab</td><td>39 tall — padding 9 / 22 · r 8</td></tr>
+<tr><td>Label</td><td>14 / 21 · w500</td></tr>
+<tr><td>Idle</td><td>transparent · #51606B</td></tr>
+<tr><td>Active</td><td>#0083A1 (dark-teal) · #FFFFFF</td></tr>
+<tr><td>Equal widths</td><td>when the tab count is fixed (product: 5) the tray is a grid of equal columns; otherwise tabs size to their label</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Idle</td><td>transparent</td><td><span class="sw"><i style="background:#51606B"></i>#51606B</span></td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover</td><td>rgba(11,22,32,.05)</td><td><span class="sw"><i style="background:#26333D"></i>#26333D</span></td><td>—</td><td>200</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Active</td><td><span class="sw"><i style="background:#0083A1"></i>#0083A1</span></td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td>—</td><td>200</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td><span class="sw"><i style="background:#5CCDE7"></i>2px #5CCDE7, offset 3</span></td><td>—</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">Source of truth: tabs.css (linked on every page that has tabs). A new tab row uses one of the five class pairs or role=tablist/tab — never its own colours or sizes.</p>
+<p class="note">On a phone a long tab row wraps (bureau) or scrolls inside its sticky bar (blog) — the tab itself never changes.</p>
+</section>
+<section class="topic" id="C20" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C20</div><h3>Chips (interactive)</h3>
+<p class="intro">CLIENT 30/11: «אז תוסיף את הצ׳יפים למערכת». The chip you CLICK — a suggested search, a filter — had no component: the search page, the header search panel and the phone search panel each wrote their own (15/20, off the type scale). ONE component now, chips.css, loaded on every page by nav-wire.js. The LABEL chips (tag, data chip) stay C9 — they are not controls.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Chips (suggestion / filter)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Row</td><td>.dnb-chips — wraps · gap 8</td></tr>
+<tr><td>Chip</td><td>.dnb-chip — 36 tall (phone 40, the tap height) · padding 0 16 · radius full</td></tr>
+<tr><td>Ground</td><td>#F3F5F7 + an inset .957 hairline rgba(33,33,33,.1)</td></tr>
+<tr><td>Label</td><td>14 / 20 · w500 · #121212 · one line</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Idle</td><td><span class="sw"><i style="background:#F3F5F7"></i>#F3F5F7</span></td><td><span class="sw"><i style="background:#121212"></i>#121212</span></td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Hover</td><td><span class="sw"><i style="background:#E9EEF1"></i>#E9EEF1</span></td><td><span class="sw"><i style="background:#121212"></i>#121212</span></td><td>—</td><td>200</td><td><span class="pill live">measured</span></td></tr>
+<tr><td>Selected</td><td><span class="sw"><i style="background:#0083A1"></i>#0083A1</span></td><td><span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td>—</td><td>200</td><td><span class="pill live — aria-pressed / aria-selected / .is-on">proposed</span></td></tr>
+<tr><td>Focus</td><td>unchanged</td><td>unchanged</td><td><span class="sw"><i style="background:#5CCDE7"></i>2px #5CCDE7, offset 3</span></td><td>—</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">Source of truth: chips.css. Used by: search page «חיפושים פופולריים» (.sr-chips) · header search panel desktop + phone (.srq-chip). A new chip row uses .dnb-chips / .dnb-chip — never its own sizes or colours.</p>
+<p class="note">Selected uses the Tabs active colours (C19), so a filter chip and a tab read as the same kind of choice.</p>
+</section>
+<section class="topic" id="C21" role="tabpanel" data-band="Components" tabindex="-1" hidden>
+<div class="code">C21</div><h3>Event-type tags</h3>
+<p class="intro">CLIENT 30/11: «תוסיף את התגיות של ״וובינר״ ״כנס״ ו״סדנא״ לסטייל גייד». Lifted from the events page (her 23/11: brand colours only, pills). ONE tag for an event&#x27;s type — the events lobby cards, the featured card and the inner event page&#x27;s hero (which used a different teal square tag until 30/11). A LABEL, not a control: no hover, no cursor.</p>
+<p class="note" style="color:#9fb0bd;margin-top:4px">M3 equivalent — Chips (assist, non-interactive)</p>
+<h4>Anatomy &amp; measurements</h4>
+<table><tr><th>SLOT</th><th>VALUE</th></tr>
+<tr><td>Tag</td><td>.ev-tag — 28 tall · padding 0 14 0 12 · radius full · gap 8</td></tr>
+<tr><td>Dot</td><td>4 × 4 circle, before the word</td></tr>
+<tr><td>Label</td><td>14 / 20 · w500 · tracking 1</td></tr>
+<tr><td>וובינר  .ev-tag--webinar</td><td>outline: transparent · 1px inset #0083A1 · text + dot #0083A1</td></tr>
+<tr><td>כנס  .ev-tag--event</td><td>solid #071620 · text #FFFFFF · dot #9EEDFA</td></tr>
+<tr><td>סדנא  .ev-tag--workshop</td><td>#CFE0EA · text #26333D · dot #0083A1</td></tr>
+</table>
+<h4>States</h4>
+<table><tr><th>STATE</th><th>CONTAINER</th><th>CONTENT</th><th>OUTLINE</th><th>MS</th><th>SOURCE</th></tr>
+<tr><td>Static</td><td>per type</td><td>per type</td><td>—</td><td>—</td><td><span class="pill live">measured</span></td></tr>
+</table>
+<p class="note">Source of truth: chips.css (loaded on every page by nav-wire.js). A new event type takes a NEW modifier with brand colours from the tokens — never a one-off pill on the page.</p>
+<p class="note">Not the article/blog category tag (מאמר · תמונת מצב · סקירה) — that is the guides tag in C9.</p>
+</section>
+<section class="topic" id="B2" role="tabpanel" data-band="Blueprints" tabindex="-1" hidden>
+<div class="code">B2</div><h3>Against M3</h3>
+<p class="intro">Where D&amp;B departs from Material Design 3 on purpose, and where it is genuinely short.</p>
+<h4>Deliberate deviations</h4>
+<p class="note"><b style="color:#26333d">No elevation scale</b> — M3 defines levels 0–5, each a tonal shift plus a shadow. D&amp;B uses level 0 throughout and substitutes a 0.957–1px inset hairline as its depth cue. Two shadows exist on the whole page: the button badge (0 1.4px .35px rgba(0,0,0,.04)) and the approved card hover (0 2px 8px −4px rgba(11,46,56,.10)).</p>
+<p class="note"><b style="color:#26333d">State layers are tighter than M3</b> — M3 applies a state layer at hover +8%, focus +10%, press +10%, drag +16%. The client-approved budget caps tone change at 4% and movement at 1px, so the build uses a filter (brightness .97 / .94) rather than an overlay. Both tables are shown side by side in F5.</p>
+<p class="note"><b style="color:#26333d">Light scheme only</b> — M3 expects a light and a dark scheme. D&amp;B has one scheme that contains dark surfaces — the promotional band and the footer. Legitimate for a marketing site, but there is no dark-mode answer if one is asked for.</p>
+<h4>Remaining gaps</h4>
+<table><tr><th>GAP</th><th>CONSEQUENCE</th><th>BLOCKED BY</th></tr>
+<tr><td>Loading and progress</td><td>no skeleton, spinner or optimistic state anywhere</td><td>a product decision — nothing on the page currently waits</td></tr>
+<tr><td>Dark scheme</td><td>one light scheme that CONTAINS dark surfaces, not a dark theme</td><td>a brand decision</td></tr>
+<tr><td>Helper-text slot</td><td>the error state needs one and the design has no such slot</td><td>unblocked — proposed in C7</td></tr>
+<tr><td>Dialog focus management</td><td>no focus trap or initial focus specified</td><td>unblocked — a development task</td></tr>
+</table>
+<div class="tag proposed"><b>CLOSED</b><span>The error colour family and eleven disabled / error / filled states are now defined in the source — see S1 and the component tables. Before this pass the system had no error role and no disabled state anywhere.</span></div>
+</section>
+<section class="topic" id="B4" role="tabpanel" data-band="Blueprints" tabindex="-1" hidden>
+<div class="code">B4</div><h3>Decisions that override the frame</h3>
+<p class="intro">Client decisions that DISAGREE with Figma frame 558:9110. Where one of these conflicts with the frame, the decision wins and the frame needs to follow. Do not &quot;fix&quot; any of them back.</p>
+<h4>GEOMETRY</h4>
+<table><tr><th>DECISION</th><th>EFFECT</th></tr>
+<tr><td>ONE button component — the hero צור קשר&#x27;s metrics on every button, and the box follows the label</td><td>Moves three widths away from the frame: guides 133→130.22, industries 146→142.99, CTA 154→105.03. At 154 the centred label sat 32.7 from the badge instead of 8.19.</td></tr>
+<tr><td>The industries button clears the next section by 80px (the frame ends it at 29.7)</td><td>Everything below moved down 43.93; #frame is 9211.26.</td></tr>
+<tr><td>The chosen industries chip is the SAME SIZE as an unchosen one</td><td>The open chip takes the 40px tile at r 5.556 with a 17px arrow; only the colour changes. It used to take the frame&#x27;s full 58.8 tile and the eye jumped down the list.</td></tr>
+<tr><td>The industries chip stays IN FLOW, level with its own heading</td><td>The frame&#x27;s absolute 12 / 83.04 is right only for the one 158-tall row it draws open; on a 95-tall row the chip ended 46.8px below its own group and covered the row beneath.</td></tr>
+</table>
+<h4>TREATMENT</h4>
+<table><tr><th>DECISION</th><th>EFFECT</th></tr>
+<tr><td>Card/row arrow button — OPTION 6, plus the dot fly-through on hover</td><td>40px tile at 34% white with a 1px rgba(11,22,32,.13) hairline, PINNED to the box&#x27;s leading-bottom corner so it lands on each card&#x27;s own frame inset. Centring it put every edge 9.4px too deep on all five cards.</td></tr>
+<tr><td>The fly-through&#x27;s hue change is an EXPLICIT exception to the micro budget</td><td>The budget says no hue change; the client wants it. Arrow and ground both go teal on hover.</td></tr>
+<tr><td>Micro-interactions — option 3, plus the ambient shadow</td><td>Tone rgba(11,22,32,.024) + arrow 1.5px + 0 2px 8px −4px rgba(11,46,56,.10).</td></tr>
+<tr><td>Hero dot grid re-weighted to rgba(92,205,231,.11)</td><td>The frame&#x27;s pure white at 4.4% verified at amplitude ratio 0.990 with zero phase lag and still measured 1.5 grey levels of ripple on screen. Period, radius and phase are untouched.</td></tr>
+<tr><td>Testimonials dots softened to #B8C2CA</td><td>was #7d8f9c</td></tr>
+<tr><td>Footer dark = the promotional band&#x27;s Black Teal</td><td>bound to the variable, not a literal</td></tr>
+<tr><td>The logo strip MOVES — 44s, ≈30px/s, leftward</td><td>Leftward is deliberate: rightward would start the loop with the six real marks off screen, so the entrance cascade would play where nobody sees it. --dir flips it if the client gives up the cascade.</td></tr>
+</table>
+<h4>TYPE AND COPY</h4>
+<table><tr><th>DECISION</th><th>EFFECT</th></tr>
+<tr><td>Atlas DL is OUT — Hebrew is Heebo</td><td>18 leaves. Heebo is 5.6%–9.9% NARROWER on all 18, so every box gained room. Two --lblw values were re-tightened because they were derived from the label.</td></tr>
+<tr><td>Manrope for the ENGLISH site</td><td>See F8 — the font is free, the reflow is the cost.</td></tr>
+<tr><td>Stat figure 587M → 620M</td><td>#stats</td></tr>
+<tr><td>Two solution titles reworded</td><td>&quot;ניהול סיכוני צד שלישי&quot; · &quot;ניהול סיכוני אשראי עסקי&quot;</td></tr>
+<tr><td>Footer links follow the site map, הפתרונות first</td><td>Height-neutral: .colstack still 804, #fb still 1458, nothing below moves.</td></tr>
+<tr><td>Header wording — LEAVE AS IS</td><td>The header says מעטפת הפתרונות while the site map, the footer and the mobile menu say הפתרונות. Known, and decided.</td></tr>
+</table>
+<div class="tag ok"><b>NOTE</b><span>Two behaviours are DEVELOPMENT on top of the frame, not departures from it: the industries accordion and the FAQ. The frame draws one open industries row and five closed FAQ rows, and neither closed state changes.</span></div>
+</section>
+<section class="topic" id="B5" role="tabpanel" data-band="Blueprints" tabindex="-1" hidden>
+<div class="code">B5</div><h3>Page templates</h3>
+<p class="intro">What each page type is made of, in order — so a new page of a known type starts from the sections that type already uses rather than from a blank file.</p>
+<h4>THE SIX PAGE TYPES</h4>
+<table><tr><th>PAGE TYPE</th><th>SECTIONS, IN ORDER</th></tr>
+<tr><td>Homepage</td><td>hero · trust · statsw · solutions · guides · industries · ctaw · tst · faq(+fb)</td></tr>
+<tr><td>Industries lobby</td><td>hdr · crumb · canvas hero · statsw · sector grid · guides · ctaw · faq(+fb)</td></tr>
+<tr><td>Industry page</td><td>hdr · crumb · mock hero · intro · challenge cards · solution families · proof · trust · guides · ctaw · faq(+fb)</td></tr>
+<tr><td>Solution family</td><td>hdr · crumb · split hero · about · solutions · benefits · trust · tst · guides · ctaw · faq(+fb)</td></tr>
+<tr><td>Solution page</td><td>hdr · crumb · media hero · product blocks · benefits · standards · trust · tst · guides · ctaw · faq(+fb)</td></tr>
+<tr><td>Product page</td><td>hdr · crumb · media hero · trust · feature tabs · video · how it works · benefits · standards · more products · tst · ctaw · faq(+fb)</td></tr>
+<tr><td>Legal page (privacy · terms · accessibility)</td><td>hdr · crumb · hero card (eyebrow · H1 56 · meta row) · sticky TOC &#x27;בעמוד הזה&#x27; + document list (≤1023: segmented switch + sticky section bar) · numbered sections 01… · contact card with dnb-btn--dark · fb</td></tr>
+<tr><td>404</td><td>hdr · hero card with the dotted 404 (twinkles, static under reduced motion) · H1 · lede · dnb-btn--dark to the homepage · 4 link cards · fb</td></tr>
+</table>
+<div class="tag ok"><b>NOTE</b><span>⚠ #faq CARRIES THE FOOTER, so it is ALWAYS LAST. A section placed after it renders above the footer’s reserved height — that is the round-28 failure where &quot;more products below the FAQ&quot; was tried three ways and reverted.</span></div>
+</section>
+</main>
+<script>
+(function(){
+  var bands = [].slice.call(document.querySelectorAll('.btab'));
+  var tops  = [].slice.call(document.querySelectorAll('.ttab'));
+  var pans  = [].slice.call(document.querySelectorAll('section.topic'));
+  var rows  = [].slice.call(document.querySelectorAll('.topicrow'));
+  var descs = [].slice.call(document.querySelectorAll('.banddesc'));
+  function bandOf(code){
+    for (var i=0;i<pans.length;i++) if (pans[i].id===code) return pans[i].dataset.band;
+    return bands.length ? bands[0].dataset.band : null;
+  }
+  function show(code, push){
+    var band = bandOf(code);
+    bands.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.band===band); });
+    rows.forEach(function(r){ r.hidden = r.dataset.band!==band; });
+    descs.forEach(function(d){ d.hidden = d.dataset.band!==band; });
+    tops.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.topic===code); });
+    pans.forEach(function(p){ p.hidden = p.id!==code; });
+    if (push && location.hash.slice(1)!==code) history.replaceState(null,'','#'+code);
+  }
+  function first(band){
+    for (var i=0;i<pans.length;i++) if (pans[i].dataset.band===band) return pans[i].id;
+    return null;
+  }
+  bands.forEach(function(b){ b.addEventListener('click', function(){
+    var c = first(b.dataset.band); if (c) { show(c, true); window.scrollTo({top:0}); } }); });
+  tops.forEach(function(t){ t.addEventListener('click', function(){
+    show(t.dataset.topic, true);
+    /* keep the tab bar where it is; only pull back up if it has scrolled off */
+    var nav = document.querySelector('nav.tabs');
+    var y = nav.getBoundingClientRect().top + window.scrollY - 12;
+    if (window.scrollY > y) window.scrollTo(0, Math.max(0, y));
+  }); });
+  rows.concat([document.querySelector('.bandrow')]).forEach(function(r){
+    if(!r) return;
+    r.addEventListener('keydown', function(ev){
+      if (ev.key!=='ArrowRight' && ev.key!=='ArrowLeft') return;
+      var kids = [].slice.call(r.querySelectorAll('button'));
+      var i = kids.indexOf(document.activeElement); if (i<0) return;
+      ev.preventDefault();
+      var n = kids[(i + (ev.key==='ArrowRight' ? 1 : kids.length-1)) % kids.length];
+      n.focus(); n.click();
+    });
+  });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var start = location.hash.slice(1);
+  var known = !!document.getElementById(start);
+  show(known ? start : (pans[0] ? pans[0].id : ''), false);
+  /* Every panel is hidden while the document parses, so the browser resolves
+     #CODE against a zero-height target and lands wherever the short document
+     allowed — measured 8656px down in a narrow viewport. It applies that
+     scroll AFTER this script runs, so undoing it here is not enough: redo it
+     on load and once more on the next frame. */
+  /* Do the arithmetic rather than trusting scrollIntoView + scroll-margin:
+     the panel is hidden while the document parses, so the browser resolves
+     #CODE against a zero-height target and then re-applies that scroll after
+     this script runs. Measured: the panel's own code + title ended up 49px
+     from the top with a 194px sticky tab bar over them. */
+  function settle(){
+    if (!known) { window.scrollTo(0, 0); return; }
+    var el = document.getElementById(start), nav = document.querySelector('nav.tabs');
+    var y = el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 18;
+    window.scrollTo(0, Math.max(0, y));
+  }
+  settle();
+  window.addEventListener('load', function(){ settle(); requestAnimationFrame(settle);
+    setTimeout(settle, 60); });
+  /* A hash change inside an already-loaded page is NOT a load, so the settle
+     above never ran for it and the browser's own anchor scroll put the panel
+     top at viewport 0 — under the 194px tab bar. */
+  window.addEventListener('hashchange', function(){
+    var c = location.hash.slice(1);
+    if (!document.getElementById(c)) return;
+    show(c, false);
+    start = c; known = true;
+    settle(); requestAnimationFrame(settle);
+  });
+})();
+</script>
+</div></body></html>
