@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ground="light"><head>
+<meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D&amp;B — Illustration library</title>
+<link rel="stylesheet" href="illus-lite/_fonts.css?v=1795985770">
+<style>:root{--ink:#071620;--ink2:#51606B;--teal:#0083A1;--teal-d:#005E75;--line:rgba(33,33,33,.1);--s1:#F3F5F7;--paper:#FCFDFE;--r:12px;--gx:max(24px,calc((100vw - 1240px)/2));
+--g-light:#FCFDFE;--g-dark:#071620}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Heebo,"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.in{max-width:1240px;margin:0 auto;padding:0 24px}
+code{font:500 .86em ui-monospace,Menlo,monospace;background:var(--s1);padding:1px 6px;border-radius:6px}
+.top>.in{padding-top:28px;padding-bottom:18px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(252,253,254,.94);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.bar>.in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:10px;padding-bottom:10px}
+.eye{font:500 13px/1 "Space Grotesk",Heebo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:8px}
+.eye:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal)}
+h1{font:400 40px/1.1 Heebo,sans-serif;margin:8px 0 6px;letter-spacing:-.01em}
+.lede{margin:0;color:var(--ink2);max-width:640px;font-size:16px}
+.tools{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.seg{display:inline-flex;background:var(--s1);border-radius:10px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.pills a{flex:none;padding:6px 14px;border-radius:999px;background:var(--s1);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
+.pills a:hover,.pills a.on{background:var(--ink);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:32px 24px 96px}
+.allzips{background:var(--s1);border-radius:var(--r);padding:14px 18px;margin-bottom:32px}
+.allzips summary{cursor:pointer;font-weight:500}.allzips summary small{color:var(--ink2);font-weight:400;margin-inline-start:8px}
+.how{color:var(--ink2);font-size:14px;max-width:860px;margin:14px 0 0}.how b{color:var(--ink)}
+.zips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.zip{display:inline-flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.zip i{font-style:normal;color:var(--ink2);font-weight:400;font-size:12px}.zip:hover{box-shadow:0 0 0 1px var(--teal);color:var(--teal-d)}
+section{margin-top:72px}
+section>header{display:grid;grid-template-columns:48px 1fr;column-gap:12px;margin-bottom:24px}
+.num{grid-row:1/3;font:300 28px/1 "Space Grotesk",sans-serif;color:var(--teal);padding-top:6px}
+section h2{font:400 32px/1.15 Heebo,sans-serif;margin:0}
+section>header p{grid-column:2;margin:6px 0 0;color:var(--ink2);max-width:780px;font-size:15px}
+section>header .zips{grid-column:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:20px}
+.grid h3.sub{grid-column:1/-1;font:500 18px/1.2 Heebo,sans-serif;margin:20px 0 -4px;color:var(--ink)}.grid h3.sub small{color:var(--ink2);font-weight:400;margin-inline-start:6px}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 0 0 .957px var(--line);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card.wide{grid-column:1/-1}
+.stage{position:relative;padding:12px;background:var(--g-light);display:flex;align-items:center;justify-content:center;min-height:220px;overflow:hidden}
+.card:not(.sm):not(.cv) .stage{min-height:0}
+.frame{transform-origin:top left;flex:none;position:relative}
+.frame iframe{border:0;display:block;background:transparent}
+.thumb{height:240px}.thumb img{max-width:100%;max-height:216px;object-fit:contain;display:block}
+.cv .thumb{height:auto;min-height:0;padding:0}.cv .thumb img{width:100%;max-height:none;aspect-ratio:366/301;object-fit:cover}
+html[data-ground=dark] .stage{background:var(--g-dark)}
+html[data-ground=check] .stage{background:#fff linear-gradient(45deg,#e6e9ec 25%,transparent 25%,transparent 75%,#e6e9ec 75%) 0 0/16px 16px,linear-gradient(45deg,#e6e9ec 25%,transparent 25%,transparent 75%,#e6e9ec 75%) 8px 8px/16px 16px}
+.ctl{display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--line);background:#fff}
+.ic{all:unset;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink2);padding:4px 10px;border-radius:8px;background:var(--s1)}
+.ic:hover{color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.meta{padding:14px 16px 4px}
+.meta h3{font:500 16px/1.3 Heebo,sans-serif;margin:0}.meta .id{display:inline-block;min-width:28px;color:var(--teal);font-family:"Space Grotesk",sans-serif;font-weight:500}
+.where{margin:4px 0 0;color:var(--ink2);font-size:13px;line-height:1.4}.spec{margin:2px 0 0;color:var(--ink2);font-size:12px;font-family:"Space Grotesk",Heebo,sans-serif}
+.dl{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 16px;margin-top:auto}
+.b{display:inline-flex;gap:6px;align-items:baseline;padding:7px 12px;border-radius:10px;background:var(--s1);color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
+.b i{font-style:normal;font-weight:400;font-size:11px;color:var(--ink2)}
+.b.pri{background:var(--ink);color:#fff}.b.pri i{color:rgba(255,255,255,.7)}
+.b:hover{box-shadow:0 0 0 1px var(--teal)}
+.icoset{grid-column:1/-1}.icoset h3{font:500 18px/1.2 Heebo,sans-serif;margin:8px 0 12px}.icoset h3 small{color:var(--ink2);font-weight:400;font-size:13px;margin-inline-start:8px}
+.icos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 10px;border-radius:var(--r);background:var(--g-light);box-shadow:0 0 0 .957px var(--line);text-decoration:none;color:var(--ink2);font-size:11px;text-align:center}
+html[data-ground=dark] .ico{background:var(--g-dark);color:#9fb0bd}
+html[data-ground=check] .ico{background:#fff linear-gradient(45deg,#e6e9ec 25%,transparent 25%,transparent 75%,#e6e9ec 75%) 0 0/12px 12px}
+.ico img{width:40px;height:40px;object-fit:contain}.ico:hover{box-shadow:0 0 0 1px var(--teal)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--ink2);font-size:13px}
+@media(max-width:700px){h1{font-size:30px}.bar>.in{flex-direction:column;align-items:flex-start;gap:8px}.grid{grid-template-columns:1fr}}
+
+.grid.g3{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.grid.g4{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g4 .thumb{height:170px}.g4 .thumb img{max-height:150px}.g4 .cv .thumb{height:auto}.g4 .cv .thumb img{max-height:none}
+</style></head>
+<body>
+<header class="top"><div class="in"><div><span class="eye">D&amp;B · design system</span><h1>Illustration library</h1><p class="lede">Every illustration on the site in one place — live and animated where it moves — with a download in the format you need. 96 assets · 23 animated.</p></div></div></header>
+<nav class="bar"><div class="in"><div class="pills"><a href="#heroes">Heroes</a><a href="#scenes">Scenes</a><a href="#static-cards">Solution cards</a><a href="#static-globes">Globes</a><a href="#static-elements">Elements</a><a href="#icons">Icons</a></div><div class="tools"><span>Ground</span><div class="seg" role="group" aria-label="Preview ground"><button data-ground="light" aria-pressed="true">Light</button><button data-ground="dark" aria-pressed="false">Dark</button><button data-ground="check" aria-pressed="false">Transparent</button></div></div></div></nav>
+<main>
+<details class="allzips"><summary>Download everything <small>8 ZIP files</small></summary><div class="zips"><a class="zip" href="illus-lite/zips/animated-html.zip" download>⬇ Animated illustrations — HTML (self-contained, play offline) <i>2.4 MB</i></a><a class="zip" href="illus-lite/zips/static-cards.zip" download>⬇ Solution-card illustrations — SVG files <i>2.1 MB</i></a><a class="zip" href="illus-lite/zips/static-globes.zip" download>⬇ Globes &amp; maps — SVG files <i>967 KB</i></a><a class="zip" href="illus-lite/zips/static-elements.zip" download>⬇ Graphic elements — SVG files <i>16 KB</i></a><a class="zip" href="illus-lite/zips/icons-ind.zip" download>⬇ Sector icons — SVG <i>4 KB</i></a><a class="zip" href="illus-lite/zips/icons-bnf.zip" download>⬇ Benefit icons — SVG <i>5 KB</i></a><a class="zip" href="illus-lite/zips/icons-dotted.zip" download>⬇ Dotted icon set (Ø3 dots, 32×32) — SVG <i>3 KB</i></a><a class="zip" href="illus-lite/zips/icons-bico.zip" download>⬇ Business icons — dotted — SVG <i>2 KB</i></a></div>
+<p class="how"><b>Formats.</b> <b>HTML</b> — the animation as built: one file, CSS only, fonts embedded, opens offline in any browser; drop it in an iframe or a prototype. <b>SVG</b> — the vector illustration or icon, for design, print and Figma. This page offers only those two formats.</p></details>
+<section id="heroes"><header><span class="num">01</span><h2>Hero illustrations — animated</h2><p>Live UI compositions used in page heroes. Each one is a self-contained HTML file (CSS animation, no scripts, type embedded) you can open offline.</p><div class="zips"><a class="zip" href="illus-lite/zips/animated-html.zip" download>⬇ HTML (self-contained, play offline) <i>2.4 MB</i></a></div></header><div class="grid "><article class="card" id="home-globe-dark" data-w="1000" data-h="680" data-raf>
+  <div class="stage"><div class="frame" style="width:1000px;height:680px"><iframe title="Homepage hero globe — dark" data-src="illus-lite/home-globe-dark.html" width="1000" height="680" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/home-globe-dark.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Homepage hero globe — dark</h3><p class="where">Homepage hero (dark)</p><p class="spec">1000 × 680 px · HTML 145 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/home-globe-dark.html" download="dnb-home-globe-dark.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="home-globe-light" data-w="1000" data-h="680" data-raf>
+  <div class="stage"><div class="frame" style="width:1000px;height:680px"><iframe title="Homepage hero globe — light" data-src="illus-lite/home-globe-light.html" width="1000" height="680" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/home-globe-light.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Homepage hero globe — light</h3><p class="where">Homepage hero (light theme)</p><p class="spec">1000 × 680 px · HTML 145 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/home-globe-light.html" download="dnb-home-globe-light.html">HTML <i>animated</i></a></div>
+</article><article class="card wide" id="family-hero" data-w="1269" data-h="523">
+  <div class="stage"><div class="frame" style="width:1269px;height:523px"><iframe title="Family hero — client portfolio" data-src="illus-lite/family-hero.html" width="1269" height="523" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/family-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Family hero — client portfolio</h3><p class="where">Solution-family pages (risk and business-growth families)</p><p class="spec">1269 × 523 px · HTML 144 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/family-hero.html" download="dnb-family-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="solution-hero" data-w="659" data-h="534">
+  <div class="stage"><div class="frame" style="width:659px;height:534px"><iframe title="Solution hero — watchlist + detail card" data-src="illus-lite/solution-hero.html" width="659" height="534" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/solution-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Solution hero — watchlist + detail card</h3><p class="where">Solution pages</p><p class="spec">659 × 534 px · HTML 135 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/solution-hero.html" download="dnb-solution-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="product-hero" data-w="601" data-h="601">
+  <div class="stage"><div class="frame" style="width:601px;height:601px"><iframe title="Product hero — risk score + alerts" data-src="illus-lite/product-hero.html" width="601" height="601" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/product-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Product hero — risk score + alerts</h3><p class="where">Product page</p><p class="spec">601 × 601 px · HTML 128 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/product-hero.html" download="dnb-product-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="industry-hero" data-w="712" data-h="672">
+  <div class="stage"><div class="frame" style="width:712px;height:672px"><iframe title="Industry hero — sector mock" data-src="illus-lite/industry-hero.html" width="712" height="672" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/industry-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Industry hero — sector mock</h3><p class="where">Industry pages</p><p class="spec">712 × 672 px · HTML 226 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/industry-hero.html" download="dnb-industry-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="lobby-hero" data-w="612" data-h="614">
+  <div class="stage"><div class="frame" style="width:612px;height:614px"><iframe title="Industries lobby hero — sector cards + globe" data-src="illus-lite/lobby-hero.html" width="612" height="614" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/lobby-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Industries lobby hero — sector cards + globe</h3><p class="where">Industries lobby</p><p class="spec">612 × 614 px · HTML 232 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/lobby-hero.html" download="dnb-lobby-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card wide" id="data-hero" data-w="1138" data-h="380">
+  <div class="stage"><div class="frame" style="width:1138px;height:380px"><iframe title="Data hero — sources → verified → outputs" data-src="illus-lite/data-hero.html" width="1138" height="380" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/data-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Data hero — sources → verified → outputs</h3><p class="where">Data page — new hero 30/11</p><p class="spec">1138 × 380 px · HTML 165 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/data-hero.html" download="dnb-data-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="bureau-hero" data-w="640" data-h="601">
+  <div class="stage"><div class="frame" style="width:640px;height:601px"><iframe title="Credit bureau hero (data → bureau)" data-src="illus-lite/bureau-hero.html" width="640" height="601" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/bureau-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Credit bureau hero (data → bureau)</h3><p class="where">Credit-bureau page — new hero 30/11</p><p class="spec">640 × 601 px · HTML 173 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/bureau-hero.html" download="dnb-bureau-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="duns-hero" data-w="408" data-h="367">
+  <div class="stage"><div class="frame" style="width:408px;height:367px"><iframe title="D-U-N-S hero card" data-src="illus-lite/duns-hero.html" width="408" height="367" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/duns-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>D-U-N-S hero card</h3><p class="where">D-U-N-S page</p><p class="spec">408 × 367 px · HTML 105 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/duns-hero.html" download="dnb-duns-hero.html">HTML <i>static</i></a></div>
+</article><article class="card wide" id="about-hero" data-w="1265" data-h="880">
+  <div class="stage"><div class="frame" style="width:1265px;height:880px"><iframe title="About hero — constellation" data-src="illus-lite/about-hero.html" width="1265" height="880" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/about-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>About hero — constellation</h3><p class="where">About page</p><p class="spec">1265 × 880 px · HTML 143 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/about-hero.html" download="dnb-about-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="consumer-hero" data-w="659" data-h="534">
+  <div class="stage"><div class="frame" style="width:659px;height:534px"><iframe title="Consumer credit hero — checks card" data-src="illus-lite/consumer-hero.html" width="659" height="534" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/consumer-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Consumer credit hero — checks card</h3><p class="where">Consumer-credit solution page</p><p class="spec">659 × 534 px · HTML 122 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/consumer-hero.html" download="dnb-consumer-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="marketing-hero" data-w="659" data-h="534">
+  <div class="stage"><div class="frame" style="width:659px;height:534px"><iframe title="Marketing solution hero" data-src="illus-lite/marketing-hero.html" width="659" height="534" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/marketing-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Marketing solution hero</h3><p class="where">Marketing &amp; sales solution page</p><p class="spec">659 × 534 px · HTML 135 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/marketing-hero.html" download="dnb-marketing-hero.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="industry-b-hero" data-w="712" data-h="672">
+  <div class="stage"><div class="frame" style="width:712px;height:672px"><iframe title="Industry hero — option B" data-src="illus-lite/industry-b-hero.html" width="712" height="672" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/industry-b-hero.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Industry hero — option B</h3><p class="where">Industry page (option B)</p><p class="spec">712 × 672 px · HTML 228 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/industry-b-hero.html" download="dnb-industry-b-hero.html">HTML <i>animated</i></a></div>
+</article></div></section><section id="scenes"><header><span class="num">02</span><h2>Product & section scenes — animated</h2><p>The smaller scenes inside pages: product feature tabs, how-it-works steps, integrations, solution product visuals, the credit-bureau flow.</p></header><div class="grid "><article class="card" id="bureau-business" data-w="618" data-h="440">
+  <div class="stage"><div class="frame" style="width:618px;height:440px"><iframe title="Bureau — business signal" data-src="illus-lite/bureau-business.html" width="618" height="440" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/bureau-business.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Bureau — business signal</h3><p class="where">Credit-bureau page (business)</p><p class="spec">618 × 440 px · HTML 117 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/bureau-business.html" download="dnb-bureau-business.html">HTML <i>animated</i></a></div>
+</article><article class="card wide" id="bureau-flow" data-w="1152" data-h="216">
+  <div class="stage"><div class="frame" style="width:1152px;height:216px"><iframe title="Bureau — consent flow" data-src="illus-lite/bureau-flow.html" width="1152" height="216" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/bureau-flow.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Bureau — consent flow</h3><p class="where">Credit-bureau page</p><p class="spec">1152 × 216 px · HTML 119 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/bureau-flow.html" download="dnb-bureau-flow.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="product-feature-1" data-w="600" data-h="421">
+  <div class="stage"><div class="frame" style="width:600px;height:421px"><iframe title="Product feature — Business intelligence (מודיעין עסקי)" data-src="illus-lite/product-feature-1.html" width="600" height="421" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/product-feature-1.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Product feature — Business intelligence (מודיעין עסקי)</h3><p class="where">Product page · feature tabs</p><p class="spec">600 × 421 px · HTML 119 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/product-feature-1.html" download="dnb-product-feature-1.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="product-feature-2" data-w="600" data-h="421">
+  <div class="stage"><div class="frame" style="width:600px;height:421px"><iframe title="Product feature — Monitoring (מעקבים)" data-src="illus-lite/product-feature-2.html" width="600" height="421" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/product-feature-2.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Product feature — Monitoring (מעקבים)</h3><p class="where">Product page · feature tabs</p><p class="spec">600 × 421 px · HTML 121 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/product-feature-2.html" download="dnb-product-feature-2.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="product-feature-3" data-w="600" data-h="421">
+  <div class="stage"><div class="frame" style="width:600px;height:421px"><iframe title="Product feature — Ownership tree (עץ בעלויות)" data-src="illus-lite/product-feature-3.html" width="600" height="421" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/product-feature-3.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Product feature — Ownership tree (עץ בעלויות)</h3><p class="where">Product page · feature tabs</p><p class="spec">600 × 421 px · HTML 118 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/product-feature-3.html" download="dnb-product-feature-3.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="product-feature-4" data-w="600" data-h="421">
+  <div class="stage"><div class="frame" style="width:600px;height:421px"><iframe title="Product feature — Safe Check (Safe Check)" data-src="illus-lite/product-feature-4.html" width="600" height="421" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/product-feature-4.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Product feature — Safe Check (Safe Check)</h3><p class="where">Product page · feature tabs</p><p class="spec">600 × 421 px · HTML 118 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/product-feature-4.html" download="dnb-product-feature-4.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="product-feature-5" data-w="600" data-h="421">
+  <div class="stage"><div class="frame" style="width:600px;height:421px"><iframe title="Product feature — Check It (Check It)" data-src="illus-lite/product-feature-5.html" width="600" height="421" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/product-feature-5.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Product feature — Check It (Check It)</h3><p class="where">Product page · feature tabs</p><p class="spec">600 × 421 px · HTML 123 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/product-feature-5.html" download="dnb-product-feature-5.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="how-it-works-1" data-w="378" data-h="327">
+  <div class="stage"><div class="frame" style="width:378px;height:327px"><iframe title="How it works — step 1" data-src="illus-lite/how-it-works-1.html" width="378" height="327" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/how-it-works-1.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>How it works — step 1</h3><p class="where">Product page · how it works</p><p class="spec">378 × 327 px · HTML 112 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/how-it-works-1.html" download="dnb-how-it-works-1.html">HTML <i>static</i></a></div>
+</article><article class="card" id="how-it-works-2" data-w="379" data-h="327">
+  <div class="stage"><div class="frame" style="width:379px;height:327px"><iframe title="How it works — step 2" data-src="illus-lite/how-it-works-2.html" width="379" height="327" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/how-it-works-2.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>How it works — step 2</h3><p class="where">Product page · how it works</p><p class="spec">379 × 327 px · HTML 113 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/how-it-works-2.html" download="dnb-how-it-works-2.html">HTML <i>static</i></a></div>
+</article><article class="card" id="how-it-works-3" data-w="378" data-h="327">
+  <div class="stage"><div class="frame" style="width:378px;height:327px"><iframe title="How it works — step 3" data-src="illus-lite/how-it-works-3.html" width="378" height="327" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/how-it-works-3.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>How it works — step 3</h3><p class="where">Product page · how it works</p><p class="spec">378 × 327 px · HTML 109 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/how-it-works-3.html" download="dnb-how-it-works-3.html">HTML <i>static</i></a></div>
+</article><article class="card wide" id="integrations" data-w="1425" data-h="403">
+  <div class="stage"><div class="frame" style="width:1425px;height:403px"><iframe title="Integrations — systems around D&amp;B data" data-src="illus-lite/integrations.html" width="1425" height="403" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/integrations.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Integrations — systems around D&amp;B data</h3><p class="where">Product page</p><p class="spec">1425 × 403 px · HTML 127 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/integrations.html" download="dnb-integrations.html">HTML <i>static</i></a></div>
+</article><article class="card" id="solution-product-1" data-w="618" data-h="521">
+  <div class="stage"><div class="frame" style="width:618px;height:521px"><iframe title="Solution product visual 1" data-src="illus-lite/solution-product-1.html" width="618" height="521" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/solution-product-1.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Solution product visual 1</h3><p class="where">Solution page · products</p><p class="spec">618 × 521 px · HTML 133 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/solution-product-1.html" download="dnb-solution-product-1.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="solution-product-2" data-w="618" data-h="521">
+  <div class="stage"><div class="frame" style="width:618px;height:521px"><iframe title="Solution product visual 2" data-src="illus-lite/solution-product-2.html" width="618" height="521" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/solution-product-2.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Solution product visual 2</h3><p class="where">Solution page · products</p><p class="spec">618 × 521 px · HTML 148 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/solution-product-2.html" download="dnb-solution-product-2.html">HTML <i>static</i></a></div>
+</article><article class="card" id="solution-product-3" data-w="618" data-h="521">
+  <div class="stage"><div class="frame" style="width:618px;height:521px"><iframe title="Solution product visual 3" data-src="illus-lite/solution-product-3.html" width="618" height="521" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/solution-product-3.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Solution product visual 3</h3><p class="where">Solution page · products</p><p class="spec">618 × 521 px · HTML 132 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/solution-product-3.html" download="dnb-solution-product-3.html">HTML <i>animated</i></a></div>
+</article><article class="card" id="consumer-art" data-w="618" data-h="441">
+  <div class="stage"><div class="frame" style="width:618px;height:441px"><iframe title="Consumer credit — Go / No-Go signal" data-src="illus-lite/consumer-art.html" width="618" height="441" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/consumer-art.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Consumer credit — Go / No-Go signal</h3><p class="where">Consumer-credit page</p><p class="spec">618 × 441 px · HTML 125 KB</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/consumer-art.html" download="dnb-consumer-art.html">HTML <i>animated</i></a></div>
+</article><article class="card wide" id="home-promo-band" data-w="1240" data-h="497">
+  <div class="stage"><div class="frame" style="width:1240px;height:497px"><iframe title="Promo band — dot pool + data chips" data-src="illus-lite/home-promo-band.html" width="1240" height="497" scrolling="no" loading="lazy"></iframe></div></div>
+  <div class="ctl"><button class="ic" data-act="replay" title="Replay">↻ Replay</button><button class="ic" data-act="pause" title="Pause / play">❚❚ Pause</button><a class="ic" href="illus-lite/home-promo-band.html" target="_blank" rel="noopener">Open ↗</a></div>
+  <div class="meta"><h3>Promo band — dot pool + data chips</h3><p class="where">Promo band (every page)</p><p class="spec">1240 × 497 px · HTML 101 KB · no motion</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/home-promo-band.html" download="dnb-home-promo-band.html">HTML <i>static</i></a></div>
+</article></div></section><section id="static-cards"><header><span class="num">03</span><h2>Solution-card illustrations</h2><p>The five illustrations that fill the solution cards (vector, exported from Figma). SVG for design and print.</p><div class="zips"><a class="zip" href="illus-lite/zips/static-cards.zip" download>⬇ Solution-card illustrations — SVG files <i>2.1 MB</i></a></div></header><div class="grid g3"><article class="card sm" id="sol-risk">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-risk.svg" alt="Credit risk — dashboard card" loading="lazy"></div>
+  <div class="meta"><h3>Credit risk — dashboard card</h3><p class="where">Homepage solutions · family page · About (604×463)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-risk.svg" download="sol-risk.svg">SVG <i>2.3 MB</i></a></div>
+</article><article class="card sm" id="sol-third">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-third.svg" alt="Third-party risk — dark card" loading="lazy"></div>
+  <div class="meta"><h3>Third-party risk — dark card</h3><p class="where">Homepage solutions · About (604×463)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-third.svg" download="sol-third.svg">SVG <i>79 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/sol-third.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="sol-growth">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-growth.svg" alt="Business growth — map card" loading="lazy"></div>
+  <div class="meta"><h3>Business growth — map card</h3><p class="where">Homepage solutions · About (392×504)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-growth.svg" download="sol-growth.svg">SVG <i>290 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/sol-growth.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="sol-growth-fictive">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-growth-fictive.svg" alt="Business growth — fictive-data variant" loading="lazy"></div>
+  <div class="meta"><h3>Business growth — fictive-data variant</h3><p class="where">Growth family page (392×504)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-growth-fictive.svg" download="sol-growth-fictive.svg">SVG <i>330 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/sol-growth-fictive.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="sol-consumer">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-consumer.svg" alt="Consumer credit — card" loading="lazy"></div>
+  <div class="meta"><h3>Consumer credit — card</h3><p class="where">Homepage solutions · About (392×504)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-consumer.svg" download="sol-consumer.svg">SVG <i>32 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/sol-consumer.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="sol-ai">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-ai.svg" alt="Data &amp; AI — particle field" loading="lazy"></div>
+  <div class="meta"><h3>Data &amp; AI — particle field</h3><p class="where">Homepage solutions · About (392×504)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-ai.svg" download="sol-ai.svg">SVG <i>138 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/sol-ai.svg">⧉ Copy SVG</button></div>
+</article></div></section><section id="static-globes"><header><span class="num">04</span><h2>Globes & maps</h2><p>Dotted globes and world maps. The baked hero is the still used when motion is off.</p><div class="zips"><a class="zip" href="illus-lite/zips/static-globes.zip" download>⬇ Globes &amp; maps — SVG files <i>967 KB</i></a></div></header><div class="grid g3"><article class="card sm" id="cta-globe">
+  <div class="stage thumb"><img src="illus-lite/static/files/cta-globe.svg" alt="Promo-band globe (vector, 3,310 dots)" loading="lazy"></div>
+  <div class="meta"><h3>Promo-band globe (vector, 3,310 dots)</h3><p class="where">Promo band (901×908)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/cta-globe.svg" download="cta-globe.svg">SVG <i>2.0 MB</i></a></div>
+</article><article class="card sm" id="sol-map">
+  <div class="stage thumb"><img src="illus-lite/static/files/sol-map.svg" alt="World dot map" loading="lazy"></div>
+  <div class="meta"><h3>World dot map</h3><p class="where">Solution cards · map plates</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/sol-map.svg" download="sol-map.svg">SVG <i>707 KB</i></a></div>
+</article><article class="card sm" id="growth-map">
+  <div class="stage thumb"><img src="illus-lite/static/files/growth-map.svg" alt="Growth map + connector lines" loading="lazy"></div>
+  <div class="meta"><h3>Growth map + connector lines</h3><p class="where">Growth solution card</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/growth-map.svg" download="growth-map.svg">SVG <i>708 KB</i></a></div>
+</article></div></section><section id="static-elements"><header><span class="num">05</span><h2>Graphic elements</h2><p>Small pieces the system composes with: dot rays, data nodes, glows, the quote mark.</p><div class="zips"><a class="zip" href="illus-lite/zips/static-elements.zip" download>⬇ Graphic elements — SVG files <i>16 KB</i></a></div></header><div class="grid g4"><article class="card sm" id="ray-h1">
+  <div class="stage thumb"><img src="illus-lite/static/files/ray-h1.svg" alt="Ray — horizontal 1" loading="lazy"></div>
+  <div class="meta"><h3>Ray — horizontal 1</h3><p class="where">Article cards · dot constellation over photos</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/ray-h1.svg" download="ray-h1.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/ray-h1.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="ray-h2">
+  <div class="stage thumb"><img src="illus-lite/static/files/ray-h2.svg" alt="Ray — horizontal 2" loading="lazy"></div>
+  <div class="meta"><h3>Ray — horizontal 2</h3><p class="where">Article cards · dot constellation over photos</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/ray-h2.svg" download="ray-h2.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/ray-h2.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="ray-h3">
+  <div class="stage thumb"><img src="illus-lite/static/files/ray-h3.svg" alt="Ray — horizontal 3" loading="lazy"></div>
+  <div class="meta"><h3>Ray — horizontal 3</h3><p class="where">Article cards · dot constellation over photos</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/ray-h3.svg" download="ray-h3.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/ray-h3.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="ray-d1">
+  <div class="stage thumb"><img src="illus-lite/static/files/ray-d1.svg" alt="Ray — diagonal 1" loading="lazy"></div>
+  <div class="meta"><h3>Ray — diagonal 1</h3><p class="where">Article cards · dot constellation over photos</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/ray-d1.svg" download="ray-d1.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/ray-d1.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="ray-d2">
+  <div class="stage thumb"><img src="illus-lite/static/files/ray-d2.svg" alt="Ray — diagonal 2" loading="lazy"></div>
+  <div class="meta"><h3>Ray — diagonal 2</h3><p class="where">Article cards · dot constellation over photos</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/ray-d2.svg" download="ray-d2.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/ray-d2.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="ray-v">
+  <div class="stage thumb"><img src="illus-lite/static/files/ray-v.svg" alt="Ray — vertical" loading="lazy"></div>
+  <div class="meta"><h3>Ray — vertical</h3><p class="where">Article cards · dot constellation over photos</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/ray-v.svg" download="ray-v.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/ray-v.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="node-core">
+  <div class="stage thumb"><img src="illus-lite/static/files/node-core.svg" alt="Data node — core" loading="lazy"></div>
+  <div class="meta"><h3>Data node — core</h3><p class="where">Data chips</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/node-core.svg" download="node-core.svg">SVG <i>0 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/node-core.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="node-ring">
+  <div class="stage thumb"><img src="illus-lite/static/files/node-ring.svg" alt="Data node — ring" loading="lazy"></div>
+  <div class="meta"><h3>Data node — ring</h3><p class="where">Data chips</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/node-ring.svg" download="node-ring.svg">SVG <i>0 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/node-ring.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="stat-node">
+  <div class="stage thumb"><img src="illus-lite/static/files/stat-node.svg" alt="Stats node (plus)" loading="lazy"></div>
+  <div class="meta"><h3>Stats node (plus)</h3><p class="where">Numbers strip</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/stat-node.svg" download="stat-node.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/stat-node.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="d4-plus">
+  <div class="stage thumb"><img src="illus-lite/static/files/d4-plus.svg" alt="Data chip plus" loading="lazy"></div>
+  <div class="meta"><h3>Data chip plus</h3><p class="where">Hero data chips</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/d4-plus.svg" download="d4-plus.svg">SVG <i>0 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/d4-plus.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="t2-progress">
+  <div class="stage thumb"><img src="illus-lite/static/files/t2-progress.svg" alt="Carousel progress dots" loading="lazy"></div>
+  <div class="meta"><h3>Carousel progress dots</h3><p class="where">Testimonials</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/t2-progress.svg" download="t2-progress.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/t2-progress.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="t2-quote">
+  <div class="stage thumb"><img src="illus-lite/static/files/t2-quote.svg" alt="Quote mark" loading="lazy"></div>
+  <div class="meta"><h3>Quote mark</h3><p class="where">Testimonials</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/t2-quote.svg" download="t2-quote.svg">SVG <i>30 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/t2-quote.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="faq-glow">
+  <div class="stage thumb"><img src="illus-lite/static/files/faq-glow.svg" alt="FAQ glow" loading="lazy"></div>
+  <div class="meta"><h3>FAQ glow</h3><p class="where">FAQ / footer (1912×1690)</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/faq-glow.svg" download="faq-glow.svg">SVG <i>1 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/faq-glow.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="cta-ellipse">
+  <div class="stage thumb"><img src="illus-lite/static/files/cta-ellipse.svg" alt="Promo-band ellipse" loading="lazy"></div>
+  <div class="meta"><h3>Promo-band ellipse</h3><p class="where">Promo band</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/cta-ellipse.svg" download="cta-ellipse.svg">SVG <i>0 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/cta-ellipse.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="cta-banner">
+  <div class="stage thumb"><img src="illus-lite/static/files/cta-banner.svg" alt="Promo-band banner background" loading="lazy"></div>
+  <div class="meta"><h3>Promo-band banner background</h3><p class="where">Promo band</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/cta-banner.svg" download="cta-banner.svg">SVG <i>17 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/cta-banner.svg">⧉ Copy SVG</button></div>
+</article><article class="card sm" id="hero-o6-bottomfade">
+  <div class="stage thumb"><img src="illus-lite/static/files/hero-o6-bottomfade.svg" alt="Hero bottom fade" loading="lazy"></div>
+  <div class="meta"><h3>Hero bottom fade</h3><p class="where">Family hero</p></div>
+  <div class="dl"><a class="b pri" href="illus-lite/static/files/hero-o6-bottomfade.svg" download="hero-o6-bottomfade.svg">SVG <i>0 KB</i></a><button class="ic" data-act="copysvg" data-src="illus-lite/static/files/hero-o6-bottomfade.svg">⧉ Copy SVG</button></div>
+</article></div></section><section id="icons"><header><span class="num">09</span><h2>Icon sets</h2><p>Click an icon to download its SVG, or take a whole set. The dotted sets are built from Ø3 dots and inherit colour where the file allows.</p><div class="zips"><a class="zip" href="illus-lite/zips/icons-ind.zip" download>⬇ Sector icons — SVG <i>4 KB</i></a><a class="zip" href="illus-lite/zips/icons-bnf.zip" download>⬇ Benefit icons — SVG <i>5 KB</i></a><a class="zip" href="illus-lite/zips/icons-dotted.zip" download>⬇ Dotted icon set (Ø3 dots, 32×32) — SVG <i>3 KB</i></a><a class="zip" href="illus-lite/zips/icons-bico.zip" download>⬇ Business icons — dotted — SVG <i>2 KB</i></a></div></header><div class="grid "><div class="icoset"><h3>Sector icons <small>9 · Industries lobby, menu, industry pages</small></h3><div class="icos"><a class="ico" href="illus-lite/static/icons/ind/agriculture.svg" download title="agriculture.svg"><img src="illus-lite/static/icons/ind/agriculture.svg" alt="" loading="lazy"><span>agriculture</span></a><a class="ico" href="illus-lite/static/icons/ind/construction.svg" download title="construction.svg"><img src="illus-lite/static/icons/ind/construction.svg" alt="" loading="lazy"><span>construction</span></a><a class="ico" href="illus-lite/static/icons/ind/energy.svg" download title="energy.svg"><img src="illus-lite/static/icons/ind/energy.svg" alt="" loading="lazy"><span>energy</span></a><a class="ico" href="illus-lite/static/icons/ind/finance.svg" download title="finance.svg"><img src="illus-lite/static/icons/ind/finance.svg" alt="" loading="lazy"><span>finance</span></a><a class="ico" href="illus-lite/static/icons/ind/import-export.svg" download title="import-export.svg"><img src="illus-lite/static/icons/ind/import-export.svg" alt="" loading="lazy"><span>import-export</span></a><a class="ico" href="illus-lite/static/icons/ind/logistics.svg" download title="logistics.svg"><img src="illus-lite/static/icons/ind/logistics.svg" alt="" loading="lazy"><span>logistics</span></a><a class="ico" href="illus-lite/static/icons/ind/manufacturing.svg" download title="manufacturing.svg"><img src="illus-lite/static/icons/ind/manufacturing.svg" alt="" loading="lazy"><span>manufacturing</span></a><a class="ico" href="illus-lite/static/icons/ind/retail.svg" download title="retail.svg"><img src="illus-lite/static/icons/ind/retail.svg" alt="" loading="lazy"><span>retail</span></a><a class="ico" href="illus-lite/static/icons/ind/technology.svg" download title="technology.svg"><img src="illus-lite/static/icons/ind/technology.svg" alt="" loading="lazy"><span>technology</span></a></div></div><div class="icoset"><h3>Benefit icons <small>13 · Benefits component</small></h3><div class="icos"><a class="ico" href="illus-lite/static/icons/bnf/bell.svg" download title="bell.svg"><img src="illus-lite/static/icons/bnf/bell.svg" alt="" loading="lazy"><span>bell</span></a><a class="ico" href="illus-lite/static/icons/bnf/bulb.svg" download title="bulb.svg"><img src="illus-lite/static/icons/bnf/bulb.svg" alt="" loading="lazy"><span>bulb</span></a><a class="ico" href="illus-lite/static/icons/bnf/calendar.svg" download title="calendar.svg"><img src="illus-lite/static/icons/bnf/calendar.svg" alt="" loading="lazy"><span>calendar</span></a><a class="ico" href="illus-lite/static/icons/bnf/chartbar.svg" download title="chartbar.svg"><img src="illus-lite/static/icons/bnf/chartbar.svg" alt="" loading="lazy"><span>chartbar</span></a><a class="ico" href="illus-lite/static/icons/bnf/chat.svg" download title="chat.svg"><img src="illus-lite/static/icons/bnf/chat.svg" alt="" loading="lazy"><span>chat</span></a><a class="ico" href="illus-lite/static/icons/bnf/eye.svg" download title="eye.svg"><img src="illus-lite/static/icons/bnf/eye.svg" alt="" loading="lazy"><span>eye</span></a><a class="ico" href="illus-lite/static/icons/bnf/forecast.svg" download title="forecast.svg"><img src="illus-lite/static/icons/bnf/forecast.svg" alt="" loading="lazy"><span>forecast</span></a><a class="ico" href="illus-lite/static/icons/bnf/gauge.svg" download title="gauge.svg"><img src="illus-lite/static/icons/bnf/gauge.svg" alt="" loading="lazy"><span>gauge</span></a><a class="ico" href="illus-lite/static/icons/bnf/globe.svg" download title="globe.svg"><img src="illus-lite/static/icons/bnf/globe.svg" alt="" loading="lazy"><span>globe</span></a><a class="ico" href="illus-lite/static/icons/bnf/policy.svg" download title="policy.svg"><img src="illus-lite/static/icons/bnf/policy.svg" alt="" loading="lazy"><span>policy</span></a><a class="ico" href="illus-lite/static/icons/bnf/search.svg" download title="search.svg"><img src="illus-lite/static/icons/bnf/search.svg" alt="" loading="lazy"><span>search</span></a><a class="ico" href="illus-lite/static/icons/bnf/shield.svg" download title="shield.svg"><img src="illus-lite/static/icons/bnf/shield.svg" alt="" loading="lazy"><span>shield</span></a><a class="ico" href="illus-lite/static/icons/bnf/trend.svg" download title="trend.svg"><img src="illus-lite/static/icons/bnf/trend.svg" alt="" loading="lazy"><span>trend</span></a></div></div><div class="icoset"><h3>Dotted icon set (Ø3 dots, 32×32) <small>12 · Cards, tiles, buttons</small></h3><div class="icos"><a class="ico" href="illus-lite/static/icons/dotted/dot-alert-triangle.svg" download title="dot-alert-triangle.svg"><img src="illus-lite/static/icons/dotted/dot-alert-triangle.svg" alt="" loading="lazy"><span>dot-alert-triangle</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-arrow.svg" download title="dot-arrow.svg"><img src="illus-lite/static/icons/dotted/dot-arrow.svg" alt="" loading="lazy"><span>dot-arrow</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-building.svg" download title="dot-building.svg"><img src="illus-lite/static/icons/dotted/dot-building.svg" alt="" loading="lazy"><span>dot-building</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-check.svg" download title="dot-check.svg"><img src="illus-lite/static/icons/dotted/dot-check.svg" alt="" loading="lazy"><span>dot-check</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-close.svg" download title="dot-close.svg"><img src="illus-lite/static/icons/dotted/dot-close.svg" alt="" loading="lazy"><span>dot-close</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-employees.svg" download title="dot-employees.svg"><img src="illus-lite/static/icons/dotted/dot-employees.svg" alt="" loading="lazy"><span>dot-employees</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-gauge-marker.svg" download title="dot-gauge-marker.svg"><img src="illus-lite/static/icons/dotted/dot-gauge-marker.svg" alt="" loading="lazy"><span>dot-gauge-marker</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-harddrives.svg" download title="dot-harddrives.svg"><img src="illus-lite/static/icons/dotted/dot-harddrives.svg" alt="" loading="lazy"><span>dot-harddrives</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-minus.svg" download title="dot-minus.svg"><img src="illus-lite/static/icons/dotted/dot-minus.svg" alt="" loading="lazy"><span>dot-minus</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-plus.svg" download title="dot-plus.svg"><img src="illus-lite/static/icons/dotted/dot-plus.svg" alt="" loading="lazy"><span>dot-plus</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-search.svg" download title="dot-search.svg"><img src="illus-lite/static/icons/dotted/dot-search.svg" alt="" loading="lazy"><span>dot-search</span></a><a class="ico" href="illus-lite/static/icons/dotted/dot-trending-down.svg" download title="dot-trending-down.svg"><img src="illus-lite/static/icons/dotted/dot-trending-down.svg" alt="" loading="lazy"><span>dot-trending-down</span></a></div></div><div class="icoset"><h3>Business icons — dotted <small>7 · Header search/language, solution cards</small></h3><div class="icos"><a class="ico" href="illus-lite/static/icons/bico/bell.svg" download title="bell.svg"><img src="illus-lite/static/icons/bico/bell.svg" alt="" loading="lazy"><span>bell</span></a><a class="ico" href="illus-lite/static/icons/bico/gauge.svg" download title="gauge.svg"><img src="illus-lite/static/icons/bico/gauge.svg" alt="" loading="lazy"><span>gauge</span></a><a class="ico" href="illus-lite/static/icons/bico/globe.svg" download title="globe.svg"><img src="illus-lite/static/icons/bico/globe.svg" alt="" loading="lazy"><span>globe</span></a><a class="ico" href="illus-lite/static/icons/bico/refresh.svg" download title="refresh.svg"><img src="illus-lite/static/icons/bico/refresh.svg" alt="" loading="lazy"><span>refresh</span></a><a class="ico" href="illus-lite/static/icons/bico/search.svg" download title="search.svg"><img src="illus-lite/static/icons/bico/search.svg" alt="" loading="lazy"><span>search</span></a><a class="ico" href="illus-lite/static/icons/bico/shield.svg" download title="shield.svg"><img src="illus-lite/static/icons/bico/shield.svg" alt="" loading="lazy"><span>shield</span></a><a class="ico" href="illus-lite/static/icons/bico/trendup.svg" download title="trendup.svg"><img src="illus-lite/static/icons/bico/trendup.svg" alt="" loading="lazy"><span>trendup</span></a></div></div></div></section>
+</main>
+<footer><div class="in">Generated by <code>tools/illus/mkillus.py</code> from the live pages — re-run <code>tools/illus/run_all.sh</code> then <code>mkillus.py</code> after a page changes. Animated files are extracted from the running page, so what you download is what the site renders.</div></footer>
+<script>(function () {
+  var root = document.documentElement;
+  function setGround(g) { root.setAttribute('data-ground', g); [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ground') === g)); }); try { localStorage.setItem('illus-ground', g); } catch (e) {} }
+  [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.addEventListener('click', function () { setGround(b.getAttribute('data-ground')); }); });
+  try { var g = localStorage.getItem('illus-ground'); if (g) setGround(g); } catch (e) {}
+  
+  function fit() {
+    [].forEach.call(document.querySelectorAll('.card[data-w]'), function (c) {
+      var w = +c.getAttribute('data-w'), h = +c.getAttribute('data-h'), st = c.querySelector('.stage'), fr = c.querySelector('.frame');
+      var avail = st.clientWidth - 24, s = Math.min(1, avail / w);
+      fr.style.transform = 'scale(' + s + ')'; fr.style.margin = '0 ' + (-(w * (1 - s)) / 2) + 'px ' + (-(h * (1 - s))) + 'px';
+      fr.style.marginLeft = (-(w * (1 - s)) / 2) + 'px'; fr.style.marginRight = (-(w * (1 - s)) / 2) + 'px';
+      fr.style.transformOrigin = 'top center';
+    });
+  }
+  addEventListener('resize', fit); fit();
+  
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var f = e.target; if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); io.unobserve(f); } });
+  }, { rootMargin: '400px' }) : null;
+  [].forEach.call(document.querySelectorAll('.frame iframe'), function (f) { io ? io.observe(f) : f.setAttribute('src', f.getAttribute('data-src')); });
+  
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return; var act = b.getAttribute('data-act'), card = b.closest('.card');
+    if (act === 'replay') { var f = card.querySelector('iframe'); f.setAttribute('src', f.getAttribute('data-src') + '?r=' + Date.now()); var p = card.querySelector('[data-act=pause]'); if (p) p.textContent = '❚❚ Pause'; }
+    if (act === 'pause') { var fr = card.querySelector('iframe'), paused = b.getAttribute('data-paused') === '1'; try { fr.contentWindow.postMessage({ illus: paused ? 'play' : 'pause' }, '*'); } catch (x) {} b.setAttribute('data-paused', paused ? '0' : '1'); b.textContent = paused ? '❚❚ Pause' : '▶ Play'; }
+    if (act === 'copysvg') { fetch(b.getAttribute('data-src')).then(function (r) { return r.text(); }).then(function (t) { return navigator.clipboard.writeText(t); }).then(function () { var o = b.textContent; b.textContent = '✓ Copied'; setTimeout(function () { b.textContent = o; }, 1400); }).catch(function () { b.textContent = 'Copy blocked'; }); }
+  });
+  
+  var links = [].slice.call(document.querySelectorAll('.pills a')), secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() { var y = scrollY + 120, cur = 0; secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; }); links.forEach(function (a, i) { a.classList.toggle('on', i === cur); }); }
+  addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script></body></html>

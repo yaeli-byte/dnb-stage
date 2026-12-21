@@ -1,0 +1,116 @@
+
+@media (min-width:1101px){
+  html body:has(.pg-about) div.pg-about > div:nth-of-type(1) > section:nth-of-type(2){padding-top:0px!important;padding-bottom:0px!important}   
+  html body:has(.pg-about) div.pg-about > div:nth-of-type(2) > section:nth-of-type(2){padding-top:16px!important;padding-bottom:16px!important}   
+  html body:has(.pg-about) div.pg-about > div:nth-of-type(2) > section:nth-of-type(3){padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-about) div.pg-about > div:nth-of-type(2) > section:nth-of-type(4){padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.lgx) main.lgx > div.lg-body{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-bloglobby) div.bl > section.bl-sec{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(main.vb11) main.vb11 > section.svc{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(main.vb11) main.vb11 > section.what{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(main.vb11) section#business{padding-top:0px!important;padding-bottom:0px!important}   
+  html body:has(main.vb11) section#private{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(main.vb11) section#products{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-careers) div.pg-careers > div.dcp > div:nth-of-type(1){padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-careers) div.pg-careers > div.dcp > div:nth-of-type(2){padding-top:0px!important;padding-bottom:0px!important}   
+  html body:has(.pg-careers) div.pg-careers > div.dcp > section:nth-of-type(3){padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-careers) div.pg-careers > div.dcp > section:nth-of-type(4){padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-careers) section#open-roles{padding-top:80px!important;padding-bottom:74px!important}   
+  html body:has(#frame #business) section#business{padding-top:0px!important;padding-bottom:0px!important}   
+  html body:has(#frame #business) section#private{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(#frame #business) section#products{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(main.vd11) main.vd11 > section.ps17{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(main.vd11) main.vd11 > section.stx{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-duns) div.pg-duns > section:nth-of-type(2){padding-top:55px!important;padding-bottom:80px!important}   
+  html body:has(.pg-duns) div.pg-duns > section:nth-of-type(3){padding-top:16px!important;padding-bottom:16px!important}   
+  html body:has(.pg-duns) section#tracks{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-events) section#agenda{padding-top:75px!important;padding-bottom:80px!important}   
+  html body:has(.pg-events) section#watch{padding-top:75px!important;padding-bottom:80px!important}   
+  html body:has(.a2-intro) section.a2-intro{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.a2-intro) section.chal{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.a2-intro) section.proof{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-job) div.pg-job > div.dcp > section:nth-of-type(2){padding-top:80px!important;padding-bottom:56px!important}   
+  html body:has(.lgx) main.lgx > div.lg-body{padding-top:80px!important;padding-bottom:80px!important}   
+  html body:has(.pg-rec) section.rec-more{padding-top:75px!important;padding-bottom:80px!important}   
+  html body:has(.pg-review) div.pg-review > section:nth-of-type(2){padding-top:80px!important;padding-bottom:63px!important}   
+  html body:has(.pg-review) div.pg-review > section:nth-of-type(2){padding-top:80px!important;padding-bottom:63px!important}   
+  html body:has(#ns-prod-sec):not(:has(.cmp)) section#ns-prod-sec{padding-top:80px!important;padding-bottom:136px!important}   
+  html body:has(.lgx) main.lgx > div.lg-body{padding-top:80px!important;padding-bottom:80px!important}   
+  
+  
+  html body .pg-about > div:nth-of-type(1) > section:nth-of-type(2) > *{margin-top:-16px!important}
+  html body .pg-about > div:nth-of-type(1) > section:nth-of-type(2){height:599px!important}
+  
+  html body .pg-about #sol > *{margin-top:-32px!important}
+  html body .pg-about #sol{height:1292px!important}   
+  
+  html body .pg-about > div:nth-of-type(2) > section:nth-of-type(1){padding-top:80px!important;padding-bottom:80px!important}
+  
+  html body #business .biz{padding-top:80px!important;padding-bottom:80px!important}
+  html body .pg-careers .dcp > div:nth-of-type(2){padding-bottom:0!important}
+  html body .pg-careers .dcp > div:nth-of-type(2) > section{padding-bottom:80px!important}
+  
+  html body main.vd11 > .vd02 > section.src{margin-top:0!important;margin-bottom:0!important;padding-top:75px!important;padding-bottom:80px!important}
+  html body main.vd11 > .vd01 > section.whatin{padding-top:80px!important;padding-bottom:80px!important}
+  html body main.vd11 > section.bnf{padding-top:80px!important;padding-bottom:80px!important}
+  
+  html body .pg-job .dcp > section:nth-of-type(2){padding-bottom:56px!important}
+  
+  html body .pg-bloglobby #blPanel > section.bl-psec{padding-top:80px!important;padding-bottom:78px!important}
+  
+  html body .pg-article .dcp > section:nth-of-type(2){padding-bottom:80px!important}
+  
+  html body .pg-sla .sla{padding-bottom:80px!important}
+  
+  html body:has(.a2-intro) section.a2-families > div:nth-of-type(2){margin-top:112px!important}
+  html body:has(.a2-intro) section.a2-families > div:nth-of-type(2) > div{padding-top:0!important;padding-bottom:0!important;margin-top:32px!important}
+  html body:has(.a2-intro) section.a2-families > div:nth-of-type(2) > div:nth-of-type(1){margin-top:0!important}
+  html body:has(.a2-intro) section.a2-families{padding-bottom:80px!important}
+}
+
+
+@media (min-width:1101px){ html body:has(.pg-about) div.pg-about > div:nth-of-type(2) > section:nth-of-type(2){padding-top:80px!important;padding-bottom:80px!important} }
+
+@media (max-width:767.98px){
+  
+  
+  html body #faq#faq{padding-bottom:0!important}                                   
+  html body:has(.pg-article) #faq#faq{padding-top:0!important}                     
+  html body section.bnf.bnf{padding-top:64px!important;padding-bottom:64px!important}   
+  html body section.abtsec.abtsec{padding-top:64px!important;padding-bottom:64px!important} 
+  html body #tst#tst{padding-bottom:67px!important}                                
+  
+  html body:has(.hiws-sec) section.bnf.bnf{padding-top:16px!important;padding-bottom:48px!important}
+  html body:has(.hiws-sec) #m > div > section:nth-of-type(5){padding-top:64px!important}
+  
+  html body:has(.fa1-in) #m > div > section:nth-of-type(5){padding-top:64px!important}
+  
+  html body .pg-about > div:nth-of-type(2) > section:nth-of-type(2){padding-bottom:44px!important}
+  
+  html body:has(#business) #products{padding-bottom:64px!important}
+  html body:has(#business) #business{padding-top:8px!important;padding-bottom:56px!important}
+  
+  html body .pg-careers #open-roles{padding-bottom:58px!important}
+  html body .pg-careers > .dcp > section:nth-of-type(4){padding-top:64px!important;padding-bottom:64px!important}   
+  
+  html body .pg-data > div > section:nth-of-type(4){padding-bottom:64px!important}
+  html body .pg-data > div > section:nth-of-type(5) > div{padding-top:64px!important;padding-bottom:64px!important}
+  
+  html body .pg-duns > section:nth-of-type(2){padding-top:64px!important;padding-bottom:64px!important}
+  html body .pg-duns > section:nth-of-type(3){padding-top:24px!important;padding-bottom:32px!important}
+  
+  html body .ev > #agenda{padding-top:59px!important;padding-bottom:64px!important}
+  html body .ev > #watch{padding-top:59px!important;padding-bottom:64px!important}   
+  
+  html body section.a2-intro{padding-top:64px!important;padding-bottom:64px!important}
+  html body:has(.a2-intro) section.chal{padding-top:24px!important;padding-bottom:24px!important}
+  html body section.a2-families{padding-bottom:64px!important}
+  html body:has(.a2-intro) section.proof{padding-top:0!important;padding-bottom:0!important}
+  
+  html body #blPanel > section.bl-psec{padding-top:64px!important;padding-bottom:60px!important}
+  
+  html body .pg-job > .dcp > section:nth-of-type(2){padding-top:64px!important;padding-bottom:64px!important}
+  html body section.rec-more{padding-top:59px!important;padding-bottom:64px!important}
+  html body .pg-review > section:nth-of-type(2){padding-top:64px!important}
+  html body:not(:has(.pg-review > div)) .pg-review > section:nth-of-type(2){padding-bottom:49px!important}
+}
