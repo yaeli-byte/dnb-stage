@@ -1,0 +1,26 @@
+
+@media (min-width:1441px){
+  html{zoom:calc(min(100vw,1584px)/1440px)}
+  html{--wz:calc(min(100vw,1584px)/1440px)}   
+  
+  
+  html body #fb:not(.m){border-radius:0!important;box-shadow:0 0 0 100vmax #071620!important;clip-path:inset(-40px -100vmax -40px)!important;margin-top:40px!important}    
+  html body #faq:not(.m){overflow:visible!important}
+  
+  
+  html body #header:not(.m)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-100vmax;right:-100vmax;background:inherit;box-shadow:inherit;pointer-events:none}
+  
+  html body #fb:not(.m) .dotp{clip-path:inset(12px 0 0 0 round 16px 16px 12px 12px)}
+  
+  html body #fb:not(.m){overflow-x:visible;overflow-y:clip}
+  
+  html,body{overflow-x:clip}
+  
+  html body .cu--contact,html body .cu--contact .cu-body{max-height:calc(100dvh / var(--wz) - 72px)!important}
+  html body :is(.cu--tall,.cu--tall .cu-body,.cu--wide,.cu--wide .cu-body,.cu-apply,.cu-apply .cu-body){max-height:calc(100vh / var(--wz) - 32px)!important}
+  html body .dbot-p{height:min(620px,calc(100vh / var(--wz) - 116px))!important}
+  html body .rv-sheet.rv-sheet--modal [role="dialog"]{width:min(480px,calc(100vw / var(--wz) - 32px))!important;max-height:calc(100vh / var(--wz) - 48px)!important}
+  html body .slover{padding-top:calc(18vh / var(--wz))!important}
+  html body :is(#header,.slover) .slres{max-height:min(calc(60vh / var(--wz)),520px)!important}
+  html body .vd-over > .vd-slot{width:min(calc(100vw / var(--wz)),calc(100vh / var(--wz) * 16 / 9))!important}
+}

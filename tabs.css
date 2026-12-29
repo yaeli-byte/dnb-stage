@@ -1,0 +1,15 @@
+
+:is(.solsec.cards .stabs,.ns-prod-tabs,.tabs[role="tablist"],[role="tablist"][aria-label="פיצ׳רים"]){
+  display:flex;gap:2px!important;padding:4px!important;border-radius:12px!important}
+.bl-tabs{gap:2px!important}
+[role="tablist"][aria-label="פיצ׳רים"]{display:grid!important;background:#E9EDF2!important}
+:is(.solsec.cards .stab,.ns-prod-tab,.tabs[role="tablist"] > .tab,.tabs[role="tablist"] > [role="tab"],.bl-tab,.ft-tab){
+  height:auto!important;min-height:39px;padding:9px 22px!important;border:0;border-radius:8px!important;background:transparent!important;
+  color:#51606B!important;font-size:14px!important;line-height:21px!important;font-weight:500!important;box-shadow:none!important;
+  transition:background-color .2s,color .2s}
+:is(.solsec.cards .stab,.ns-prod-tab,.tabs[role="tablist"] > .tab,.bl-tab,.ft-tab):hover{background:rgba(11,22,32,.05)!important;color:#26333D!important}
+:is(.solsec.cards .stab.on,.ns-prod-tab.is-active,.tabs[role="tablist"] > .tab.on,.tabs[role="tablist"] > .tab.is-active,
+   .tabs[role="tablist"] > [aria-selected="true"],.bl-tab[aria-selected="true"],.ft-tab[aria-selected="true"]){
+  background:#0083A1!important;color:#FFFFFF!important}
+:is(.solsec.cards .stab,.ns-prod-tab,.tabs[role="tablist"] > *,.bl-tab,.ft-tab):focus-visible{outline:2px solid #5CCDE7!important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){:is(.solsec.cards .stab,.ns-prod-tab,.tabs[role="tablist"] > *,.bl-tab,.ft-tab){transition:none}}
